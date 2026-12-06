@@ -1,0 +1,123 @@
+# 外部ツールのセットアップ
+
+skill が使う外部ツールと、OS ごとの導入方法。導入済みかは [check_tools.py](check_tools.py) で確かめる。
+
+```bash
+python3 check_tools.py              # 全ツール
+python3 check_tools.py drawio gh    # 指定したものだけ
+```
+
+Windows では `python3` の代わりに `py -3` を使う。
+
+| ツール | 使う skill | 必須か |
+| --- | --- | --- |
+| [python](#python) | route-skill、write-docs、write-pr | 必須 |
+| [git](#git) | write-pr、review-implement | 必須 |
+| [gh](#gh) | write-pr、review-implement、verify-changes | GitHub 連携時 |
+| [rg](#rg) | explore、decide-* | 推奨（無ければ grep 等で代替） |
+| [drawio](#drawio) | write-docs | 図を書くとき |
+| [plantuml / dot / mmdc](#plantuml--dot--mmdc) | write-docs | 既存の図がその形式のとき |
+| [tla（java + tla2tools.jar）](#tla) | verify-workflow | TLA+ で検証するとき |
+| [lean（elan・lake）](#lean) | verify-equation | Lean 4 で証明するとき |
+
+## python
+
+Python 3.10 以上。benkei の script は標準ライブラリだけで動く。
+
+| OS | 導入 |
+| --- | --- |
+| Windows | `winget install Python.Python.3.12` |
+| macOS | `brew install python` |
+| Linux | `sudo apt install python3`（各ディストリのパッケージ管理） |
+
+## git
+
+| OS | 導入 |
+| --- | --- |
+| Windows | `winget install Git.Git` |
+| macOS | `xcode-select --install` または `brew install git` |
+| Linux | `sudo apt install git` |
+
+## gh
+
+導入後に `gh auth login` で認証する。
+
+| OS | 導入 |
+| --- | --- |
+| Windows | `winget install GitHub.cli` |
+| macOS | `brew install gh` |
+| Linux | [公式の手順](https://github.com/cli/cli/blob/trunk/docs/install_linux.md) |
+
+## rg
+
+| OS | 導入 |
+| --- | --- |
+| Windows | `winget install BurntSushi.ripgrep.MSVC` |
+| macOS | `brew install ripgrep` |
+| Linux | `sudo apt install ripgrep` |
+
+## drawio
+
+draw.io Desktop の CLI で `.drawio` を SVG・PNG に書き出す。実行ファイルの場所が OS で異なるため、コマンドには `check_tools.py drawio` が返したパスを使う。
+
+| OS | 導入 | 実行ファイル |
+| --- | --- | --- |
+| Windows | `winget install JGraph.Draw` | `%ProgramFiles%\draw.io\draw.io.exe` |
+| macOS | `brew install --cask drawio` | `/Applications/draw.io.app/Contents/MacOS/draw.io` |
+| Linux | [Releases](https://github.com/jgraph/drawio-desktop/releases) の `.deb`・`.rpm`・AppImage、または `sudo snap install drawio` | `drawio` |
+
+```bash
+<drawio> -x -f svg --svg-theme light --embed-svg-fonts false -o <name>.svg <name>.drawio
+```
+
+- 画面のない Linux（サーバー・CI・コンテナ）では `xvfb-run -a <drawio> ...` で実行する（`sudo apt install xvfb`）。root で動かすコンテナでは `--no-sandbox` も付ける。
+- PowerShell ではパスを `& "C:\Program Files\draw.io\draw.io.exe" -x ...` のように呼ぶ。
+
+## plantuml / dot / mmdc
+
+既存の図がこれらの形式のときだけ使う。新しく図を書くときは draw.io を使う。
+
+| ツール | Windows | macOS | Linux |
+| --- | --- | --- | --- |
+| plantuml | [公式の jar](https://plantuml.com/download)（Java が必要） | `brew install plantuml` | `sudo apt install plantuml` |
+| dot（Graphviz） | `winget install Graphviz.Graphviz` | `brew install graphviz` | `sudo apt install graphviz` |
+| mmdc（Mermaid CLI） | `npm install -g @mermaid-js/mermaid-cli`（Node.js が必要。全 OS 共通） | 同左 | 同左 |
+
+## tla
+
+TLA+ の検査器 TLC は Java で動く `tla2tools.jar` に入っている。Java 11 以上が必要。
+
+| OS | Java の導入 |
+| --- | --- |
+| Windows | `winget install EclipseAdoptium.Temurin.21.JDK` |
+| macOS | `brew install --cask temurin` |
+| Linux | `sudo apt install openjdk-21-jdk-headless` |
+
+`tla2tools.jar` は [tlaplus のリリース](https://github.com/tlaplus/tlaplus/releases) から、プロジェクトで決めたバージョンを取得する。置き場所は次のどちらか（`check_tools.py tla` はこの順に探す）。
+
+- 環境変数 `TLA2TOOLS_JAR` にパスを設定する。
+- 対象プロジェクトの `formal/tla/.tools/tla2tools.jar` に置き、`.tools/` を `.gitignore` に入れる。
+
+```bash
+java -XX:+UseParallelGC -cp <tla2tools.jar> tlc2.TLC -workers auto -config <Name>.cfg <Name>.tla
+```
+
+仕様を書くときは VS Code の拡張「TLA+」（`tlaplus.vscode-ide`）も使える。
+
+## lean
+
+Lean 4 は elan（ツールチェーン管理）で入れる。バージョンは各プロジェクトの `lean-toolchain` が決め、elan が自動で取得する。
+
+| OS | 導入 |
+| --- | --- |
+| Windows（PowerShell） | `curl -O --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.ps1` の後 `powershell -ExecutionPolicy Bypass -f elan-init.ps1` |
+| macOS | `brew install elan-init`、または下の Linux と同じ |
+| Linux | `curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf \| sh` |
+
+```bash
+cd formal/lean
+lake exe cache get   # mathlib のビルド済みキャッシュを取得（初回は時間がかかる）
+lake build
+```
+
+エディタは VS Code の拡張「Lean 4」（`leanprover.lean4`）を使う。

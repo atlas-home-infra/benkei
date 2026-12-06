@@ -1,0 +1,61 @@
+---
+name: write-issue
+description: GitHubのIssueを作成・更新する。関連コードと文書を調べ、リポジトリのIssueテンプレートに沿った本文（目的・設計・受入条件）を書き、ユーザーの承認後に投稿する。Issueの妥当性の評価にはreview-issueを使う。
+metadata:
+  capability: write
+  domain: any
+  technology: any
+  phase: plan
+  visibility: public
+---
+
+# Issueを作成・更新する
+
+Issue の作成・本文更新だけを行う。コードの実装・テスト・ビルドは行わない。
+
+## Phase 1: 調査する
+
+完了条件: 書く内容の根拠と、不明点・矛盾が分かっている。
+
+### STEP 1.1: 対象を読む
+
+更新なら `gh issue view <n>` で現在の本文を読む。トピックに関連するソース・文書を読む。
+
+### STEP 1.2: 不明点を確認する
+
+コードとユーザー指示の不明点・矛盾を洗い出し、ユーザーに確認する。推測で埋めない。
+
+## Phase 2: 本文を書く
+
+完了条件: テンプレートに沿い、受入条件が検証方法つきで書かれている。
+
+### STEP 2.1: テンプレートを選ぶ
+
+`.github/ISSUE_TEMPLATE/` から種類（Feature・Bug・Refactor 等）に合うものを選ぶ。更新ではタイトルの `[<種類>]` を手がかりにする。テンプレートが無ければ次の構成を使う。
+
+```markdown
+## Description
+## Design
+## Acceptance Criteria
+| # | 期待する振る舞い | 検証方法（自動テスト / 手動） |
+|---|---|---|
+| AC1 | | |
+```
+
+### STEP 2.2: 書く
+
+- 矛盾・注意事項は本文に明記する。
+- 作業タスクは本文に入れず、Issue コメントに書く。
+- 絵文字は `:red_circle:` 等のショートコードで書く。
+
+## Phase 3: 承認を得て投稿する
+
+完了条件: 承認した内容が投稿され、結果を確認している。
+
+### STEP 3.1: 草案を提示する
+
+草案をユーザーに提示し、承認を得る。修正依頼があれば更新して再提示する。
+
+### STEP 3.2: 投稿する
+
+作成は `gh issue create --title <title> --body-file <file>`、更新は `gh issue edit <n> --body-file <file>`。投稿後に URL と本文を確認して終了する。

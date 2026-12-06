@@ -1,0 +1,12 @@
+{
+  "$comment": "SKILL.md frontmatter の metadata 欄で使う管理語彙。複数値はカンマ区切り。'any' は「条件なし」で検索時に除外されない。",
+  "required": ["capability", "phase", "visibility"],
+  "fields": {
+    "capability": ["analyze", "design", "implement", "review", "validate", "verify", "write", "troubleshoot", "operate"],
+    "domain": ["any", "software", "simulation", "infrastructure", "frontend", "backend", "data", "security", "docs"],
+    "technology": null,
+    "phase": ["any", "plan", "code", "build", "test", "release", "deploy", "operate", "monitor"],
+    "visibility": ["public", "private"]
+  },
+  "free_form_pattern": "^[a-z0-9][a-z0-9-]*$"
+}

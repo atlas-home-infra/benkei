@@ -2,6 +2,97 @@
   "generated_by": "tools/build.py",
   "skills": [
     {
+      "name": "assign-responsibilities",
+      "description": "決定した振る舞いを層・コンポーネントへ割り当てるときに、担当、状態の所有者、入出力と依存方向を決める。ロジックや具体的なファイル配置の決定とは分ける。",
+      "path": "library/assign-responsibilities/SKILL.md",
+      "metadata": {
+        "capability": [
+          "design"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan",
+          "code"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "decide-implementation-location",
+      "description": "決定したロジックと責務に基づき、既存コードのどこを変更・拡張するか、新設先とテスト配置はどこかを判断する。",
+      "path": "library/decide-implementation-location/SKILL.md",
+      "metadata": {
+        "capability": [
+          "design"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "decide-logic",
+      "description": "機能の動作やアルゴリズムを判断するときに、入出力、条件分岐、状態遷移、例外、副作用と不変条件を決める。責務分担や実装ファイルの決定とは分ける。",
+      "path": "library/decide-logic/SKILL.md",
+      "metadata": {
+        "capability": [
+          "design"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan",
+          "code"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "explore",
+      "description": "コード修正の前に、関連ファイルと影響範囲を読み取り専用で調査して報告する。/translate の後、実装に着手する前に使う。",
+      "path": "library/explore/SKILL.md",
+      "metadata": {
+        "capability": [
+          "analyze"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan",
+          "code"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "review-implement",
       "description": "実装PRのコードを、受入条件・異常系・ドキュメント整合などの観点で行単位にレビューする。指摘に4段階の重大度（青<緑<黄<赤）を付け、黄・赤が無ければ approve する。インラインコメントで投稿する（投稿前にユーザー確認）。リリース・デプロイ準備まで含めた総合レビューはreview-prを使う。",
       "path": "library/review-implement/SKILL.md",
@@ -41,6 +132,73 @@
         "phase": [
           "plan",
           "code"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "verify-changes",
+      "description": "変更を検証するときに、自動テスト・HTTP確認・UI操作を実行し、動画または画像の証跡と結果を記録・共有する。",
+      "path": "library/verify-changes/SKILL.md",
+      "metadata": {
+        "capability": [
+          "verify"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "test"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "write-docs",
+      "description": "リポジトリのドキュメント（構成・運用・データモデル・API・図）と、draw.ioによる構成図・モジュール依存図・アクティビティ図・ER図を新規作成・分割・更新するときの規約。固定のディレクトリ構成を持たず、TypeScript・Python・Go等の技術スタックとリポジトリの特性（Webアプリ・API・ライブラリ・CLI・IaC・monorepo）を事前に確認し、作る種別・置き場所・図のツールを決める。",
+      "path": "library/write-docs/SKILL.md",
+      "metadata": {
+        "capability": [
+          "write"
+        ],
+        "domain": [
+          "docs"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "any"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "write-pr",
+      "description": "PR本文を作成・更新する。テンプレート（概要・影響範囲・実装・動作確認）を、実際の差分とコマンドの実行結果から書く。確認して欲しい点は3点以内に絞り、更新の履歴は本文ではなくPRコメントに残す。",
+      "path": "library/write-pr/SKILL.md",
+      "metadata": {
+        "capability": [
+          "write"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code",
+          "release"
         ],
         "visibility": [
           "public"

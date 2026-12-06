@@ -93,6 +93,96 @@
       }
     },
     {
+      "name": "implement-data",
+      "description": "データベーススキーマ、マイグレーション、データパイプライン（ETL・変換・取込）を実装する。永続データの形や流れを変える変更で使う。",
+      "path": "library/implement-data/SKILL.md",
+      "metadata": {
+        "capability": [
+          "implement"
+        ],
+        "domain": [
+          "data"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "implement-infra",
+      "description": "IaC（Terraform・Ansible等）、コンテナ、CI/CD、実行環境の設定を実装する。宣言した状態と実環境の差分を扱う変更で使う。",
+      "path": "library/implement-infra/SKILL.md",
+      "metadata": {
+        "capability": [
+          "implement"
+        ],
+        "domain": [
+          "infrastructure"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "implement-interface",
+      "description": "利用者や他システムとの境界（UI・HTTP API・CLI・ライブラリの公開関数）を実装する。入力の検証、契約（型・スキーマ）、エラーの伝え方、互換性が中心になる変更で使う。",
+      "path": "library/implement-interface/SKILL.md",
+      "metadata": {
+        "capability": [
+          "implement"
+        ],
+        "domain": [
+          "frontend",
+          "backend"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "implement-logic",
+      "description": "業務ルール・アルゴリズム・数値計算やシミュレーションなど、入出力から結果を計算する処理を実装する。I/Oから切り離せる中核ロジックの変更で使う。",
+      "path": "library/implement-logic/SKILL.md",
+      "metadata": {
+        "capability": [
+          "implement"
+        ],
+        "domain": [
+          "software",
+          "simulation"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "review-implement",
       "description": "実装PRのコードを、受入条件・異常系・ドキュメント整合などの観点で行単位にレビューする。指摘に4段階の重大度（青<緑<黄<赤）を付け、黄・赤が無ければ approve する。インラインコメントで投稿する（投稿前にユーザー確認）。リリース・デプロイ準備まで含めた総合レビューはreview-prを使う。",
       "path": "library/review-implement/SKILL.md",

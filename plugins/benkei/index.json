@@ -298,6 +298,55 @@
       }
     },
     {
+      "name": "verify-equation",
+      "description": "実装する数式（離散化・係数・近似式・物理量の関係など）をLean 4で証明し、証明に使った定義と実装コードの係数を照合し、数値精度を検証する。証明は formal/lean/ に置く。数式を含む実装の形式検証を追加・更新するときに使う。",
+      "path": "library/verify-equation/SKILL.md",
+      "metadata": {
+        "capability": [
+          "verify"
+        ],
+        "domain": [
+          "simulation",
+          "software"
+        ],
+        "technology": [
+          "lean"
+        ],
+        "phase": [
+          "plan",
+          "code",
+          "test"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "verify-workflow",
+      "description": "状態遷移を持つ処理（ジョブ・承認フロー・リトライ・並行処理・分散プロトコル等）をTLA+で仕様化し、TLCで不変条件と活性を網羅検査する。仕様は formal/tla/ に置き、実装との対応と反例の再現テストまで整える。",
+      "path": "library/verify-workflow/SKILL.md",
+      "metadata": {
+        "capability": [
+          "verify"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "tla"
+        ],
+        "phase": [
+          "plan",
+          "code",
+          "test"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "write-docs",
       "description": "リポジトリのドキュメント（構成・運用・データモデル・API・図）と、draw.ioによる構成図・モジュール依存図・アクティビティ図・ER図を新規作成・分割・更新するときの規約。固定のディレクトリ構成を持たず、TypeScript・Python・Go等の技術スタックとリポジトリの特性（Webアプリ・API・ライブラリ・CLI・IaC・monorepo）を事前に確認し、作る種別・置き場所・図のツールを決める。",
       "path": "library/write-docs/SKILL.md",

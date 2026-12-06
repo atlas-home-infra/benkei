@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Contact Us"
+    url: "https://github.com/atlas-home-infra/benkei/issues"
+    about: "テンプレートに当てはまらない相談はこちら。"

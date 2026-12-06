@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+env:
+  CLAUDE_CODE_VERSION: "2.1.337"
+  CODEX_VERSION: "0.174.0"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/build.py --check
+      - run: python3 tools/release.py version
+      - if: github.event_name == 'pull_request'
+        run: python3 tools/release.py bump-check "origin/${{ github.base_ref }}"
+
+  scripts-cross-os:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: python tools/build.py --check
+      - run: python plugins/benkei/skills/route-skill/scripts/search.py --list > /dev/null
+      - run: python plugins/benkei/shared/setup/check_tools.py
+      - run: python plugins/benkei/library/write-pr/scripts/pr_facts.py HEAD~1 > /dev/null
+        if: github.event_name == 'push'
+
+  install-claude:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "CLAUDE_CONFIG_DIR=$RUNNER_TEMP/claude-home" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+      - run: python3 tools/release.py dist claude "$RUNNER_TEMP/dist"
+      - run: claude plugin validate "$RUNNER_TEMP/dist"
+      - run: claude plugin marketplace add "$RUNNER_TEMP/dist" && claude plugin install benkei@benkei
+      - name: インストール先でリンクと検索を確認
+        run: |
+          P=$(dirname "$(find "$CLAUDE_CONFIG_DIR/plugins/cache" -path '*/.claude-plugin/plugin.json' | head -1)")/..
+          python3 tools/build.py --links "$P"
+          python3 "$P/skills/route-skill/scripts/search.py" --list > /dev/null
+
+  install-codex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "CODEX_HOME=$RUNNER_TEMP/codex-home" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g "@openai/codex@$CODEX_VERSION"
+      - run: python3 tools/release.py dist codex "$RUNNER_TEMP/dist"
+      - run: mkdir -p "$CODEX_HOME" && codex plugin marketplace add "$RUNNER_TEMP/dist" && codex plugin add benkei@benkei
+      - name: インストール先でリンクと検索を確認
+        run: |
+          P="$CODEX_HOME/plugins/cache/benkei/benkei/$(python3 tools/release.py version)"
+          python3 tools/build.py --links "$P"
+          python3 "$P/skills/route-skill/scripts/search.py" --list > /dev/null

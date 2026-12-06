@@ -1,0 +1,63 @@
+# main の CI 成功後、未リリースのバージョンなら dist/codex へ公開し、タグ codex/v<version> と Release を作る。
+name: Deploy codex
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: benkei-deploy-codex
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success'
+      && github.event.workflow_run.event == 'push'
+      && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: dist/codex
+      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SHA }}
+      - id: meta
+        run: |
+          VERSION=$(python3 tools/release.py version)
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "TAG=codex/v$VERSION" >> "$GITHUB_ENV"
+          if git ls-remote --exit-code --tags origin "refs/tags/codex/v$VERSION" > /dev/null; then
+            echo "::notice::codex/v$VERSION は公開済み"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.meta.outputs.skip != 'true'
+        run: python3 tools/release.py dist codex "$RUNNER_TEMP/dist"
+      - if: steps.meta.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          W="$RUNNER_TEMP/publish"
+          if git fetch -q origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH" 2>/dev/null; then
+            git worktree add -q -B "$BRANCH" "$W" "origin/$BRANCH"
+          else
+            git worktree add -q --detach "$W"
+            git -C "$W" checkout -q --orphan "$BRANCH"
+          fi
+          cd "$W"
+          git rm -rqf --ignore-unmatch .
+          cp -a "$RUNNER_TEMP/dist/." .
+          git add -A
+          git commit -qm "release codex v$VERSION (${SHA::7})"
+          git tag -a "$TAG" -m "benkei codex v$VERSION"
+          git push origin "$BRANCH" "$TAG"
+          gh release create "$TAG" --verify-tag --title "benkei codex v$VERSION" --notes "main ${SHA::7} から生成"

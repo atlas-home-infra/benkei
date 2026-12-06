@@ -1,0 +1,14 @@
+{
+  "name": "benkei",
+  "owner": { "name": "atlas-home-infra" },
+  "metadata": {
+    "description": "Benkei — DevOps横断のAgent Toolkit（Claude Code用Marketplace）"
+  },
+  "plugins": [
+    {
+      "name": "benkei",
+      "source": "./plugins/benkei",
+      "description": "DevOps横断のSkill Libraryとroute-skillによる動的ルーティング"
+    }
+  ]
+}

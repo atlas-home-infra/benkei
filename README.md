@@ -1,3 +1,5 @@
+<img src="plugins/benkei/assets/icon.svg" alt="" width="96" align="right">
+
 # Benkei
 
 Claude Code・Codex 向けの DevOps 横断 Agent Toolkit。

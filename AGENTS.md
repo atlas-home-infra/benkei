@@ -29,14 +29,15 @@ Claude Code・Codex 向けの DevOps 横断 Agent Toolkit。1 repo が Marketpla
 
 ## Git・GitHub
 
+- 作業は `main` から分けたブランチで行い、PR を経由して `main` に取り込む。
 - ブランチ: `(feat|fix|docs|refactor|ci|chore)/<issue番号>-<slug>`
 - PR 本文は write-pr skill と `.github/pull_request_template.md` に従う。
 
 ## リリース
 
-1. 通常の変更は、バージョンを据え置いて `main` にマージする。
+1. 通常の PR は、バージョンを据え置いて `main` にマージする。
 2. 変更をまとめて公開するタイミングで、リリース PR を作り、Claude Code と Codex の `plugin.json` の `version` を同じ新しい値に更新する。`python3 tools/release.py version` で一致を確認する。
-3. リリース PR をマージする。`main` の CI 成功後、配布済みより新しい版を `deploy-claude.yml`・`deploy-codex.yml` が公開する。
+3. リリース PR をマージする。`main` の CI 成功後、配布済みより新しい版を `deploy-claude.yml`・`deploy-codex.yml` が自動で公開する。
 4. `dist/claude` と `dist/codex` それぞれへの push 成功を確認する。そのランタイムのリリースは push 成功で完了する。
 
 ## 応答・文章

@@ -17,7 +17,7 @@ codex plugin marketplace add atlas-home-infra/benkei --ref dist/codex
 codex plugin add benkei@benkei
 ```
 
-`main` に蓄積した変更をまとめてリリースする。利用者向けの公開先は `dist/claude` と `dist/codex`。 [リリース手順](AGENTS.md#リリース)
+作業ブランチから `main` に取り込んだ変更をまとめ、リリース PR のマージ後に自動で公開する。利用者向けの公開先は `dist/claude` と `dist/codex`。 [リリース手順](AGENTS.md#リリース)
 
 ## Skill
 

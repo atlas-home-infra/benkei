@@ -11,7 +11,7 @@ metadata:
 
 # ドキュメントを書く
 
-固定の構成表を持たない。書き始める前にリポジトリの実態を確かめ、作る種別・置き場所・図のツールを決める。リポジトリに既存の規約（`CLAUDE.md`・`AGENTS.md`・`docs/README.md`・既存の配置）があればそちらを優先する。ドキュメントは、定義元（コード・設定・IaC）を変えたのと同じ PR で更新する。
+固定の構成表を持たない。書き始める前にリポジトリの実態を確かめ、作る種別・置き場所・図のツールを決める。リポジトリに既存の規約（`CLAUDE.md`・`AGENTS.md`・`docs/README.md`・既存の配置）があればそちらを優先する。利用者に影響する変更の文書は、定義元（コード・設定・IaC）と同じ PR で更新する。
 
 ## Phase 1: 対象を決める
 
@@ -37,7 +37,7 @@ metadata:
 
 ### STEP 1.3: 作る種別を選ぶ
 
-種別ごとに**フォルダ**を切り、配下に topic 単位でファイルを置く。1つの `.md` に種別全体を書かない。該当する種別だけ作る。
+まず既存文書の該当節を更新する。独立した参照先が必要になったら、種別とトピックに応じて文書を分ける。
 
 | フォルダ | 作る条件 | 配下のファイル（topic単位の例） | 定義元の例 |
 |---|---|---|---|
@@ -50,8 +50,6 @@ metadata:
 
 - 各フォルダに `README.md`（そのフォルダの概要と索引）を置く。
 - 設計判断（選択肢・採否の経緯）は Issue などコード外に起票する。docs には決定した結果（現在の設計）と、設定値の理由だけを書く。経緯を書くための `decisions/` は作らない。
-- 1ファイル=1 topic。対象が複数ある種別（テーブル、エンドポイント、コンテナなど）は**対象ごとにファイルを分ける**。
-- 内容が少ないうちも、フォルダは切る。最初は `README.md` と必要なファイルだけでよい。
 - 定義元がある種別は、冒頭に定義元を明記する。複製は最小にする。
 - 各フォルダの `README.md` には、そのフォルダの概要と索引だけを書く。「更新」節は置かない（履歴は git が持つ）。
 
@@ -62,49 +60,8 @@ metadata:
 - 単一コンポーネント: `docs/<種別>/`
 - monorepo: `docs/<component>/<種別>/` またはパッケージ内の `docs/`（リポジトリの慣習に合わせる）
 - 全体構成図とcomponent間の関係は `docs/architecture/overview.md`、モジュール配置は `docs/architecture/<component>/modules.md` に記載する。
-- 各componentに `development.md` と `production.md` を置く。環境ごとの違いを記載し、同じ部分は「developmentと同じ」等と明記して該当箇所へリンクする。
-- **構成**（`architecture/`）と**運用**（`operations/`）は別フォルダにする。1ファイルに異なる粒度（設計とコマンド）を同居させない。
-- 各componentの `modules.md` にモジュール構成図と依存関係表を載せる。図は同じcomponentの `diagrams/modules.drawio` と `diagrams/modules.svg` に置く。
-- 矢印は依存元から依存先へ向け、呼び出し・型/スキーマ参照・コード生成・通信・設定参照などの関係をラベルで示す。実行時と生成/初期化時を区別し、根拠となるソースや設定へリンクする。未実装は計画と明記する。
-
-例:
-
-```text
-# Next.js + Prisma + Docker + AWS
-docs/architecture/
-  README.md  overview.md
-  application/  README.md  modules.md  development.md  production.md
-  database/     README.md  modules.md  development.md  production.md  connection.md
-  tailscale/    README.md  modules.md  development.md  production.md
-  diagrams/
-docs/database/
-  README.md
-  data-model/   er.md  tables/account.md  tables/category.md ...
-  operations/   commands.md  troubleshooting.md
-  diagrams/
-docs/operations/
-  README.md  development/  production/
-docs/testing/
-  README.md  isolation.md  running.md
-
-# Python API（FastAPI + SQLAlchemy + Alembic）
-docs/
-  api/            users.md  orders.md  errors.md
-  data-model/     er.md  tables/user.md ...   # 定義元は SQLAlchemy モデル
-  operations/     setup.md  migration.md
-  architecture/   overview.md
-
-# Pythonライブラリ
-docs/
-  architecture/   overview.md
-  api/            <公開モジュールごと>.md
-  testing/        strategy.md
-
-# Terraform
-docs/<module>/
-  architecture/   overview.md
-  operations/     apply.md  troubleshooting.md
-```
+- 環境ごとの手順は差分を示し、共通部分にはリンクする。独立して参照する環境はファイルを分ける。
+- 構成図で依存関係を示す場合は、矢印を依存元から依存先へ向け、呼び出し・通信などの関係をラベルで示す。実行時と生成・初期化時を区別し、定義元へリンクする。
 
 ## Phase 2: 書く
 
@@ -126,8 +83,9 @@ docs/<module>/
 - 検証結果は、docsではなくIssue・PRに書く。そこから「満たすべき条件」だけを、日付・結果を含めずにdocsへ整理する。
 - Issue / PR番号・Issue名を書かない。未整備のことは「今後整備する」と書く。
 - 手順書（`operations/`のセットアップ・検証・デプロイ・復旧など）は、Phase > STEP構成で書く。Phaseは目的ごとの大区分、STEPはPhase内の実行順の作業とする。各STEPにコマンドと確認事項を置き、Phase・STEPの見出しは番号付きにする。前提・信頼境界など手順外の注意は、末尾の独立節にまとめる。
-- 手順書は、処理の順序・条件分岐・異常系がある手順にフロー図（STEP 3.1 のアクティビティ図）を載せる。図は該当STEPの直下に置き、Phase・STEPの順序と対応させる。フロー図は概念（主要な段階と分岐）に絞り、コマンド名・回数・パスなどの詳細は書かない。図の近くに正本（コード）へのリンクを置き、詳細はコードを正とする。手順全体（全Phase）の流れを示す図は文書の冒頭（Phase一覧の直後）に置き、個別の処理の図は該当STEPの直下に置く。図が不要なのは単純な1〜2コマンドの手順だけ。
-- 簡潔・高密度に書き、物語調にしない。言語はリポジトリの既存ドキュメントに合わせる。
+- 手順書は、分岐や復旧経路を手順の一覧で追いにくい場合にフロー図（STEP 3.1 のアクティビティ図）を載せる。図は該当STEPの直下に置き、Phase・STEPの順序と対応させる。フロー図は概念（主要な段階と分岐）に絞り、コマンド名・回数・パスなどの詳細は書かない。図の近くに正本（コード）へのリンクを置き、詳細はコードを正とする。手順全体（全Phase）の流れを示す図は文書の冒頭（Phase一覧の直後）に置き、個別の処理の図は該当STEPの直下に置く。
+- 読み手が最初に知りたい結論や操作を先に置く。画面の項目名・コマンド名・仕様の用語は表記を揃え、同じ内容の言い換えを省く。
+- 手順は番号付きリスト、比較や対応関係は表、文章で追いにくい分岐は図を使う。同じ内容を本文と表・図に繰り返さない。
 - 実装と一致することを、コードや設定を開いて確認してから書く。
 - 文書はDRYにする。同じ事実・表・説明を複数の文書に書かず、1か所（管理元）に書いて、他はリンクで参照する。repoをまたぐ場合も同じ。
 - 定義元（コード・設定・IaC・他の文書）がある情報は、定義元へのリンクと補足だけにする。
@@ -151,7 +109,7 @@ docs/<module>/
 
 ## Phase 3: 図を描く
 
-完了条件: 編集元と SVG がそろい、書き出した図を目視で確かめている。
+完了条件: 図が必要な場合、編集元と SVG がそろい、書き出した図を目視で確かめている。
 
 ### STEP 3.1: 種類とツールを決める
 

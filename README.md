@@ -17,7 +17,7 @@ codex plugin marketplace add atlas-home-infra/benkei --ref dist/codex
 codex plugin add benkei@benkei
 ```
 
-通常の変更は現在のバージョンで検証し、リリース時にまとめてバージョンを上げる。`main` の CI 成功後、配布済みより新しい版が `dist/claude`・`dist/codex` に push された時点で、そのランタイムのリリースが完了する。
+`main` に蓄積した変更をまとめてリリースする。利用者向けの公開先は `dist/claude` と `dist/codex`。 [リリース手順](AGENTS.md#リリース)
 
 ## Skill
 

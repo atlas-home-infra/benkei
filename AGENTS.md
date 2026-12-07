@@ -15,8 +15,7 @@ Claude Code・Codex 向けの DevOps 横断 Agent Toolkit。1 repo が Marketpla
 1. frontmatter に `name`・`description`・`metadata` を書く。語彙は `schemas/vocabulary.json`、複数値はカンマ区切り。
 2. 共通文書は `[..](../../shared/<file>.md)` の相対リンクで参照する。Plugin 外（`../../../` 以上）は参照しない。キャッシュへコピーされると切れる。
 3. `python3 tools/build.py` を実行し、生成物も一緒にコミットする。
-4. バージョンはリリースを用意するときに上げる。通常の変更は現在のバージョンで検証し、まとめて配布する。リリース時は両ランタイムの `plugin.json` の `version` を揃える。
-5. `python3 tools/build.py --check` と `python3 tools/release.py version` が通ることを確認する。
+4. `python3 tools/build.py --check` と `python3 tools/release.py version` が通ることを確認する。
 
 ## skill の書き方
 
@@ -32,7 +31,13 @@ Claude Code・Codex 向けの DevOps 横断 Agent Toolkit。1 repo が Marketpla
 
 - ブランチ: `(feat|fix|docs|refactor|ci|chore)/<issue番号>-<slug>`
 - PR 本文は write-pr skill と `.github/pull_request_template.md` に従う。
-- main の CI 成功後、配布済みよりバージョンが新しい場合に `deploy-claude.yml`・`deploy-codex.yml` が `dist/claude`・`dist/codex` へ公開する。該当する配布ブランチへの push 成功をリリースの完了とする。
+
+## リリース
+
+1. 通常の変更は、バージョンを据え置いて `main` にマージする。
+2. 変更をまとめて公開するタイミングで、リリース PR を作り、Claude Code と Codex の `plugin.json` の `version` を同じ新しい値に更新する。`python3 tools/release.py version` で一致を確認する。
+3. リリース PR をマージする。`main` の CI 成功後、配布済みより新しい版を `deploy-claude.yml`・`deploy-codex.yml` が公開する。
+4. `dist/claude` と `dist/codex` それぞれへの push 成功を確認する。そのランタイムのリリースは push 成功で完了する。
 
 ## 応答・文章
 

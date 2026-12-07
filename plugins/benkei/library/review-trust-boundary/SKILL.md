@@ -52,4 +52,10 @@ rg -n "listen|bind|ports:|0\.0\.0\.0|127\.0\.0\.1|proxy_pass|upstream|ingress" <
 
 完了条件: 根拠のある問題と確認事項が分かれ、修正条件が示されている。
 
-指摘は review-changes と同じ重大度（:large_blue_circle: < :green_circle: < :yellow_circle: < :red_circle:）で、経路・到達主体・発生条件・影響・参照箇所を書く。修正は合意した前提を満たす条件として示し、実装は依頼された範囲で行う。
+### STEP 3.1: 指摘を書く
+
+[共通の基準](../../shared/review-severity.md)で書き、経路と到達できる主体を添える。
+
+### STEP 3.2: 修正条件を示す
+
+合意した前提を満たす条件として示す。実装は依頼された範囲で行う。

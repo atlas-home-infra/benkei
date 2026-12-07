@@ -50,4 +50,10 @@ package.json・pyproject.toml・Cargo.toml・go.mod・Dockerfile の `FROM`・`.
 
 完了条件: 依存ごとの判定と、必要な対応が示されている。
 
-review-changes と同じ重大度と判定で報告する。代替案（標準機能・既存依存・より小さい依存）があれば示す。
+### STEP 3.1: 指摘を書く
+
+[共通の基準](../../shared/review-severity.md)で書く。代替案（標準機能・既存依存・より小さい依存）があれば示す。
+
+### STEP 3.2: 判定する
+
+review-changes と同じ基準で判定する。

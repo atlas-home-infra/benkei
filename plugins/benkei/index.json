@@ -545,10 +545,11 @@
     },
     {
       "name": "verify-workflow",
-      "description": "状態遷移を持つ処理（ジョブ・承認フロー・リトライ・並行処理・分散プロトコル等）をTLA+で仕様化し、TLCで不変条件と活性を網羅検査する。仕様は formal/tla/ に置き、実装との対応と反例の再現テストまで整える。",
+      "description": "状態遷移を持つ処理（ジョブ・承認フロー・リトライ・並行処理・分散プロトコル等）を、テストと実装の前にTLA+で設計し、TLCで不変条件と活性を網羅検査する。仕様のアクションからテストの分岐を導き、実装との対応と反例の再現テストまで整える。仕様は formal/tla/ に置く。",
       "path": "library/verify-workflow/SKILL.md",
       "metadata": {
         "capability": [
+          "design",
           "verify"
         ],
         "domain": [

@@ -32,7 +32,7 @@ Claude Code・Codex 向けの DevOps 横断 Agent Toolkit。1 repo が Marketpla
 
 - ブランチ: `(feat|fix|docs|refactor|ci|chore)/<issue番号>-<slug>`
 - PR 本文は write-pr skill と `.github/pull_request_template.md` に従う。
-- CI（`ci.yml`）が main で成功すると、`deploy-claude.yml`・`deploy-codex.yml` が `dist/claude`・`dist/codex` へ公開する。
+- CI（`ci.yml`）が main で成功すると、`deploy-claude.yml`・`deploy-codex.yml` が `dist/claude`・`dist/codex` へ公開する。該当する配布ブランチへの push 成功をリリースの完了とする。
 
 ## 応答・文章
 

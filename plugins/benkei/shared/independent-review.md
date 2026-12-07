@@ -1,6 +1,6 @@
 # 独立レビューを依頼する
 
-実装を担当していない agent を起動する。Claude Code ではプラグインの `benkei:principles-reviewer`、Codex では実装の会話履歴を引き継がない新規サブエージェントを使う。Codex には [agent 定義](../agents/principles-reviewer.md)の本文を読み、従うよう依頼する。
+実装を担当していない agent を起動する。Claude Code では Agent ツールの `subagent_type` に `benkei:principles-reviewer` を指定する。Codex では実装の会話履歴を引き継がない新規サブエージェントを使う。Codex には [agent 定義](../agents/principles-reviewer.md)の本文を読み、従うよう依頼する。agent がプラグイン内の参照資料を読めない場合は、依頼元が該当箇所を依頼に添える。
 
 依頼には、対象コミットまたは未コミット変更を含む差分、対象ファイル、受入条件の原文と出典、プロジェクト規約、検証結果、agent 定義の絶対パスを含める。PR や過去コミットのレビューでは、対象の head と同じ版の作業ツリーか、その版の関連ファイルを渡す。取得できない資料を伝え、該当する判定は未確認とする。差分の取得にシェルが必要な場合は、差分そのものか、読み取り可能なファイルを渡す。HTTP・gRPC API の契約変更では、該当する Google AIP の一次資料を、agent が読めるファイルか該当箇所の抜粋として渡す。
 

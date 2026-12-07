@@ -17,7 +17,7 @@ codex plugin marketplace add atlas-home-infra/benkei --ref dist/codex
 codex plugin add benkei@benkei
 ```
 
-`main` は開発版。リリースは `dist/claude`・`dist/codex` に置く。
+`main` の CI 成功後、配布先の `dist/claude`・`dist/codex` への push が成功した時点で、そのランタイムのリリースが完了する。
 
 ## Skill
 
@@ -36,6 +36,8 @@ codex plugin add benkei@benkei
 外部ツールの導入は [setup](plugins/benkei/shared/setup/README.md)。
 
 `expose` に入れた Skill はランタイムが直接発見する。それ以外は `route-skill` 経由で読み込む。
+
+Claude Code では `benkei:principles-reviewer` をサブエージェントとして指定すると、差分を受入条件・開発原則・該当する Google AIP と照合できる。 [独立レビューの依頼方法](plugins/benkei/shared/independent-review.md)
 
 ## 構成
 

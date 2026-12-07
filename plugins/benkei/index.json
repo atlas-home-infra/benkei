@@ -663,7 +663,7 @@
     },
     {
       "name": "write-release",
-      "description": "リリースを準備する。前回のリリースからの変更を集め、バージョン（semver 等）を決め、CHANGELOG・リリースノートを書き、バージョンの更新・タグ・GitHub Release の作成を行う。タグの push と Release の公開はユーザーの承認後に行う。",
+      "description": "本番配布先に出す変更とバージョンを確定し、既定の公開手順で push を確認する。CHANGELOG・リリースノート・タグはプロジェクトで必要な場合に扱う。",
       "path": "library/write-release/SKILL.md",
       "metadata": {
         "capability": [

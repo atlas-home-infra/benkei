@@ -19,6 +19,7 @@ Windows では `python3` の代わりに `py -3` を使う。
 | [plantuml / dot / mmdc](#plantuml--dot--mmdc) | write-docs | 既存の図がその形式のとき |
 | [tla（java + tla2tools.jar）](#tla) | verify-workflow | TLA+ で検証するとき |
 | [lean（elan・lake）](#lean) | verify-equation | Lean 4 で証明するとき |
+| [node / cargo](#node--cargo) | verify-logic | TypeScript・Rust を検証するとき |
 
 ## python
 
@@ -121,3 +122,14 @@ lake build
 ```
 
 エディタは VS Code の拡張「Lean 4」（`leanprover.lean4`）を使う。
+
+## node / cargo
+
+verify-logic の言語別の道具（Hypothesis・fast-check・proptest 等）は、各プロジェクトの開発用依存として入れる。ここでは実行環境だけを入れる。
+
+| ツール | Windows | macOS | Linux |
+| --- | --- | --- | --- |
+| node（Node.js LTS） | `winget install OpenJS.NodeJS.LTS` | `brew install node` | [公式の手順](https://nodejs.org/en/download/package-manager) または nvm |
+| cargo（Rust） | `winget install Rustlang.Rustup` | `curl https://sh.rustup.rs -sSf \| sh` | 同左 |
+
+nightly が必要な道具（Miri・cargo-fuzz）は `rustup toolchain install nightly --component miri` で入れる。

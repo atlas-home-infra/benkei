@@ -352,6 +352,32 @@
       }
     },
     {
+      "name": "verify-logic",
+      "description": "実装した計算ロジック・業務ルール・アルゴリズムの正しさを、言語ごとの道具（型検査、性質ベーステスト、ミューテーションテスト、分岐カバレッジ、ファジング・モデル検査）で検証する。Python・TypeScript・Rust に対応し、言語別の手順は references/ にある。既存テストを実行して証跡を残すだけなら verify-changes、数式の証明は verify-equation、状態遷移は verify-workflow を使う。",
+      "path": "library/verify-logic/SKILL.md",
+      "metadata": {
+        "capability": [
+          "verify"
+        ],
+        "domain": [
+          "software",
+          "simulation"
+        ],
+        "technology": [
+          "python",
+          "typescript",
+          "rust"
+        ],
+        "phase": [
+          "code",
+          "test"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "verify-workflow",
       "description": "状態遷移を持つ処理（ジョブ・承認フロー・リトライ・並行処理・分散プロトコル等）をTLA+で仕様化し、TLCで不変条件と活性を網羅検査する。仕様は formal/tla/ に置き、実装との対応と反例の再現テストまで整える。",
       "path": "library/verify-workflow/SKILL.md",

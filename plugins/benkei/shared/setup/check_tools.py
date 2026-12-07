@@ -32,10 +32,12 @@ TOOLS: dict[str, tuple[list[str], dict[str, list[str]]]] = {
     "plantuml": (["plantuml"], {}),
     "dot": (["dot"], {}),
     "mmdc": (["mmdc"], {}),
+    "node": (["node"], {}),
+    "cargo": (["cargo"], {"Windows": ["~/.cargo/bin/cargo.exe"], "Darwin": ["~/.cargo/bin/cargo"], "Linux": ["~/.cargo/bin/cargo"]}),
 }
 
 
-ANCHORS = {"elan": "lean", "lake": "lean", "java": "tla", "plantuml": "plantuml--dot--mmdc", "dot": "plantuml--dot--mmdc", "mmdc": "plantuml--dot--mmdc"}
+ANCHORS = {"elan": "lean", "lake": "lean", "java": "tla", "plantuml": "plantuml--dot--mmdc", "dot": "plantuml--dot--mmdc", "mmdc": "plantuml--dot--mmdc", "node": "node--cargo", "cargo": "node--cargo"}
 
 
 def find_tla() -> str | None:

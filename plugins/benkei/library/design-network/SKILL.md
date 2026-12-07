@@ -67,6 +67,10 @@ python3 scripts/check_cidr.py --within 10.20.0.0/16 --reserve 5 \
 
 完了条件: 構成図・アドレス表・フロー表と、未決事項がそろっている。
 
-- 構成図は write-docs の規約で draw.io を使って描く。セグメント・入口・接続先・フローの向きが読み取れるようにする。
-- アドレス表、フロー表、決めた理由、残した単一障害点と未決事項を文書にする。
-- 実装に進むときは implement-infra を、できあがった経路の点検には review-trust-boundary を使う。
+### STEP 3.1: 構成図を描く
+
+write-docs の規約で draw.io を使って描く。セグメント・入口・接続先・フローの向きが読み取れるようにする。
+
+### STEP 3.2: 文書にする
+
+アドレス表、フロー表、決めた理由、残した単一障害点と未決事項を書く。実装は implement-infra、できあがった経路の点検は review-trust-boundary で行う。

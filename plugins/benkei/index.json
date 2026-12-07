@@ -70,6 +70,30 @@
       }
     },
     {
+      "name": "design-network",
+      "description": "ネットワークを設計する。通信の要件から、アドレス計画（CIDR）、セグメント分割、許可する通信の一覧（フロー表）、入口・出口、名前解決、拠点・VPN・クラウド間の接続、冗長化を決め、構成図と表にまとめる。クラウドの VPC、オンプレミス・自宅の LAN、コンテナ・Kubernetes のネットワークに使う。設定の実装は implement-infra、既存の公開経路の点検は review-trust-boundary を使う。",
+      "path": "library/design-network/SKILL.md",
+      "metadata": {
+        "capability": [
+          "design"
+        ],
+        "domain": [
+          "infrastructure",
+          "security"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan",
+          "code"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "explore",
       "description": "コード修正の前に、関連ファイルと影響範囲を読み取り専用で調査して報告する。/translate の後、実装に着手する前に使う。",
       "path": "library/explore/SKILL.md",

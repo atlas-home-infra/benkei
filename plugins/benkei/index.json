@@ -183,6 +183,53 @@
       }
     },
     {
+      "name": "implement-observability",
+      "description": "ログ・メトリクス・トレース・アラート・ダッシュボード・ヘルスチェックを実装する。異常と変更の効果を検知でき、検知した人が対処につなげられる監視を作る。SLO の定義とアラートの閾値もここで扱う。",
+      "path": "library/implement-observability/SKILL.md",
+      "metadata": {
+        "capability": [
+          "implement"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code",
+          "monitor"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "respond-incident",
+      "description": "本番などで起きている障害に対応する。影響範囲を把握し、原因究明より先に影響を止める緩和策（ロールバック・機能の無効化・切り替え）を取り、時系列を記録して、収束後に振り返り（ポストモーテム）を書く。障害ではない不具合の調査は troubleshoot-* を使う。",
+      "path": "library/respond-incident/SKILL.md",
+      "metadata": {
+        "capability": [
+          "troubleshoot",
+          "operate"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "operate",
+          "monitor"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "review-changes",
       "description": "コードや設定の変更をレビューし、行単位の指摘に4段階の重大度（青<緑<黄<赤）を付けて、承認・修正要求・判断保留を判定する。PR（GitHub・Gitea）にも、PRを使わない開発のブランチ差分・コミット範囲・未コミットの変更にも使う。変更がリリース・デプロイなど後続工程に影響する場合はその準備も評価する。PRへの投稿は内容の承認後に行う。",
       "path": "library/review-changes/SKILL.md",
@@ -275,6 +322,29 @@
           "code",
           "deploy",
           "operate"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "run-deploy",
+      "description": "リリースした成果物・設定・データ移行を対象環境へ反映する作業を計画し、実行する。前提条件、移行の順序、段階的な展開、反映後の確認、中止とロールバックの基準を決めてから進める。CI/CD やIaCの設定を書くだけなら implement-infra を使う。",
+      "path": "library/run-deploy/SKILL.md",
+      "metadata": {
+        "capability": [
+          "operate"
+        ],
+        "domain": [
+          "infrastructure",
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "deploy"
         ],
         "visibility": [
           "public"
@@ -534,6 +604,52 @@
         "phase": [
           "code",
           "release"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "write-release",
+      "description": "リリースを準備する。前回のリリースからの変更を集め、バージョン（semver 等）を決め、CHANGELOG・リリースノートを書き、バージョンの更新・タグ・GitHub Release の作成を行う。タグの push と Release の公開はユーザーの承認後に行う。",
+      "path": "library/write-release/SKILL.md",
+      "metadata": {
+        "capability": [
+          "write"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "release"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "write-runbook",
+      "description": "運用手順書（runbook）を書く・更新する。日常の運用操作、定期作業、アラートを受けたときの確認と対処、バックアップからの復旧を、他の人がそのまま実行できるコマンドと判断基準で書く。障害の最中の対応は respond-incident を使う。",
+      "path": "library/write-runbook/SKILL.md",
+      "metadata": {
+        "capability": [
+          "write"
+        ],
+        "domain": [
+          "infrastructure",
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "operate",
+          "monitor"
         ],
         "visibility": [
           "public"

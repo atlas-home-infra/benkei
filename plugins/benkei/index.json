@@ -70,6 +70,32 @@
       }
     },
     {
+      "name": "design-ci-cd",
+      "description": "CI・リリース・デプロイをつなぐパイプラインを設計する。起動条件、必須チェック、成果物の識別、本番への昇格、権限、並行実行、失敗時の停止と切り戻し、受入条件を決める。ワークフローの実装は implement-infra、デプロイ実行は run-deploy を使う。",
+      "path": "library/design-ci-cd/SKILL.md",
+      "metadata": {
+        "capability": [
+          "design"
+        ],
+        "domain": [
+          "infrastructure"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan",
+          "build",
+          "test",
+          "release",
+          "deploy"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "design-contract",
       "description": "システム間・モジュール間・ツール間でやり取りするデータの契約（キー・型・単位・意味・必須かどうか・検証条件・互換性）を設計する。実際の出力・入力を根拠に、複数の実装（例: 別のソルバー・別のサービス・別の形式）で共通にできる部分と固有の部分を切り分け、スキーマとして1か所に定義する。ファイル形式・API・CLI の入出力・イベント・設定にも使う。契約の実装は implement-interface、振る舞いの判断は decide-logic を使う。",
       "path": "library/design-contract/SKILL.md",
@@ -166,7 +192,7 @@
     },
     {
       "name": "implement-infra",
-      "description": "IaC（Terraform・Ansible等）、コンテナ、CI/CD、実行環境の設定を実装する。宣言した状態と実環境の差分を扱う変更で使う。",
+      "description": "IaC（Terraform・Ansible等）、コンテナ、CI/CD、実行環境の設定を実装する。宣言した状態と実環境の差分を扱う変更で使う。CI/CD パイプラインの設計は design-ci-cd を使う。",
       "path": "library/implement-infra/SKILL.md",
       "metadata": {
         "capability": [

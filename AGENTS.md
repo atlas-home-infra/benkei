@@ -33,12 +33,30 @@ Claude Code・Codex 向けの DevOps 横断 Agent Toolkit。1 repo が Marketpla
 - ブランチ: `(feat|fix|docs|refactor|ci|chore)/<issue番号>-<slug>`
 - PR 本文は write-pr skill と `.github/pull_request_template.md` に従う。
 
+### main のブランチ保護
+
+リポジトリの **Settings → Branches** で `main` を保護する。PR 経由のマージと下表の CI チェック成功を必須にし、管理者にも適用する。force push とブランチ削除は禁止する。
+
+| 必須チェック | 対象 |
+| --- | --- |
+| `check` | 生成物とバージョン |
+| `scripts-cross-os (ubuntu-latest)`、`scripts-cross-os (windows-latest)`、`scripts-cross-os (macos-latest)` | OS ごとのスクリプト |
+| `install-claude`、`install-codex` | 両ランタイムのインストール |
+
 ## リリース
 
 1. 通常の PR は、バージョンを据え置いて `main` にマージする。
 2. 変更をまとめて公開するタイミングで、リリース PR を作り、Claude Code と Codex の `plugin.json` の `version` を同じ新しい値に更新する。`python3 tools/release.py version` で一致を確認する。
 3. リリース PR をマージする。`main` の CI 成功後、配布済みより新しい版を `deploy-claude.yml`・`deploy-codex.yml` が自動で公開する。
 4. `dist/claude` と `dist/codex` それぞれへの push 成功を確認する。そのランタイムのリリースは push 成功で完了する。
+
+### 片方の配布に失敗した場合
+
+1. Actions で、リリース対象の `main` コミットの CI が成功していることを確認する。`Deploy claude` と `Deploy codex` のログで checkout した元コミットを照合し、失敗した側の run ID と原因を特定する。失敗したジョブのログは `gh run view <run-id> --log-failed` で確認できる。
+2. 一時的な失敗を解消したら、その配布 run の **Re-run failed jobs** を選ぶ。CLI では `gh run rerun <run-id> --failed` を使い、`gh run watch <run-id> --exit-status` で結果を確認する。元の CI が検証したコミットを再利用する。コミットの修正が必要なら、修正 PR を `main` にマージして CI から配布する。
+3. Actions の結果と、`dist/claude`・`dist/codex` の各 `plugin.json` の版を確認する。同版または新版が既に公開済みの場合は再実行が push を省略するため、ログと配布済みの版を照合する。配布先に直接 push しない。
+
+[GitHub Actions の再実行](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)
 
 ## 応答・文章
 

@@ -208,6 +208,32 @@
       }
     },
     {
+      "name": "review-dependencies",
+      "description": "依存ライブラリ・ツール・ベースイメージ・GitHub Actions 等の追加や更新をレビューする。必要性、保守状況、ライセンス、既知の脆弱性、バージョン固定とロックファイル、破壊的変更の影響を評価する。差分の一般的なレビューは review-changes を使う。",
+      "path": "library/review-dependencies/SKILL.md",
+      "metadata": {
+        "capability": [
+          "review"
+        ],
+        "domain": [
+          "security",
+          "software",
+          "infrastructure"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code",
+          "build",
+          "release"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "review-issue",
       "description": "GitHub・GiteaのIssueをDevOpsの8工程でレビューし、着手条件の不足・矛盾を指摘する。品質特性・根拠・重大度を別軸で評価する。PRの差分レビューには使用しない。",
       "path": "library/review-issue/SKILL.md",
@@ -223,6 +249,32 @@
         ],
         "phase": [
           "plan"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "review-trust-boundary",
+      "description": "公開ポート・リバースプロキシ・認証ゲートウェイ・本人情報ヘッダーやトークンの信頼性など、システムの信頼境界をレビューする。誰がどの経路で到達でき、どこで本人確認・認可しているかを洗い出し、迂回できる経路を評価する。差分の一般的なレビューは review-changes を使う。",
+      "path": "library/review-trust-boundary/SKILL.md",
+      "metadata": {
+        "capability": [
+          "review"
+        ],
+        "domain": [
+          "security",
+          "infrastructure",
+          "backend"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code",
+          "deploy",
+          "operate"
         ],
         "visibility": [
           "public"

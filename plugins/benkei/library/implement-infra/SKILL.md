@@ -1,6 +1,6 @@
 ---
 name: implement-infra
-description: IaC（Terraform・Ansible等）、コンテナ、CI/CD、実行環境の設定を実装する。宣言した状態と実環境の差分を扱う変更で使う。
+description: IaC（Terraform・Ansible等）、コンテナ、CI/CD、実行環境の設定を実装する。宣言した状態と実環境の差分を扱う変更で使う。CI/CD パイプラインの設計は design-ci-cd を使う。
 metadata:
   capability: implement
   domain: infrastructure
@@ -12,6 +12,10 @@ metadata:
 # インフラを実装する
 
 [共通手順](../../shared/implement-core.md)に従い、対応する STEP に以下を加える。
+
+## STEP 1.2 に加えること
+
+CI/CD パイプラインの起動条件・検証ゲート・配布先・復旧方針が決まっていなければ、design-ci-cd で設計する。
 
 ## STEP 2.2 に加える判断基準
 

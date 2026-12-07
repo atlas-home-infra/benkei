@@ -48,7 +48,7 @@
     },
     {
       "name": "decide-logic",
-      "description": "機能の動作やアルゴリズムを判断するときに、入出力、条件分岐、状態遷移、例外、副作用と不変条件を決める。責務分担や実装ファイルの決定とは分ける。",
+      "description": "機能の動作やアルゴリズムを判断するときに、入出力、条件分岐、状態遷移、例外、副作用と不変条件を決める。責務分担や実装ファイルの決定とは分ける。データ形式・API などの契約は design-contract を使う。",
       "path": "library/decide-logic/SKILL.md",
       "metadata": {
         "capability": [
@@ -56,6 +56,32 @@
         ],
         "domain": [
           "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan",
+          "code"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "design-contract",
+      "description": "システム間・モジュール間・ツール間でやり取りするデータの契約（キー・型・単位・意味・必須かどうか・検証条件・互換性）を設計する。実際の出力・入力を根拠に、複数の実装（例: 別のソルバー・別のサービス・別の形式）で共通にできる部分と固有の部分を切り分け、スキーマとして1か所に定義する。ファイル形式・API・CLI の入出力・イベント・設定にも使う。契約の実装は implement-interface、振る舞いの判断は decide-logic を使う。",
+      "path": "library/design-contract/SKILL.md",
+      "metadata": {
+        "capability": [
+          "design"
+        ],
+        "domain": [
+          "software",
+          "simulation",
+          "data",
+          "backend"
         ],
         "technology": [
           "any"
@@ -162,7 +188,7 @@
     },
     {
       "name": "implement-interface",
-      "description": "利用者や他システムとの境界（UI・HTTP API・CLI・ライブラリの公開関数）を実装する。入力の検証、契約（型・スキーマ）、エラーの伝え方、互換性が中心になる変更で使う。",
+      "description": "利用者や他システムとの境界（UI・HTTP API・CLI・ライブラリの公開関数）を実装する。入力の検証、契約（型・スキーマ）、エラーの伝え方、互換性が中心になる変更で使う。契約そのものの設計は design-contract を使う。",
       "path": "library/implement-interface/SKILL.md",
       "metadata": {
         "capability": [

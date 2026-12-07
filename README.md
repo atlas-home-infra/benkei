@@ -25,7 +25,7 @@ codex plugin add benkei@benkei
 | --- | --- |
 | 分析 | translate, explore |
 | 計画 | write-issue, review-issue |
-| 設計 | decide-logic, assign-responsibilities, decide-implementation-location, design-network |
+| 設計 | decide-logic, assign-responsibilities, decide-implementation-location, design-contract, design-network |
 | 実装 | implement-interface, implement-logic, implement-infra, implement-data, implement-observability |
 | 検証 | verify-changes, verify-logic（Python・TypeScript・Rust）, verify-workflow（TLA+）, verify-equation（Lean 4） |
 | レビュー | review-changes, review-trust-boundary, review-dependencies |

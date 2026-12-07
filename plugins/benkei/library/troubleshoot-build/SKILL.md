@@ -11,6 +11,8 @@ metadata:
 
 # ビルド・CI の失敗を調べる
 
+報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
+
 [共通手順](../../shared/troubleshoot-core.md)に従い、対応する STEP に以下を加える。
 
 ## STEP 1.2: 再現する

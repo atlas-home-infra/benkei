@@ -11,6 +11,8 @@ metadata:
 
 # Issue をレビューする
 
+報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
+
 Issue が着手できる状態かを、DevOps の 8 工程（Plan〜Monitor）を評価軸にしてレビューする。工程は評価の観点で、この skill の実行順ではない。
 
 ## 判断基準

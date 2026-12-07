@@ -26,6 +26,7 @@ Claude Code・Codex 向けの DevOps 横断 Agent Toolkit。1 repo が Marketpla
 - 外部ツールを使う skill は、導入手順を `shared/setup/README.md` に OS 別で書き、`check_tools.py` で検出できるようにする。
 - 同じ種類の作業で共通する手順は `shared/<種類>-core.md` に置き（例: implement-*、troubleshoot-*、review-*）、各 skill には差分だけを共通手順の STEP 番号に対応させて書く。言語ごとに道具が違う場合は skill を分けず、`references/<言語>.md` に分ける。
 - 概要の言い換えや、他 skill の規約の複製で分量を増やさない。
+- 各 skill から [実行結果の確認](plugins/benkei/shared/verify-outcome.md) を参照し、固有の完了条件は各 Phase に書く。
 
 ## Git・GitHub
 

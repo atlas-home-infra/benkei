@@ -148,6 +148,26 @@ def check_emoji(plugin: Path) -> list[str]:
     return errors
 
 
+# 個人を特定する値。skill は配布され、誰の環境でも動く必要がある
+PERSONAL = [
+    (re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}"), "メールアドレス"),
+    (re.compile(r"/home/[a-z_][a-z0-9_-]*/|/Users/[^/\s<]+/|[A-Za-z]:\\Users\\[^\\\s<%]+\\"), "ユーザーのホームの絶対パス"),
+]
+PERSONAL_ALLOW = re.compile(r"noreply@|@example\.(com|org)|git@github\.com")
+
+
+def check_personal(plugin: Path) -> list[str]:
+    """メールアドレス・ホームディレクトリの絶対パスなど、個人の値の混入を禁止する。"""
+    errors = []
+    for f in sorted(p for p in plugin.rglob("*") if p.is_file() and p.suffix in {".md", ".py", ".json", ".yaml", ".yml", ".sh", ".toml"}):
+        for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            for pattern, label in PERSONAL:
+                for m in pattern.finditer(line):
+                    if not PERSONAL_ALLOW.search(m.group()):
+                        errors.append(f"{f.relative_to(plugin).as_posix()}:{n}: {label} {m.group()!r}。プレースホルダーにする")
+    return errors
+
+
 def dirs_equal(a: Path, b: Path) -> bool:
     cmp = filecmp.dircmp(a, b)
     if cmp.left_only or cmp.right_only or cmp.funny_files:
@@ -208,7 +228,7 @@ def main() -> int:
             shutil.copytree(library / name, skills_dir / name)
 
     if not errors:
-        errors += check_links(plugin) + check_emoji(plugin)
+        errors += check_links(plugin) + check_emoji(plugin) + check_personal(plugin)
     for e in errors:
         print(f"error: {e}", file=sys.stderr)
     if errors:

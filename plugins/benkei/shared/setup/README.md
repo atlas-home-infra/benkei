@@ -12,8 +12,8 @@ Windows では `python3` の代わりに `py -3` を使う。
 | ツール | 使う skill | 必須か |
 | --- | --- | --- |
 | [python](#python) | route-skill、write-docs、write-pr | 必須 |
-| [git](#git) | write-pr、review-changes | 必須 |
-| [gh](#gh) | write-pr、review-changes、verify-changes | GitHub 連携時 |
+| [git](#git) | write-pr、review-changes、write-release、troubleshoot-* | 必須 |
+| [gh](#gh) | write-pr、review-changes、verify-changes、write-release、troubleshoot-build | GitHub 連携時 |
 | [rg](#rg) | explore、decide-* | 推奨（無ければ grep 等で代替） |
 | [drawio](#drawio) | write-docs | 図を書くとき |
 | [plantuml / dot / mmdc](#plantuml--dot--mmdc) | write-docs | 既存の図がその形式のとき |

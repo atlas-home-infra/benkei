@@ -451,6 +451,28 @@
       }
     },
     {
+      "name": "triage-work",
+      "description": "複数の作業候補、Issue、レビュー指摘などをトリアージする。依頼の目的と受入条件に照らし、今回対応する項目を選んで優先順位を付け、後続・対応不要・要確認の理由を示す。",
+      "path": "library/triage-work/SKILL.md",
+      "metadata": {
+        "capability": [
+          "analyze"
+        ],
+        "phase": [
+          "any"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "troubleshoot-bug",
       "description": "プログラムが誤った結果を返す、例外・クラッシュ・ハングする、データが壊れるなど、コードの誤動作の原因を特定して直す。失敗するテストで再現し、根本原因を直して回帰テストを残す。ビルド・CI の失敗は troubleshoot-build、遅さ・資源の問題は troubleshoot-performance、本番障害の初動は respond-incident を使う。",
       "path": "library/troubleshoot-bug/SKILL.md",

@@ -305,6 +305,78 @@
       }
     },
     {
+      "name": "troubleshoot-bug",
+      "description": "プログラムが誤った結果を返す、例外・クラッシュ・ハングする、データが壊れるなど、コードの誤動作の原因を特定して直す。失敗するテストで再現し、根本原因を直して回帰テストを残す。ビルド・CI の失敗は troubleshoot-build、遅さ・資源の問題は troubleshoot-performance、本番障害の初動は respond-incident を使う。",
+      "path": "library/troubleshoot-bug/SKILL.md",
+      "metadata": {
+        "capability": [
+          "troubleshoot"
+        ],
+        "domain": [
+          "software",
+          "simulation"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code",
+          "test"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "troubleshoot-build",
+      "description": "ビルド・CI・依存解決・実行環境のセットアップが失敗するときに、原因を特定して直す。ローカルでは通るのに CI で落ちる、不安定に落ちるテスト（flaky）、OS・バージョン差による失敗を含む。コードの誤動作は troubleshoot-bug を使う。",
+      "path": "library/troubleshoot-build/SKILL.md",
+      "metadata": {
+        "capability": [
+          "troubleshoot"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "build",
+          "test"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "troubleshoot-performance",
+      "description": "処理が遅い、メモリ・CPU・ディスク・接続数を使いすぎる、負荷で劣化するなど、性能と資源の問題の原因を計測で特定して直す。プロファイラー・クエリ計画・負荷試験で測ってから最適化し、改善を数値で示す。",
+      "path": "library/troubleshoot-performance/SKILL.md",
+      "metadata": {
+        "capability": [
+          "troubleshoot"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code",
+          "test",
+          "operate",
+          "monitor"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "verify-changes",
       "description": "変更を検証するときに、自動テスト・HTTP確認・UI操作を実行し、動画または画像の証跡と結果を記録・共有する。",
       "path": "library/verify-changes/SKILL.md",

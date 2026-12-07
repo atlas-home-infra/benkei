@@ -19,6 +19,7 @@ Windows では `python3` の代わりに `py -3` を使う。
 | [plantuml / dot / mmdc](#plantuml--dot--mmdc) | write-docs | 既存の図がその形式のとき |
 | [tla（java + tla2tools.jar）](#tla) | verify-workflow | TLA+ で検証するとき |
 | [lean（elan・lake）](#lean) | verify-equation | Lean 4 で証明するとき |
+| [ruff / eslint](#静的解析) | implement-* | 分岐や入れ子を確認するとき |
 | [node / cargo](#node--cargo) | verify-logic | TypeScript・Rust を検証するとき |
 
 ## python
@@ -133,3 +134,16 @@ verify-logic の言語別の道具（Hypothesis・fast-check・proptest 等）�
 | cargo（Rust） | `winget install Rustlang.Rustup` | `curl https://sh.rustup.rs -sSf \| sh` | 同左 |
 
 nightly が必要な道具（Miri・cargo-fuzz）は `rustup toolchain install nightly --component miri` で入れる。
+
+## 静的解析
+
+既存の lint タスクと設定を優先する。以下は対象ファイルだけを調べる例。ESLint の TypeScript 検査には、プロジェクトの TypeScript 用パーサー設定を使う。
+
+| 言語 | 実行例 | 見る点 |
+| --- | --- | --- |
+| Python | `uv run ruff check --select C901,PLR0912 <file.py>` | 経路の数と分岐の多さ |
+| TypeScript | `pnpm exec eslint --rule 'complexity: warn' --rule 'max-depth: warn' <file.ts>` | 経路の数と入れ子の深さ |
+
+- Ruff は Windows・macOS・Linux 共通で、uv 管理のプロジェクトなら `uv add --dev ruff` で導入できる。一時確認は [Ruff の導入手順](https://docs.astral.sh/ruff/installation/) にある `uvx ruff` を使える。
+- ESLint は Windows・macOS・Linux 共通で、pnpm 管理のプロジェクトなら `pnpm add -D eslint` で導入できる。TypeScript 用の設定は [typescript-eslint の手順](https://typescript-eslint.io/getting-started/) を参照する。Windows で実行例の規則指定を PowerShell 以外のシェルに渡す場合は、そのシェルの引用符に合わせる。
+- `check_tools.py ruff eslint` は PATH と、ESLint は作業ディレクトリの `node_modules/.bin` も確認する。uv の仮想環境に入れた Ruff は `uv run ruff --version` で確認する。

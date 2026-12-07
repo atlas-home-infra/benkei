@@ -15,8 +15,8 @@ Claude Code・Codex 向けの DevOps 横断 Agent Toolkit。1 repo が Marketpla
 1. frontmatter に `name`・`description`・`metadata` を書く。語彙は `schemas/vocabulary.json`、複数値はカンマ区切り。
 2. 共通文書は `[..](../../shared/<file>.md)` の相対リンクで参照する。Plugin 外（`../../../` 以上）は参照しない。キャッシュへコピーされると切れる。
 3. `python3 tools/build.py` を実行し、生成物も一緒にコミットする。
-4. 両ランタイムの `plugin.json` の `version` を揃えて上げる。上げないと利用者に届かず、deploy もスキップされる。
-5. `python3 tools/build.py --check` と `python3 tools/release.py bump-check origin/main` が通ることを確認する。
+4. バージョンはリリースを用意するときに上げる。通常の変更は現在のバージョンで検証し、まとめて配布する。リリース時は両ランタイムの `plugin.json` の `version` を揃える。
+5. `python3 tools/build.py --check` と `python3 tools/release.py version` が通ることを確認する。
 
 ## skill の書き方
 
@@ -32,7 +32,7 @@ Claude Code・Codex 向けの DevOps 横断 Agent Toolkit。1 repo が Marketpla
 
 - ブランチ: `(feat|fix|docs|refactor|ci|chore)/<issue番号>-<slug>`
 - PR 本文は write-pr skill と `.github/pull_request_template.md` に従う。
-- CI（`ci.yml`）が main で成功すると、`deploy-claude.yml`・`deploy-codex.yml` が `dist/claude`・`dist/codex` へ公開する。該当する配布ブランチへの push 成功をリリースの完了とする。
+- main の CI 成功後、配布済みよりバージョンが新しい場合に `deploy-claude.yml`・`deploy-codex.yml` が `dist/claude`・`dist/codex` へ公開する。該当する配布ブランチへの push 成功をリリースの完了とする。
 
 ## 応答・文章
 

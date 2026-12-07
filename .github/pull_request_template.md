@@ -45,7 +45,7 @@ Closes #
   - input
     ```bash
     python3 tools/build.py --check
-    python3 tools/release.py bump-check origin/main
+    python3 tools/release.py version
     ```
   - output
     - 成功 / 失敗（エラー内容）

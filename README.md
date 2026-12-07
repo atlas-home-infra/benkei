@@ -24,9 +24,11 @@ codex plugin add benkei@benkei
 | 分析 | translate, explore |
 | 計画 | write-issue, review-issue |
 | 設計 | decide-logic, assign-responsibilities, decide-implementation-location |
-| 実装 | implement-interface, implement-logic, implement-infra, implement-data |
-| 検証 | verify-changes, verify-workflow（TLA+）, verify-equation（Lean 4） |
-| レビュー | review-pr, review-implement |
+| 実装 | implement-interface, implement-logic, implement-infra, implement-data, implement-observability |
+| 検証 | verify-changes, verify-logic（Python・TypeScript・Rust）, verify-workflow（TLA+）, verify-equation（Lean 4） |
+| レビュー | review-changes, review-trust-boundary, review-dependencies |
+| 原因調査 | troubleshoot-build, troubleshoot-bug, troubleshoot-performance |
+| リリース・運用 | write-release, run-deploy, write-runbook, respond-incident |
 | 文書 | write-docs, write-pr |
 
 外部ツールの導入は [setup](plugins/benkei/shared/setup/README.md)。

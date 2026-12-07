@@ -183,22 +183,97 @@
       }
     },
     {
-      "name": "review-implement",
-      "description": "実装PRのコードを、受入条件・異常系・ドキュメント整合などの観点で行単位にレビューする。指摘に4段階の重大度（青<緑<黄<赤）を付け、黄・赤が無ければ approve する。インラインコメントで投稿する（投稿前にユーザー確認）。リリース・デプロイ準備まで含めた総合レビューはreview-prを使う。",
-      "path": "library/review-implement/SKILL.md",
+      "name": "implement-observability",
+      "description": "ログ・メトリクス・トレース・アラート・ダッシュボード・ヘルスチェックを実装する。異常と変更の効果を検知でき、検知した人が対処につなげられる監視を作る。SLO の定義とアラートの閾値もここで扱う。",
+      "path": "library/implement-observability/SKILL.md",
       "metadata": {
         "capability": [
-          "review"
+          "implement"
         ],
         "domain": [
-          "software"
+          "any"
         ],
         "technology": [
           "any"
         ],
         "phase": [
           "code",
-          "test"
+          "monitor"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "respond-incident",
+      "description": "本番などで起きている障害に対応する。影響範囲を把握し、原因究明より先に影響を止める緩和策（ロールバック・機能の無効化・切り替え）を取り、時系列を記録して、収束後に振り返り（ポストモーテム）を書く。障害ではない不具合の調査は troubleshoot-* を使う。",
+      "path": "library/respond-incident/SKILL.md",
+      "metadata": {
+        "capability": [
+          "troubleshoot",
+          "operate"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "operate",
+          "monitor"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "review-changes",
+      "description": "コードや設定の変更をレビューし、行単位の指摘に4段階の重大度（青<緑<黄<赤）を付けて、承認・修正要求・判断保留を判定する。PR（GitHub・Gitea）にも、PRを使わない開発のブランチ差分・コミット範囲・未コミットの変更にも使う。変更がリリース・デプロイなど後続工程に影響する場合はその準備も評価する。PRへの投稿は内容の承認後に行う。",
+      "path": "library/review-changes/SKILL.md",
+      "metadata": {
+        "capability": [
+          "review"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code",
+          "test",
+          "release",
+          "deploy"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "review-dependencies",
+      "description": "依存ライブラリ・ツール・ベースイメージ・GitHub Actions 等の追加や更新をレビューする。必要性、保守状況、ライセンス、既知の脆弱性、バージョン固定とロックファイル、破壊的変更の影響を評価する。差分の一般的なレビューは review-changes を使う。",
+      "path": "library/review-dependencies/SKILL.md",
+      "metadata": {
+        "capability": [
+          "review"
+        ],
+        "domain": [
+          "security",
+          "software",
+          "infrastructure"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code",
+          "build",
+          "release"
         ],
         "visibility": [
           "public"
@@ -228,23 +303,47 @@
       }
     },
     {
-      "name": "review-pr",
-      "description": "PRをDevOpsの8工程（Plan〜Monitor）で総合レビューし、差分の正しさに加えてリリース・デプロイなど後続工程へ進む準備を評価して、承認・修正要求・判断保留を判定する。GitHub・Gitea対応。コード行単位の実装レビューだけならreview-implementを使う。",
-      "path": "library/review-pr/SKILL.md",
+      "name": "review-trust-boundary",
+      "description": "公開ポート・リバースプロキシ・認証ゲートウェイ・本人情報ヘッダーやトークンの信頼性など、システムの信頼境界をレビューする。誰がどの経路で到達でき、どこで本人確認・認可しているかを洗い出し、迂回できる経路を評価する。差分の一般的なレビューは review-changes を使う。",
+      "path": "library/review-trust-boundary/SKILL.md",
       "metadata": {
         "capability": [
           "review"
         ],
         "domain": [
-          "any"
+          "security",
+          "infrastructure",
+          "backend"
         ],
         "technology": [
           "any"
         ],
         "phase": [
           "code",
-          "test",
-          "release",
+          "deploy",
+          "operate"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "run-deploy",
+      "description": "リリースした成果物・設定・データ移行を対象環境へ反映する作業を計画し、実行する。前提条件、移行の順序、段階的な展開、反映後の確認、中止とロールバックの基準を決めてから進める。CI/CD やIaCの設定を書くだけなら implement-infra を使う。",
+      "path": "library/run-deploy/SKILL.md",
+      "metadata": {
+        "capability": [
+          "operate"
+        ],
+        "domain": [
+          "infrastructure",
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
           "deploy"
         ],
         "visibility": [
@@ -269,6 +368,78 @@
         "phase": [
           "plan",
           "code"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "troubleshoot-bug",
+      "description": "プログラムが誤った結果を返す、例外・クラッシュ・ハングする、データが壊れるなど、コードの誤動作の原因を特定して直す。失敗するテストで再現し、根本原因を直して回帰テストを残す。ビルド・CI の失敗は troubleshoot-build、遅さ・資源の問題は troubleshoot-performance、本番障害の初動は respond-incident を使う。",
+      "path": "library/troubleshoot-bug/SKILL.md",
+      "metadata": {
+        "capability": [
+          "troubleshoot"
+        ],
+        "domain": [
+          "software",
+          "simulation"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code",
+          "test"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "troubleshoot-build",
+      "description": "ビルド・CI・依存解決・実行環境のセットアップが失敗するときに、原因を特定して直す。ローカルでは通るのに CI で落ちる、不安定に落ちるテスト（flaky）、OS・バージョン差による失敗を含む。コードの誤動作は troubleshoot-bug を使う。",
+      "path": "library/troubleshoot-build/SKILL.md",
+      "metadata": {
+        "capability": [
+          "troubleshoot"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "build",
+          "test"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "troubleshoot-performance",
+      "description": "処理が遅い、メモリ・CPU・ディスク・接続数を使いすぎる、負荷で劣化するなど、性能と資源の問題の原因を計測で特定して直す。プロファイラー・クエリ計画・負荷試験で測ってから最適化し、改善を数値で示す。",
+      "path": "library/troubleshoot-performance/SKILL.md",
+      "metadata": {
+        "capability": [
+          "troubleshoot"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code",
+          "test",
+          "operate",
+          "monitor"
         ],
         "visibility": [
           "public"
@@ -314,6 +485,32 @@
         ],
         "phase": [
           "plan",
+          "code",
+          "test"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "verify-logic",
+      "description": "実装した計算ロジック・業務ルール・アルゴリズムの正しさを、言語ごとの道具（型検査、性質ベーステスト、ミューテーションテスト、分岐カバレッジ、ファジング・モデル検査）で検証する。Python・TypeScript・Rust に対応し、言語別の手順は references/ にある。既存テストを実行して証跡を残すだけなら verify-changes、数式の証明は verify-equation、状態遷移は verify-workflow を使う。",
+      "path": "library/verify-logic/SKILL.md",
+      "metadata": {
+        "capability": [
+          "verify"
+        ],
+        "domain": [
+          "software",
+          "simulation"
+        ],
+        "technology": [
+          "python",
+          "typescript",
+          "rust"
+        ],
+        "phase": [
           "code",
           "test"
         ],
@@ -407,6 +604,52 @@
         "phase": [
           "code",
           "release"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "write-release",
+      "description": "リリースを準備する。前回のリリースからの変更を集め、バージョン（semver 等）を決め、CHANGELOG・リリースノートを書き、バージョンの更新・タグ・GitHub Release の作成を行う。タグの push と Release の公開はユーザーの承認後に行う。",
+      "path": "library/write-release/SKILL.md",
+      "metadata": {
+        "capability": [
+          "write"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "release"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "write-runbook",
+      "description": "運用手順書（runbook）を書く・更新する。日常の運用操作、定期作業、アラートを受けたときの確認と対処、バックアップからの復旧を、他の人がそのまま実行できるコマンドと判断基準で書く。障害の最中の対応は respond-incident を使う。",
+      "path": "library/write-runbook/SKILL.md",
+      "metadata": {
+        "capability": [
+          "write"
+        ],
+        "domain": [
+          "infrastructure",
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "operate",
+          "monitor"
         ],
         "visibility": [
           "public"

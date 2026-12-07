@@ -20,6 +20,9 @@ TOOLS: dict[str, tuple[list[str], dict[str, list[str]]]] = {
     "git": (["git"], {}),
     "gh": (["gh"], {}),
     "rg": (["rg"], {}),
+    "task": (["task", "go-task"], {}),
+    "uv": (["uv"], {}),
+    "pnpm": (["pnpm"], {}),
     "drawio": (["drawio", "draw.io"], {
         "Windows": [r"%ProgramFiles%\draw.io\draw.io.exe", r"%LOCALAPPDATA%\Programs\draw.io\draw.io.exe"],
         "Darwin": ["/Applications/draw.io.app/Contents/MacOS/draw.io", "~/Applications/draw.io.app/Contents/MacOS/draw.io"],

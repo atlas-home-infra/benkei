@@ -15,6 +15,8 @@ Windows では `python3` の代わりに `py -3` を使う。
 | [git](#git) | write-pr、review-changes、write-release、troubleshoot-* | 必須 |
 | [gh](#gh) | write-pr、review-changes、verify-changes、write-release、troubleshoot-build | GitHub 連携時 |
 | [rg](#rg) | explore、decide-* | 推奨（無ければ grep 等で代替） |
+| [task](#task) | manage-repo-tasks | Taskfile を使うとき |
+| [uv](#uv) / [pnpm](#pnpm) | manage-repo-tasks | 対象リポジトリが使う場合 |
 | [drawio](#drawio) | write-docs | 図を書くとき |
 | [plantuml / dot / mmdc](#plantuml--dot--mmdc) | write-docs | 既存の図がその形式のとき |
 | [tla（java + tla2tools.jar）](#tla) | verify-workflow | TLA+ で検証するとき |
@@ -133,3 +135,31 @@ verify-logic の言語別の道具（Hypothesis・fast-check・proptest 等）�
 | cargo（Rust） | `winget install Rustlang.Rustup` | `curl https://sh.rustup.rs -sSf \| sh` | 同左 |
 
 nightly が必要な道具（Miri・cargo-fuzz）は `rustup toolchain install nightly --component miri` で入れる。
+
+## task
+
+Go Task を導入する。環境によって実行ファイル名が `go-task` の場合は、コマンド例の `task` を読み替える。
+
+| OS | 導入 |
+| --- | --- |
+| Windows | `winget install Task.Task` |
+| macOS | `brew install go-task` |
+| Linux | [公式の手順](https://taskfile.dev/docs/installation) でディストリビューションに合う方法を選ぶ |
+
+## uv
+
+| OS | 導入 |
+| --- | --- |
+| Windows | `winget install astral-sh.uv` |
+| macOS | `brew install uv` |
+| Linux | [公式のスタンドアロンインストーラー](https://docs.astral.sh/uv/getting-started/installation/#standalone-installer) |
+
+## pnpm
+
+対象リポジトリの `packageManager` に指定があれば、そのバージョンに合わせる。
+
+| OS | 導入 |
+| --- | --- |
+| Windows | [公式の Windows 向け手順](https://pnpm.io/installation#on-windows) |
+| macOS | [公式の macOS・Linux 向け手順](https://pnpm.io/installation#on-posix-systems) |
+| Linux | [公式の macOS・Linux 向け手順](https://pnpm.io/installation#on-posix-systems) |

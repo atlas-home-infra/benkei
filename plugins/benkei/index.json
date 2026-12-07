@@ -282,6 +282,34 @@
       }
     },
     {
+      "name": "manage-repo-tasks",
+      "description": "Go Task（Taskfile）でリポジトリのセットアップやリソース操作を定義・実行する。操作名をリソース名:動詞に揃え、Python は uv run と cli.py、TypeScript は pnpm scripts から呼び出す。",
+      "path": "library/manage-repo-tasks/SKILL.md",
+      "metadata": {
+        "capability": [
+          "implement",
+          "operate"
+        ],
+        "phase": [
+          "code",
+          "build",
+          "operate"
+        ],
+        "domain": [
+          "software",
+          "infrastructure"
+        ],
+        "technology": [
+          "go-task",
+          "python",
+          "typescript"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "respond-incident",
       "description": "本番などで起きている障害に対応する。影響範囲を把握し、原因究明より先に影響を止める緩和策（ロールバック・機能の無効化・切り替え）を取り、時系列を記録して、収束後に振り返り（ポストモーテム）を書く。障害ではない不具合の調査は troubleshoot-* を使う。",
       "path": "library/respond-incident/SKILL.md",

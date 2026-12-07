@@ -1,4 +1,4 @@
-# main の CI 成功後、未リリースのバージョンなら dist/claude へ公開し、タグ claude/v<version> と Release を作る。
+# main へのマージ後の CI 成功を受け、dist/claude への push でリリースする。
 name: Deploy claude
 
 on:
@@ -6,7 +6,6 @@ on:
     workflows: [CI]
     types: [completed]
     branches: [main]
-  workflow_dispatch:
 
 permissions:
   contents: write
@@ -18,46 +17,51 @@ concurrency:
 jobs:
   publish:
     if: >-
-      github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success'
+      github.event.workflow_run.conclusion == 'success'
       && github.event.workflow_run.event == 'push'
-      && github.event.workflow_run.head_repository.full_name == github.repository)
+      && github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     env:
       BRANCH: dist/claude
-      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.SHA }}
-      - id: meta
+      - name: Publish distribution branch
+        shell: bash
         run: |
           VERSION=$(python3 tools/release.py version)
-          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          echo "TAG=claude/v$VERSION" >> "$GITHUB_ENV"
-          if git ls-remote --exit-code --tags origin "refs/tags/claude/v$VERSION" > /dev/null; then
-            echo "::notice::claude/v$VERSION は公開済み"
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          fi
-      - if: steps.meta.outputs.skip != 'true'
-        run: python3 tools/release.py dist claude "$RUNNER_TEMP/dist"
-      - if: steps.meta.outputs.skip != 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           W="$RUNNER_TEMP/publish"
-          if git fetch -q origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH" 2>/dev/null; then
-            git worktree add -q -B "$BRANCH" "$W" "origin/$BRANCH"
+          REMOTE_BRANCH=$(git ls-remote --heads origin "refs/heads/$BRANCH")
+          if [ -n "$REMOTE_BRANCH" ]; then
+            git fetch -q origin "refs/heads/$BRANCH"
+            PUBLISHED_VERSION=$(git show "FETCH_HEAD:plugins/benkei/.claude-plugin/plugin.json" | python3 -c 'import json, sys; print(json.load(sys.stdin)["version"])')
+            PUBLISH=$(python3 - "$PUBLISHED_VERSION" "$VERSION" <<'PYTHON'
+          import sys
+          from tools.release import SEMVER
+
+          published, candidate = sys.argv[1:]
+          if not SEMVER.fullmatch(published):
+              sys.exit(f"Invalid published version: {published}")
+          print(tuple(map(int, published.split("."))) < tuple(map(int, candidate.split("."))))
+          PYTHON
+            )
+            if [ "$PUBLISH" = "False" ]; then
+              echo "::notice::$BRANCH は v$PUBLISHED_VERSION を公開済み（対象 v$VERSION）"
+              exit 0
+            fi
+            git worktree add -q -B "$BRANCH" "$W" FETCH_HEAD
           else
             git worktree add -q --detach "$W"
             git -C "$W" checkout -q --orphan "$BRANCH"
           fi
+          python3 tools/release.py dist claude "$RUNNER_TEMP/dist"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           cd "$W"
           git rm -rqf --ignore-unmatch .
           cp -a "$RUNNER_TEMP/dist/." .
           git add -A
           git commit -qm "release claude v$VERSION (${SHA::7})"
-          git tag -a "$TAG" -m "benkei claude v$VERSION"
-          git push origin "$BRANCH" "$TAG"
-          gh release create "$TAG" --verify-tag --title "benkei claude v$VERSION" --notes "main ${SHA::7} から生成"
+          git push origin "$BRANCH"

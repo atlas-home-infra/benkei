@@ -18,6 +18,8 @@ Closes #
 
 ## 変更内容
 
+<!-- 通常の PR はバージョンを据え置く。リリース PR は両ランタイムの新しいバージョンと公開対象を記載する（AGENTS.md の「リリース」）。 -->
+
 <!-- 領域ごとに、変えたことと対応するコミット（短縮SHA）を書く。領域の例: skill / router / tools / CI / ドキュメント -->
 
 | 領域 | 変更内容 | コミット |
@@ -45,7 +47,7 @@ Closes #
   - input
     ```bash
     python3 tools/build.py --check
-    python3 tools/release.py bump-check origin/main
+    python3 tools/release.py version
     ```
   - output
     - 成功 / 失敗（エラー内容）

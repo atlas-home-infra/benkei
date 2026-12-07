@@ -4,10 +4,6 @@
   python3 tools/release.py version
       両ランタイムの plugin.json と marketplace のバージョン・名前が揃っているか検証し、バージョンを出力する。
 
-  python3 tools/release.py bump-check <base-ref>
-      <base-ref> から Plugin の中身が変わったのにバージョンが上がっていなければ exit 1（PR 用）。
-      Claude Code・Codex とも Plugin をバージョン単位でキャッシュするため、上げ忘れると利用者に更新が届かない。
-
   python3 tools/release.py dist {claude|codex} <out-dir>
       ランタイム別の配布物（Marketplace + Plugin。他ランタイムのファイルは含めない）を <out-dir> に組み立てる。
 
@@ -18,7 +14,6 @@ from __future__ import annotations
 import json
 import re
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 
@@ -70,28 +65,6 @@ def version() -> str:
     return v
 
 
-def git(*args: str) -> str:
-    return subprocess.run(["git", "-C", str(REPO), *args], check=True, capture_output=True, text=True).stdout
-
-
-def bump_check(base: str) -> None:
-    current = version()
-    rel = PLUGIN.relative_to(REPO).as_posix()
-    if not git("diff", "--name-only", f"{base}...HEAD", "--", rel).strip():
-        print(f"ok: Plugin に変更なし（{current}）")
-        return
-    try:
-        old = json.loads(git("show", f"{base}:{rel}/.claude-plugin/plugin.json"))["version"]
-    except subprocess.CalledProcessError:
-        print(f"ok: {base} に Plugin がない（初回）")
-        return
-    as_tuple = lambda s: tuple(int(x) for x in s.split("."))
-    if as_tuple(current) <= as_tuple(old):
-        sys.exit(f"error: Plugin が変わったのにバージョンが上がっていない（{old} → {current}）。"
-                 "両方の plugin.json の version を上げる")
-    print(f"ok: {old} → {current}")
-
-
 def dist(runtime: str, out: Path) -> None:
     spec = RUNTIMES[runtime]
     v = version()
@@ -115,8 +88,6 @@ def main(argv: list[str]) -> None:
     match argv:
         case ["version"]:
             print(version())
-        case ["bump-check", base]:
-            bump_check(base)
         case ["dist", runtime, out] if runtime in RUNTIMES:
             dist(runtime, Path(out).resolve())
         case _:

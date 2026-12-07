@@ -17,7 +17,7 @@ codex plugin marketplace add atlas-home-infra/benkei --ref dist/codex
 codex plugin add benkei@benkei
 ```
 
-`main` は開発版。リリースは `dist/claude`・`dist/codex` に置く。
+作業ブランチから `main` に取り込んだ変更をまとめ、リリース PR のマージ後に自動で公開する。利用者向けの公開先は `dist/claude` と `dist/codex`。 [リリース手順](AGENTS.md#リリース)
 
 ## Skill
 
@@ -25,7 +25,7 @@ codex plugin add benkei@benkei
 | --- | --- |
 | 分析 | translate, explore |
 | 計画 | write-issue, review-issue |
-| 設計 | decide-logic, assign-responsibilities, decide-implementation-location, design-contract, design-network |
+| 設計 | decide-logic, assign-responsibilities, decide-implementation-location, design-contract, design-network, design-ci-cd |
 | 実装 | implement-interface, implement-logic, implement-infra, implement-data, implement-observability |
 | 検証 | verify-changes, verify-logic（Python・TypeScript・Rust）, verify-workflow（TLA+）, verify-equation（Lean 4） |
 | レビュー | review-changes, review-trust-boundary, review-dependencies |
@@ -36,6 +36,8 @@ codex plugin add benkei@benkei
 外部ツールの導入は [setup](plugins/benkei/shared/setup/README.md)。
 
 `expose` に入れた Skill はランタイムが直接発見する。それ以外は `route-skill` 経由で読み込む。
+
+Claude Code では `benkei:principles-reviewer` をサブエージェントとして指定すると、差分を受入条件・開発原則・該当する Google AIP と照合できる。 [独立レビューの依頼方法](plugins/benkei/shared/independent-review.md)
 
 ## 構成
 

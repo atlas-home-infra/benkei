@@ -1,6 +1,6 @@
 {
   "name": "benkei",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "description": "DevOps横断のSkill Libraryとroute-skillによる動的ルーティング",
   "author": {
     "name": "atlas-home-infra"

@@ -175,7 +175,7 @@ def check_structure(plugin: Path) -> list[str]:
     """
     errors = []
     shared = plugin / "shared"
-    files = sorted((plugin / "library").glob("*/SKILL.md")) + sorted(shared.glob("*-core.md")) + [shared / "test-design.md"]
+    files = sorted((plugin / "library").glob("*/SKILL.md")) + [plugin / "skills" / ROUTER / "SKILL.md"] + sorted(shared.glob("*-core.md")) + [shared / "test-design.md"]
     for f in files:
         text = FENCE.sub("", f.read_text(encoding="utf-8"))
         rel = f.relative_to(plugin).as_posix()

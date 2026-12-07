@@ -41,9 +41,11 @@ metadata:
 | --- | --- |
 | セットアップ | `task repo:setup`。Python が uv 管理なら `uv sync --locked`、TypeScript が pnpm 管理なら `pnpm install --frozen-lockfile` で、コミット済みのロックファイルを使う。 |
 | Python のリソース操作 | `task dataset:list` から `uv run cli.py dataset:list` を呼ぶ。既存の CLI があれば、そのサブコマンドに接続する。 |
-| TypeScript のリソース操作 | `task dataset:list` から `pnpm run dataset:list` を呼ぶ。`package.json` の script でプロジェクトの TypeScript 実行方法を使う。 |
+| TypeScript のリソース操作 | `task dataset:list` から `pnpm run --silent dataset:list` を呼ぶ。`package.json` の script でプロジェクトの TypeScript 実行方法を使う。 |
 
 CLI にオプションを渡す場合は、Taskfile のコマンド末尾に `{{.CLI_ARGS}}` を置き、`task dataset:list -- --format json` のように呼ぶ。許容値や組み合わせの検証は CLI 側で行う。
+
+`--format json` の標準出力には JSON だけを出し、進捗や診断は標準エラー出力に送る。Taskfile から実行し、標準出力全体を JSON としてパースできることを確かめる。
 
 Taskfile を導入しないリポジトリでは、既存の言語側 CLI や package scripts を直接使う。同じ論理操作には同じ名前を使い、既存のパッケージマネージャーの変更は移行が依頼された場合に扱う。
 

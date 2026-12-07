@@ -1,6 +1,6 @@
 ---
 name: implement-interface
-description: 利用者や他システムとの境界（UI・HTTP API・CLI・ライブラリの公開関数）を実装する。入力の検証、契約（型・スキーマ）、エラーの伝え方、互換性が中心になる変更で使う。
+description: 利用者や他システムとの境界（UI・HTTP API・CLI・ライブラリの公開関数）を実装する。入力の検証、契約（型・スキーマ）、エラーの伝え方、互換性が中心になる変更で使う。契約そのものの設計は design-contract を使う。
 metadata:
   capability: implement
   domain: frontend,backend

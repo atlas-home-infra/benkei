@@ -168,6 +168,35 @@ def check_personal(plugin: Path) -> list[str]:
     return errors
 
 
+def check_structure(plugin: Path) -> list[str]:
+    """手順を `## Phase N` > `### STEP N.M` で書き、各 Phase に完了条件を置く。
+
+    共通手順（shared/*-core.md）を参照する skill は、追加分を共通手順の STEP に対応させて書くので対象外。
+    """
+    errors = []
+    shared = plugin / "shared"
+    files = sorted((plugin / "library").glob("*/SKILL.md")) + sorted(shared.glob("*-core.md")) + [shared / "test-design.md"]
+    for f in files:
+        text = FENCE.sub("", f.read_text(encoding="utf-8"))
+        rel = f.relative_to(plugin).as_posix()
+        if f.name == "SKILL.md" and CORE_LINK.search(text):
+            continue
+        phases = re.split(r"^## (?=Phase \d+)", text, flags=re.M)[1:]
+        if not phases:
+            errors.append(f"{rel}: `## Phase N` がない")
+        for ph in phases:
+            body = re.split(r"^## ", ph, flags=re.M)[0]
+            title = ph.splitlines()[0]
+            if "完了条件" not in body:
+                errors.append(f"{rel}: {title} に完了条件がない")
+            if not re.search(r"^### STEP \d+\.\d+", body, flags=re.M):
+                errors.append(f"{rel}: {title} に `### STEP N.M` がない")
+    return errors
+
+
+CORE_LINK = re.compile(r"\(\.\./\.\./shared/[a-z-]+-core\.md\)")
+
+
 def dirs_equal(a: Path, b: Path) -> bool:
     cmp = filecmp.dircmp(a, b)
     if cmp.left_only or cmp.right_only or cmp.funny_files:
@@ -228,7 +257,7 @@ def main() -> int:
             shutil.copytree(library / name, skills_dir / name)
 
     if not errors:
-        errors += check_links(plugin) + check_emoji(plugin) + check_personal(plugin)
+        errors += check_links(plugin) + check_emoji(plugin) + check_personal(plugin) + check_structure(plugin)
     for e in errors:
         print(f"error: {e}", file=sys.stderr)
     if errors:

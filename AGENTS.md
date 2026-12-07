@@ -21,11 +21,11 @@ Claude Code・Codex 向けの DevOps 横断 Agent Toolkit。1 repo が Marketpla
 ## skill の書き方
 
 - 1 skill = 1 タスク。目的・使う場面・コマンド・判断基準を書く。
-- 手順は `## Phase N` > `### STEP N.M` で構成し、各 Phase に完了条件を置く。
+- 手順は `## Phase N` > `### STEP N.M` で構成し、各 Phase に完了条件を置く（`build.py --check` が検査する）。
 - プロジェクト固有のコマンド・パス・サービス名と、個人のアカウント・メールアドレス・ホームディレクトリのパスを書かない（後者は `build.py --check` が検出する）。「プロジェクトの検証コマンド（AGENTS.md・Makefile 等で確認）」のように探し方を書く。
 - script は skill 内（複数 skill で使うものは `shared/`）に置き、自己位置から相対でパスを解決する。Python 標準ライブラリだけで書き、Windows・macOS・Linux で動かす。
 - 外部ツールを使う skill は、導入手順を `shared/setup/README.md` に OS 別で書き、`check_tools.py` で検出できるようにする。
-- 同じ種類の作業で共通する手順は `shared/<種類>-core.md` に置き（例: implement-*、troubleshoot-*）、各 skill には差分だけを書く。言語ごとに道具が違う場合は skill を分けず、`references/<言語>.md` に分ける。
+- 同じ種類の作業で共通する手順は `shared/<種類>-core.md` に置き（例: implement-*、troubleshoot-*、review-*）、各 skill には差分だけを共通手順の STEP 番号に対応させて書く。言語ごとに道具が違う場合は skill を分けず、`references/<言語>.md` に分ける。
 - 概要の言い換えや、他 skill の規約の複製で分量を増やさない。
 
 ## Git・GitHub

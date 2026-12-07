@@ -1,6 +1,6 @@
 ---
 name: decide-logic
-description: 機能の動作やアルゴリズムを判断するときに、入出力、条件分岐、状態遷移、例外、副作用と不変条件を決める。責務分担や実装ファイルの決定とは分ける。
+description: 機能の動作やアルゴリズムを判断するときに、入出力、条件分岐、状態遷移、例外、副作用と不変条件を決める。責務分担や実装ファイルの決定とは分ける。データ形式・API などの契約は design-contract を使う。
 metadata:
   capability: design
   domain: any

@@ -183,22 +183,24 @@
       }
     },
     {
-      "name": "review-implement",
-      "description": "実装PRのコードを、受入条件・異常系・ドキュメント整合などの観点で行単位にレビューする。指摘に4段階の重大度（青<緑<黄<赤）を付け、黄・赤が無ければ approve する。インラインコメントで投稿する（投稿前にユーザー確認）。リリース・デプロイ準備まで含めた総合レビューはreview-prを使う。",
-      "path": "library/review-implement/SKILL.md",
+      "name": "review-changes",
+      "description": "コードや設定の変更をレビューし、行単位の指摘に4段階の重大度（青<緑<黄<赤）を付けて、承認・修正要求・判断保留を判定する。PR（GitHub・Gitea）にも、PRを使わない開発のブランチ差分・コミット範囲・未コミットの変更にも使う。変更がリリース・デプロイなど後続工程に影響する場合はその準備も評価する。PRへの投稿は内容の承認後に行う。",
+      "path": "library/review-changes/SKILL.md",
       "metadata": {
         "capability": [
           "review"
         ],
         "domain": [
-          "software"
+          "any"
         ],
         "technology": [
           "any"
         ],
         "phase": [
           "code",
-          "test"
+          "test",
+          "release",
+          "deploy"
         ],
         "visibility": [
           "public"
@@ -221,31 +223,6 @@
         ],
         "phase": [
           "plan"
-        ],
-        "visibility": [
-          "public"
-        ]
-      }
-    },
-    {
-      "name": "review-pr",
-      "description": "PRをDevOpsの8工程（Plan〜Monitor）で総合レビューし、差分の正しさに加えてリリース・デプロイなど後続工程へ進む準備を評価して、承認・修正要求・判断保留を判定する。GitHub・Gitea対応。コード行単位の実装レビューだけならreview-implementを使う。",
-      "path": "library/review-pr/SKILL.md",
-      "metadata": {
-        "capability": [
-          "review"
-        ],
-        "domain": [
-          "any"
-        ],
-        "technology": [
-          "any"
-        ],
-        "phase": [
-          "code",
-          "test",
-          "release",
-          "deploy"
         ],
         "visibility": [
           "public"

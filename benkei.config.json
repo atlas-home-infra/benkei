@@ -1,5 +1,5 @@
 {
   "$comment": "生成設定。library/ のうち、ランタイムがネイティブに発見する skills/ へ露出させるものを列挙する（発見あり）。それ以外は route-skill 経由でのみ読まれる（発見なし）。",
   "plugin_root": "plugins/benkei",
-  "expose": ["review-implement"]
+  "expose": ["review-changes"]
 }

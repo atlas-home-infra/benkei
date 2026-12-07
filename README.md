@@ -26,7 +26,7 @@ codex plugin add benkei@benkei
 | 設計 | decide-logic, assign-responsibilities, decide-implementation-location |
 | 実装 | implement-interface, implement-logic, implement-infra, implement-data |
 | 検証 | verify-changes, verify-workflow（TLA+）, verify-equation（Lean 4） |
-| レビュー | review-pr, review-implement |
+| レビュー | review-changes |
 | 文書 | write-docs, write-pr |
 
 外部ツールの導入は [setup](plugins/benkei/shared/setup/README.md)。

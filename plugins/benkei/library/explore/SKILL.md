@@ -11,7 +11,7 @@ metadata:
 
 # 影響範囲を調べる
 
-報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
+[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
 
 コードを修正する前に、関連ファイルと影響範囲を読み取り専用で調べて報告する。
 

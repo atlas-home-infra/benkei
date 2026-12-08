@@ -11,7 +11,7 @@ metadata:
 
 # 数式を Lean 4 で検証する
 
-報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
+[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
 
 数式の証明、実装との対応、数値精度を別々に検証し、同じコマンドで再実行できるようにする。
 ツールの導入は [setup](../../shared/setup/README.md#lean) を参照する。

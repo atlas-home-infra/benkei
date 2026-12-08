@@ -29,6 +29,7 @@ Benkei の Skill Library（ネイティブに発見されない skill を含む�
 - 存在を確かめていない skill 名を使わない。使う skill は、検索結果か、ランタイムが一覧に出したものから選ぶ。
 - 合う skill がなければ、無いと伝えて通常どおり作業する。無理に当てはめない。
 
+- [説明や記述の構造を決める](../../shared/structure-work.md)。
 - 選んだ skill の実行後は、[実行結果を確認する](../../shared/verify-outcome.md)。
 
 ## Phase 1: 候補を出す

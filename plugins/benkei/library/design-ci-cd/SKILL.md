@@ -11,7 +11,7 @@ metadata:
 
 # CI/CD パイプラインを設計する
 
-報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
+[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
 
 CI の検証結果を、どの成果物をどの環境に出せるかの判断につなげる。パイプラインの新設や、検証ゲート・配布先・デプロイ方式を変えるときに使う。
 

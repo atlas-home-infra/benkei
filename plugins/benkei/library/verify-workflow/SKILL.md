@@ -11,7 +11,7 @@ metadata:
 
 # ワークフローを TLA+ で検証する
 
-報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
+[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
 
 状態遷移はテストと実装より先にここで設計する。テストでは拾いにくい、状態の組み合わせ・実行順序・障害の重なりで起きる誤りを、TLC の網羅探索で見つける。
 ツールの導入は [setup](../../shared/setup/README.md#tla) を参照する。

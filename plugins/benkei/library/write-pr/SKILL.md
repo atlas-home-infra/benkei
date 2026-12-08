@@ -11,7 +11,7 @@ metadata:
 
 # PR 本文を書く
 
-報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
+[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
 
 PR 本文は、マージ時点で正しい現在の状態を書く。構成はリポジトリの `.github/pull_request_template.md` を正とする。テンプレートがなければ、見出しを `# 概要` → `# 影響範囲` → `# 実装`（配下に `## ACとの対応` → `## 変更内容（ダイジェスト）`）→ `# おこなった動作確認` → `# その他` の順にする。
 

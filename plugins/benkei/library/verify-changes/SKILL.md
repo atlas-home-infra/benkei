@@ -11,7 +11,7 @@ metadata:
 
 # 変更を検証する
 
-報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
+[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
 
 ## 目的
 

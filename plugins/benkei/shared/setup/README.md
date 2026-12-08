@@ -15,10 +15,13 @@ Windows では `python3` の代わりに `py -3` を使う。
 | [git](#git) | write-pr、review-changes、write-release、troubleshoot-* | 必須 |
 | [gh](#gh) | write-pr、review-changes、verify-changes、write-release、troubleshoot-build | GitHub 連携時 |
 | [rg](#rg) | explore、decide-* | 推奨（無ければ grep 等で代替） |
+| [task](#task) | manage-repo-tasks | Taskfile を使うとき |
+| [uv](#uv) / [pnpm](#pnpm) | manage-repo-tasks | 対象リポジトリが使う場合 |
 | [drawio](#drawio) | write-docs | 図を書くとき |
 | [plantuml / dot / mmdc](#plantuml--dot--mmdc) | write-docs | 既存の図がその形式のとき |
 | [tla（java + tla2tools.jar）](#tla) | verify-workflow | TLA+ で検証するとき |
 | [lean（elan・lake）](#lean) | verify-equation | Lean 4 で証明するとき |
+| [ruff / eslint](#静的解析) | implement-* | 分岐や入れ子を確認するとき |
 | [node / cargo](#node--cargo) | verify-logic | TypeScript・Rust を検証するとき |
 
 ## python
@@ -67,10 +70,6 @@ draw.io Desktop の CLI で `.drawio` を SVG・PNG に書き出す。実行フ�
 | macOS | `brew install --cask drawio` | `/Applications/draw.io.app/Contents/MacOS/draw.io` |
 | Linux | [Releases](https://github.com/jgraph/drawio-desktop/releases) の `.deb`・`.rpm`・AppImage、または `sudo snap install drawio` | `drawio` |
 
-```bash
-<drawio> -x -f svg --svg-theme light --embed-svg-fonts false -o <name>.svg <name>.drawio
-```
-
 - 画面のない Linux（サーバー・CI・コンテナ）では `xvfb-run -a <drawio> ...` で実行する（`sudo apt install xvfb`）。root で動かすコンテナでは `--no-sandbox` も付ける。
 - PowerShell ではパスを `& "C:\Program Files\draw.io\draw.io.exe" -x ...` のように呼ぶ。
 
@@ -98,10 +97,6 @@ TLA+ の検査器 TLC は Java で動く `tla2tools.jar` に入っている。Ja
 
 - 環境変数 `TLA2TOOLS_JAR` にパスを設定する。
 - 対象プロジェクトの `formal/tla/.tools/tla2tools.jar` に置き、`.tools/` を `.gitignore` に入れる。
-
-```bash
-java -XX:+UseParallelGC -cp <tla2tools.jar> tlc2.TLC -workers auto -config <Name>.cfg <Name>.tla
-```
 
 仕様を書くときは VS Code の拡張「TLA+」（`tlaplus.vscode-ide`）も使える。
 
@@ -133,3 +128,44 @@ verify-logic の言語別の道具（Hypothesis・fast-check・proptest 等）�
 | cargo（Rust） | `winget install Rustlang.Rustup` | `curl https://sh.rustup.rs -sSf \| sh` | 同左 |
 
 nightly が必要な道具（Miri・cargo-fuzz）は `rustup toolchain install nightly --component miri` で入れる。
+
+## task
+
+Go Task を導入する。環境によって実行ファイル名が `go-task` の場合は、コマンド例の `task` を読み替える。
+
+| OS | 導入 |
+| --- | --- |
+| Windows | `winget install Task.Task` |
+| macOS | `brew install go-task` |
+| Linux | [公式の手順](https://taskfile.dev/docs/installation) でディストリビューションに合う方法を選ぶ |
+
+## uv
+
+| OS | 導入 |
+| --- | --- |
+| Windows | `winget install astral-sh.uv` |
+| macOS | `brew install uv` |
+| Linux | [公式のスタンドアロンインストーラー](https://docs.astral.sh/uv/getting-started/installation/#standalone-installer) |
+
+## pnpm
+
+対象リポジトリの `packageManager` に指定があれば、そのバージョンに合わせる。
+
+| OS | 導入 |
+| --- | --- |
+| Windows | [公式の Windows 向け手順](https://pnpm.io/installation#on-windows) |
+| macOS | [公式の macOS・Linux 向け手順](https://pnpm.io/installation#on-posix-systems) |
+| Linux | [公式の macOS・Linux 向け手順](https://pnpm.io/installation#on-posix-systems) |
+
+## 静的解析
+
+既存の lint タスクと設定を優先する。以下は対象ファイルだけを調べる例。ESLint の TypeScript 検査には、プロジェクトの TypeScript 用パーサー設定を使う。
+
+| 言語 | 実行例 | 見る点 |
+| --- | --- | --- |
+| Python | `uv run ruff check --select C901,PLR0912 <file.py>` | 経路の数と分岐の多さ |
+| TypeScript | `pnpm exec eslint --rule 'complexity: warn' --rule 'max-depth: warn' <file.ts>` | 経路の数と入れ子の深さ |
+
+- Ruff は Windows・macOS・Linux 共通で、uv 管理のプロジェクトなら `uv add --dev ruff` で導入できる。一時確認は [Ruff の導入手順](https://docs.astral.sh/ruff/installation/) にある `uvx ruff` を使える。
+- ESLint は Windows・macOS・Linux 共通で、pnpm 管理のプロジェクトなら `pnpm add -D eslint` で導入できる。TypeScript 用の設定は [typescript-eslint の手順](https://typescript-eslint.io/getting-started/) を参照する。Windows で実行例の規則指定を PowerShell 以外のシェルに渡す場合は、そのシェルの引用符に合わせる。
+- `check_tools.py ruff eslint` は PATH と、ESLint は作業ディレクトリの `node_modules/.bin` も確認する。uv の仮想環境に入れた Ruff は `uv run ruff --version` で確認する。

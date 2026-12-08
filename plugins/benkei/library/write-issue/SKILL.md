@@ -11,11 +11,15 @@ metadata:
 
 # Issueを作成・更新する
 
+[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
+
 Issue の作成・本文更新だけを行う。コードの実装・テスト・ビルドは行わない。
+
+[Issue・PR のリポジトリ設定と再実行の手順](../../shared/issue-pr-settings.md)に従う。
 
 ## Phase 1: 調査する
 
-完了条件: 書く内容の根拠と、不明点・矛盾が分かっている。
+完了条件: 採用するリポジトリ設定、書く内容の根拠、不明点が分かっている。
 
 ### STEP 1.1: 対象を読む
 
@@ -31,7 +35,7 @@ Issue の作成・本文更新だけを行う。コードの実装・テスト�
 
 ### STEP 2.1: テンプレートを選ぶ
 
-`.github/ISSUE_TEMPLATE/` から種類（Feature・Bug・Refactor 等）に合うものを選ぶ。更新ではタイトルの `[<種類>]` を手がかりにする。テンプレートが無ければ次の構成を使う。
+依頼の種類に合うフォームやテンプレートを選ぶ。更新では既存のタイトルと本文を手がかりにする。適用されるフォームやテンプレートがなければ次の構成を使う。
 
 ```markdown
 ## Description
@@ -46,7 +50,7 @@ Issue の作成・本文更新だけを行う。コードの実装・テスト�
 
 - 本質だけを書く。同じ内容を節をまたいで言い換えない（Description と Acceptance Criteria で繰り返さない）。背景の一般論や修飾を書かない。
 - 矛盾・注意事項は本文に明記する。
-- 作業タスクは本文に入れず、Issue コメントに書く。
+- 作業タスクの掲載先はリポジトリの規約に従う。既定では Issue コメントに書く。
 - GitHub へ投稿する本文の絵文字はショートコードで書く。チャットの確認用表示で重大度を示す場合は [重大度の表記](../../shared/review-severity.md) に従う。
 
 ## Phase 3: 承認を得て投稿する
@@ -59,4 +63,4 @@ Issue の作成・本文更新だけを行う。コードの実装・テスト�
 
 ### STEP 3.2: 投稿する
 
-作成は `gh issue create --title <title> --body-file <file>`、更新は `gh issue edit <n> --body-file <file>`。投稿後に URL と本文を確認して終了する。
+作成は `gh issue create --title <title> --body-file <file>`、更新は `gh issue edit <n> --body-file <file>`。必要な設定を適用し、投稿後に番号・URL・本文を確認する。

@@ -282,6 +282,34 @@
       }
     },
     {
+      "name": "manage-repo-tasks",
+      "description": "Go Task（Taskfile）でリポジトリのセットアップやリソース操作を定義・実行する。操作名をリソース名:動詞に揃え、Python は uv run と cli.py、TypeScript は pnpm scripts から呼び出す。",
+      "path": "library/manage-repo-tasks/SKILL.md",
+      "metadata": {
+        "capability": [
+          "implement",
+          "operate"
+        ],
+        "phase": [
+          "code",
+          "build",
+          "operate"
+        ],
+        "domain": [
+          "software",
+          "infrastructure"
+        ],
+        "technology": [
+          "go-task",
+          "python",
+          "typescript"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "respond-incident",
       "description": "本番などで起きている障害に対応する。影響範囲を把握し、原因究明より先に影響を止める緩和策（ロールバック・機能の無効化・切り替え）を取り、時系列を記録して、収束後に振り返り（ポストモーテム）を書く。障害ではない不具合の調査は troubleshoot-* を使う。",
       "path": "library/respond-incident/SKILL.md",
@@ -444,6 +472,28 @@
         "phase": [
           "plan",
           "code"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "triage-work",
+      "description": "複数の作業候補、Issue、レビュー指摘などをトリアージする。依頼の目的と受入条件に照らし、今回対応する項目を選んで優先順位を付け、後続・対応不要・要確認の理由を示す。",
+      "path": "library/triage-work/SKILL.md",
+      "metadata": {
+        "capability": [
+          "analyze"
+        ],
+        "phase": [
+          "any"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
         ],
         "visibility": [
           "public"
@@ -622,7 +672,7 @@
     },
     {
       "name": "write-docs",
-      "description": "リポジトリのドキュメント（構成・運用・データモデル・API・図）と、draw.ioによる構成図・モジュール依存図・アクティビティ図・ER図を新規作成・分割・更新するときの規約。固定のディレクトリ構成を持たず、TypeScript・Python・Go等の技術スタックとリポジトリの特性（Webアプリ・API・ライブラリ・CLI・IaC・monorepo）を事前に確認し、作る種別・置き場所・図のツールを決める。",
+      "description": "リポジトリの構成・運用・データモデル・API の文書や図を作成・更新する。既存の配置・正本を確認し、必要な文書を選んで検証する。",
       "path": "library/write-docs/SKILL.md",
       "metadata": {
         "capability": [
@@ -666,7 +716,7 @@
     },
     {
       "name": "write-pr",
-      "description": "PR本文を作成・更新する。テンプレート（概要・影響範囲・実装・動作確認）を、実際の差分とコマンドの実行結果から書く。確認して欲しい点は3点以内に絞り、更新の履歴は本文ではなくPRコメントに残す。",
+      "description": "PR 本文を作成・更新する。対象リポジトリの設定・テンプレートに沿って、実際の差分と検証結果を記載する。",
       "path": "library/write-pr/SKILL.md",
       "metadata": {
         "capability": [

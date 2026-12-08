@@ -70,10 +70,6 @@ draw.io Desktop の CLI で `.drawio` を SVG・PNG に書き出す。実行フ�
 | macOS | `brew install --cask drawio` | `/Applications/draw.io.app/Contents/MacOS/draw.io` |
 | Linux | [Releases](https://github.com/jgraph/drawio-desktop/releases) の `.deb`・`.rpm`・AppImage、または `sudo snap install drawio` | `drawio` |
 
-```bash
-<drawio> -x -f svg --svg-theme light --embed-svg-fonts false -o <name>.svg <name>.drawio
-```
-
 - 画面のない Linux（サーバー・CI・コンテナ）では `xvfb-run -a <drawio> ...` で実行する（`sudo apt install xvfb`）。root で動かすコンテナでは `--no-sandbox` も付ける。
 - PowerShell ではパスを `& "C:\Program Files\draw.io\draw.io.exe" -x ...` のように呼ぶ。
 
@@ -101,10 +97,6 @@ TLA+ の検査器 TLC は Java で動く `tla2tools.jar` に入っている。Ja
 
 - 環境変数 `TLA2TOOLS_JAR` にパスを設定する。
 - 対象プロジェクトの `formal/tla/.tools/tla2tools.jar` に置き、`.tools/` を `.gitignore` に入れる。
-
-```bash
-java -XX:+UseParallelGC -cp <tla2tools.jar> tlc2.TLC -workers auto -config <Name>.cfg <Name>.tla
-```
 
 仕様を書くときは VS Code の拡張「TLA+」（`tlaplus.vscode-ide`）も使える。
 

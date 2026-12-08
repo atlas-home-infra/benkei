@@ -672,7 +672,7 @@
     },
     {
       "name": "write-docs",
-      "description": "リポジトリのドキュメント（構成・運用・データモデル・API・図）と、draw.ioによる構成図・モジュール依存図・アクティビティ図・ER図を新規作成・分割・更新するときの規約。固定のディレクトリ構成を持たず、TypeScript・Python・Go等の技術スタックとリポジトリの特性（Webアプリ・API・ライブラリ・CLI・IaC・monorepo）を事前に確認し、作る種別・置き場所・図のツールを決める。",
+      "description": "リポジトリの構成・運用・データモデル・API の文書や図を作成・更新する。既存の配置・正本を確認し、必要な文書を選んで検証する。",
       "path": "library/write-docs/SKILL.md",
       "metadata": {
         "capability": [

@@ -11,6 +11,8 @@ metadata:
 
 # 障害に対応する
 
+[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
+
 ## 判断基準
 
 - 影響を止めることを原因究明より優先する。根本原因の調査は収束後に troubleshoot-* で行う。

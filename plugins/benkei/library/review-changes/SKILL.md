@@ -11,6 +11,8 @@ metadata:
 
 # 変更をレビューする
 
+[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
+
 ## 判断基準
 
 - 迎合も過剰指摘もしない。

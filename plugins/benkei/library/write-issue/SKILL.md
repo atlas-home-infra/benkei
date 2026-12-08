@@ -11,6 +11,8 @@ metadata:
 
 # Issueを作成・更新する
 
+[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
+
 Issue の作成・本文更新だけを行う。コードの実装・テスト・ビルドは行わない。
 
 ## Phase 1: 調査する

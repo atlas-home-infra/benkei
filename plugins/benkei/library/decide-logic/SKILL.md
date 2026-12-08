@@ -11,6 +11,8 @@ metadata:
 
 # ロジックを判断する
 
+[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
+
 ## 目的
 
 利用者の要求を、期待する動作と検証可能な条件へ具体化する。

@@ -11,6 +11,8 @@ metadata:
 
 # 変更を検証する
 
+[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
+
 ## 目的
 
 期待する動作を確認し、実行結果とUIの動画・画像を、再確認できる証跡として残す。

@@ -11,6 +11,8 @@ metadata:
 
 # 性能・資源の問題を調べる
 
+[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
+
 [共通手順](../../shared/troubleshoot-core.md)に従い、対応する STEP に以下を加える。
 
 ## STEP 1.1: 症状を書き出す

@@ -20,6 +20,16 @@ TOOLS: dict[str, tuple[list[str], dict[str, list[str]]]] = {
     "git": (["git"], {}),
     "gh": (["gh"], {}),
     "rg": (["rg"], {}),
+    "task": (["task", "go-task"], {}),
+    "make": (["make", "gmake"], {}),
+    "uv": (["uv"], {}),
+    "pnpm": (["pnpm"], {}),
+    "ruff": (["ruff"], {}),
+    "eslint": (["eslint"], {
+        "Windows": ["node_modules/.bin/eslint.cmd"],
+        "Darwin": ["node_modules/.bin/eslint"],
+        "Linux": ["node_modules/.bin/eslint"],
+    }),
     "drawio": (["drawio", "draw.io"], {
         "Windows": [r"%ProgramFiles%\draw.io\draw.io.exe", r"%LOCALAPPDATA%\Programs\draw.io\draw.io.exe"],
         "Darwin": ["/Applications/draw.io.app/Contents/MacOS/draw.io", "~/Applications/draw.io.app/Contents/MacOS/draw.io"],
@@ -37,7 +47,7 @@ TOOLS: dict[str, tuple[list[str], dict[str, list[str]]]] = {
 }
 
 
-ANCHORS = {"elan": "lean", "lake": "lean", "java": "tla", "plantuml": "plantuml--dot--mmdc", "dot": "plantuml--dot--mmdc", "mmdc": "plantuml--dot--mmdc", "node": "node--cargo", "cargo": "node--cargo"}
+ANCHORS = {"ruff": "静的解析", "eslint": "静的解析", "elan": "lean", "lake": "lean", "java": "tla", "plantuml": "plantuml--dot--mmdc", "dot": "plantuml--dot--mmdc", "mmdc": "plantuml--dot--mmdc", "node": "node--cargo", "cargo": "node--cargo"}
 
 
 def find_tla() -> str | None:

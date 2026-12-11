@@ -11,6 +11,8 @@ metadata:
 
 # ワークフローを TLA+ で検証する
 
+[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を検証する](../../shared/verify-outcome.md)。
+
 状態遷移はテストと実装より先にここで設計する。テストでは拾いにくい、状態の組み合わせ・実行順序・障害の重なりで起きる誤りを、TLC の網羅探索で見つける。
 ツールの導入は [setup](../../shared/setup/README.md#tla) を参照する。
 
@@ -57,7 +59,7 @@ java -XX:+UseParallelGC -cp <tla2tools.jar> tlc2.TLC -workers auto -config forma
 
 ### STEP 2.3: 検査が効いていることを確かめる
 
-既知のバグ（遷移の条件を1つ外す等）を一時的に入れ、TLC が反例を出すことを確認する。出なければ性質か探索範囲が弱い。
+既知のバグ（遷移の条件を1つ外す等）を一時的に入れ、TLC が反例を出すことを調べる。出なければ性質か探索範囲が弱い。
 
 ## Phase 3: 実装と結びつける
 

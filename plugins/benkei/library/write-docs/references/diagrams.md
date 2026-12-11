@@ -13,7 +13,7 @@
 ## 配置と書き出し
 
 - 図を `diagrams/` に置き、説明する Markdown から編集元と SVG に相対リンクする。アクティビティ図は `<topic>-activity`、ER 図は `er` をファイル名に使う。図を再利用する場合も同じ編集元を参照する。
-- draw.io の背景は白（`#FFFFFF`）にする。AWS リソースには標準の `mxgraph.aws4.*` アイコンを使う。
+- draw.io の背景は白（`#FFFFFF`）にする。AWS のサービスには標準の `mxgraph.aws4.*` アイコンを使う。
 - [導入手順](../../../shared/setup/README.md#drawio) に従い、`check_tools.py drawio` が返したパスを使う。
 
 ```bash

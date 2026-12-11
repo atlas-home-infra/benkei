@@ -15,8 +15,9 @@ Windows では `python3` の代わりに `py -3` を使う。
 | [git](#git) | write-pr、review-changes、write-release、troubleshoot-* | 必須 |
 | [gh](#gh) | write-pr、review-changes、verify-changes、write-release、troubleshoot-build | GitHub 連携時 |
 | [rg](#rg) | explore、decide-* | 推奨（無ければ grep 等で代替） |
-| [task](#task) | manage-repo-tasks | Taskfile を使うとき |
-| [uv](#uv) / [pnpm](#pnpm) | manage-repo-tasks | 対象リポジトリが使う場合 |
+| [task](#task) | implement-repo-commands | Taskfile を使うとき |
+| [make](#make) | implement-repo-commands | Makefile を使うとき |
+| [uv](#uv) / [pnpm](#pnpm) | implement-repo-commands | 対象リポジトリが使う場合 |
 | [drawio](#drawio) | write-docs | 図を書くとき |
 | [plantuml / dot / mmdc](#plantuml--dot--mmdc) | write-docs | 既存の図がその形式のとき |
 | [tla（java + tla2tools.jar）](#tla) | verify-workflow | TLA+ で検証するとき |
@@ -138,6 +139,16 @@ Go Task を導入する。環境によって実行ファイル名が `go-task` �
 | Windows | `winget install Task.Task` |
 | macOS | `brew install go-task` |
 | Linux | [公式の手順](https://taskfile.dev/docs/installation) でディストリビューションに合う方法を選ぶ |
+
+## make
+
+GNU Make を導入する。Windows には標準で入っていないため、Make が使えない環境では Go Task を使う。
+
+| OS | 導入 |
+| --- | --- |
+| Windows | `winget install GnuWin32.Make` |
+| macOS | `xcode-select --install`（または `brew install make`。後者は `gmake`） |
+| Linux | `sudo apt install make`（ディストリビューションのパッケージマネージャー） |
 
 ## uv
 

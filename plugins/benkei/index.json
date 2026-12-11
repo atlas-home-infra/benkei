@@ -146,6 +146,29 @@
       }
     },
     {
+      "name": "design-repo-commands",
+      "description": "リポジトリの開発コマンド（セットアップ・検査・リソース操作）の入口を設計する。公開する操作、名前（リソース名:動詞）、引数、標準出力の契約、副作用と冪等性を、Taskfile・Makefile などのツールに依存せず決める。task・make の入口やセットアップコマンドを新しく決める、コマンド名を揃えるときに使う。定義の実装は implement-repo-commands を使う。",
+      "path": "library/design-repo-commands/SKILL.md",
+      "metadata": {
+        "capability": [
+          "design"
+        ],
+        "domain": [
+          "software",
+          "infrastructure"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "explore",
       "description": "コード修正の前に、関連ファイルと影響範囲を読み取り専用で調査して報告する。translate の後、実装に着手する前に使う。",
       "path": "library/explore/SKILL.md",
@@ -282,17 +305,12 @@
       }
     },
     {
-      "name": "manage-repo-tasks",
-      "description": "Go Task（Taskfile）でリポジトリのセットアップやリソース操作を定義・実行する。操作名をリソース名:動詞に揃え、Python は uv run と cli.py、TypeScript は pnpm scripts から呼び出す。",
-      "path": "library/manage-repo-tasks/SKILL.md",
+      "name": "implement-repo-commands",
+      "description": "リポジトリの開発コマンド（セットアップ・検査・リソース操作）の入口を Taskfile（Go Task）または Makefile で実装・実行する。設計済みの操作名をツールの記法に直し、Python は uv run と cli.py、TypeScript は pnpm scripts から呼び出す。task・make の定義を追加・変更するとき、定義済みの操作を実行するときに使う。操作の設計は design-repo-commands を使う。",
+      "path": "library/implement-repo-commands/SKILL.md",
       "metadata": {
         "capability": [
           "implement",
-          "operate"
-        ],
-        "phase": [
-          "code",
-          "build",
           "operate"
         ],
         "domain": [
@@ -301,8 +319,14 @@
         ],
         "technology": [
           "go-task",
+          "make",
           "python",
           "typescript"
+        ],
+        "phase": [
+          "code",
+          "build",
+          "operate"
         ],
         "visibility": [
           "public"

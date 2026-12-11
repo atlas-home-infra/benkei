@@ -169,9 +169,9 @@
       }
     },
     {
-      "name": "design-responsibility-boundaries",
-      "description": "コンポーネント（複数のモジュールの集まり）とモジュールの責務境界を設計する。階層ごとに、責務・所有する状態・公開する操作（入出力）・依存方向・持たないもの（担当する別の部品）を決め、境界表にする。リポジトリに境界の定義がなければ、既存コードから推定するか案を作って承認を得る。Issue や実装で「どこの責務か」を決める根拠が必要なとき、責務の分割が曖昧なときに使う。個々の振る舞いの割り当ては assign-responsibilities、データの形は design-contract を使う。",
-      "path": "library/design-responsibility-boundaries/SKILL.md",
+      "name": "design-responsibility-boundary",
+      "description": "コンポーネント（複数のモジュールの集まり）とモジュールの責務境界を設計する。階層ごとに、責務・所有する状態・公開する操作（入出力）・依存方向・持たないもの（担当する別の部品）を決め、境界表にする。リポジトリに境界の定義がなければ、既存コードから推定するか案を作って承認を得る。Issue や実装で「どこの責務か」を決める根拠が必要なとき、責務の分割が曖昧なときに使う。評価は review-responsibility-boundary、個々の振る舞いの割り当ては assign-responsibilities、データの形は design-contract を使う。",
+      "path": "library/design-responsibility-boundary/SKILL.md",
       "metadata": {
         "capability": [
           "design"
@@ -184,6 +184,31 @@
         ],
         "phase": [
           "plan"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "design-trust-boundary",
+      "description": "システムの信頼境界を設計する。守る対象と主体を洗い出し、信頼が変わる面ごとに、到達できる主体・信頼の根拠・本人確認・認可・入力検証の位置と失敗時の扱いを決め、境界表にする。認証・認可、公開する入口、サービス間通信、本人情報の受け渡し、秘密情報の置き場を新しく決めるときに使う。実装・設定済みの境界の評価は review-trust-boundary、アドレスや通信経路の設計は design-network を使う。",
+      "path": "library/design-trust-boundary/SKILL.md",
+      "metadata": {
+        "capability": [
+          "design"
+        ],
+        "domain": [
+          "security",
+          "infrastructure",
+          "backend"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan",
+          "code"
         ],
         "visibility": [
           "public"
@@ -475,8 +500,31 @@
       }
     },
     {
+      "name": "review-responsibility-boundary",
+      "description": "変更や設計が、コンポーネントとモジュールの責務境界を守っているかをレビューする。振る舞いが担当外の部品に置かれていないか、担当が重複・欠落していないか、依存の向き・公開する操作を越えた参照がないか、同じ表に別の階層が混ざっていないかを、境界表と照合して評価する。差分の一般的なレビューは review-changes、境界の設計は design-responsibility-boundary を使う。",
+      "path": "library/review-responsibility-boundary/SKILL.md",
+      "metadata": {
+        "capability": [
+          "review"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan",
+          "code"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "review-trust-boundary",
-      "description": "公開ポート・リバースプロキシ・認証ゲートウェイ・本人情報ヘッダーやトークンの信頼性など、システムの信頼境界をレビューする。誰がどの経路で到達でき、どこで本人確認・認可しているかを洗い出し、迂回できる経路を評価する。差分の一般的なレビューは review-changes を使う。",
+      "description": "公開ポート・リバースプロキシ・認証ゲートウェイ・本人情報ヘッダーやトークンの信頼性など、システムの信頼境界をレビューする。誰がどの経路で到達でき、どこで本人確認・認可しているかを洗い出し、迂回できる経路を評価する。境界の設計は design-trust-boundary、差分の一般的なレビューは review-changes を使う。",
       "path": "library/review-trust-boundary/SKILL.md",
       "metadata": {
         "capability": [

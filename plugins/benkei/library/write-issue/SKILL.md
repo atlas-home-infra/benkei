@@ -31,7 +31,7 @@ Issue の作成・本文更新だけを行う。コードの実装・テスト�
 
 ### STEP 1.3: 責務と配置先を決める
 
-やりたいことを振る舞いに分け、それぞれの担当と配置先を決める。境界の定義がなければ [design-responsibility-boundaries](../design-responsibility-boundaries/SKILL.md) で調べて推定する。割り当ては assign-responsibilities、配置先は decide-implementation-location に従う。担当が既存の境界に合わない、または複数の部品にまたがる場合は、推測で決めずに確認する。
+やりたいことを振る舞いに分け、それぞれの担当と配置先を決める。境界の定義がなければ [design-responsibility-boundary](../design-responsibility-boundary/SKILL.md) で調べて推定する。割り当ては assign-responsibilities、配置先は decide-implementation-location に従う。担当が既存の境界に合わない、または複数の部品にまたがる場合は、推測で決めずに確認する。
 
 ## Phase 2: 本文を書く
 

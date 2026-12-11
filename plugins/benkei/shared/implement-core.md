@@ -12,7 +12,7 @@ AGENTS.md・CLAUDE.md と既存の設計・命名・スキーマを読み、プ�
 
 ### STEP 1.2: 振る舞い・担当・変更先を確かめる
 
-決まっていなければ decide-logic → assign-responsibilities → decide-implementation-location で決める。決まっている入力は再決定しない。境界の定義がなければ design-responsibility-boundaries で調べ、担当外の部品に置かない。
+決まっていなければ decide-logic → assign-responsibilities → decide-implementation-location で決める。決まっている入力は再決定しない。境界の定義がなければ design-responsibility-boundary で調べ、担当外の部品に置かない。
 
 ### STEP 1.3: 状態遷移を設計する
 

@@ -169,6 +169,28 @@
       }
     },
     {
+      "name": "design-responsibility-boundaries",
+      "description": "コンポーネント（複数のモジュールの集まり）とモジュールの責務境界を設計する。階層ごとに、責務・所有する状態・公開する操作（入出力）・依存方向・持たないもの（担当する別の部品）を決め、境界表にする。リポジトリに境界の定義がなければ、既存コードから推定するか案を作って承認を得る。Issue や実装で「どこの責務か」を決める根拠が必要なとき、責務の分割が曖昧なときに使う。個々の振る舞いの割り当ては assign-responsibilities、データの形は design-contract を使う。",
+      "path": "library/design-responsibility-boundaries/SKILL.md",
+      "metadata": {
+        "capability": [
+          "design"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "design-work-breakdown",
       "description": "受入条件が決まった作業 1 件を、サブエージェントに渡せる作業単位に分ける。単位ごとに、やりたいこと・現状・理想（実現したい振る舞いやロジック）・対象ファイルと実装または削除の内容・依存・完了の確認を書く。実装を複数のサブエージェントや担当に分けるとき、変更先が複数ファイルにまたがるときに使う。複数の候補から今回やる項目を選ぶには triage-work、実装は implement-* を使う。",
       "path": "library/design-work-breakdown/SKILL.md",

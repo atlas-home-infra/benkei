@@ -169,6 +169,28 @@
       }
     },
     {
+      "name": "design-work-breakdown",
+      "description": "受入条件が決まった作業 1 件を、サブエージェントに渡せる作業単位に分ける。単位ごとに、やりたいこと・現状・理想（実現したい振る舞いやロジック）・対象ファイルと実装または削除の内容・依存・完了の確認を書く。実装を複数のサブエージェントや担当に分けるとき、変更先が複数ファイルにまたがるときに使う。複数の候補から今回やる項目を選ぶには triage-work、実装は implement-* を使う。",
+      "path": "library/design-work-breakdown/SKILL.md",
+      "metadata": {
+        "capability": [
+          "design"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "explore",
       "description": "コード修正の前に、関連ファイルと影響範囲を読み取り専用で調査して報告する。translate の後、実装に着手する前に使う。",
       "path": "library/explore/SKILL.md",

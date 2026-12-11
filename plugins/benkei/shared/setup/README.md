@@ -15,13 +15,14 @@ Windows では `python3` の代わりに `py -3` を使う。
 | [git](#git) | write-pr、review-changes、write-release、troubleshoot-* | 必須 |
 | [gh](#gh) | write-pr、review-changes、verify-changes、write-release、troubleshoot-build | GitHub 連携時 |
 | [rg](#rg) | explore、decide-* | 推奨（無ければ grep 等で代替） |
-| [task](#task) | manage-repo-tasks | Taskfile を使うとき |
-| [uv](#uv) / [pnpm](#pnpm) | manage-repo-tasks | 対象リポジトリが使う場合 |
+| [task](#task) | implement-repo-commands | Taskfile を使うとき |
+| [make](#make) | implement-repo-commands | Makefile を使うとき |
+| [uv](#uv) / [pnpm](#pnpm) | implement-repo-commands | 対象リポジトリが使う場合 |
 | [drawio](#drawio) | write-docs | 図を書くとき |
 | [plantuml / dot / mmdc](#plantuml--dot--mmdc) | write-docs | 既存の図がその形式のとき |
 | [tla（java + tla2tools.jar）](#tla) | verify-workflow | TLA+ で検証するとき |
 | [lean（elan・lake）](#lean) | verify-equation | Lean 4 で証明するとき |
-| [ruff / eslint](#静的解析) | implement-* | 分岐や入れ子を確認するとき |
+| [ruff / eslint](#静的解析) | implement-* | 分岐や入れ子を調べるとき |
 | [node / cargo](#node--cargo) | verify-logic | TypeScript・Rust を検証するとき |
 
 ## python
@@ -139,6 +140,16 @@ Go Task を導入する。環境によって実行ファイル名が `go-task` �
 | macOS | `brew install go-task` |
 | Linux | [公式の手順](https://taskfile.dev/docs/installation) でディストリビューションに合う方法を選ぶ |
 
+## make
+
+GNU Make を導入する。Windows には標準で入っていないため、Make が使えない環境では Go Task を使う。
+
+| OS | 導入 |
+| --- | --- |
+| Windows | `winget install GnuWin32.Make` |
+| macOS | `xcode-select --install`（または `brew install make`。後者は `gmake`） |
+| Linux | `sudo apt install make`（ディストリビューションのパッケージマネージャー） |
+
 ## uv
 
 | OS | 導入 |
@@ -159,13 +170,13 @@ Go Task を導入する。環境によって実行ファイル名が `go-task` �
 
 ## 静的解析
 
-既存の lint タスクと設定を優先する。以下は対象ファイルだけを調べる例。ESLint の TypeScript 検査には、プロジェクトの TypeScript 用パーサー設定を使う。
+既存の lint の実行コマンドと設定を優先する。以下は対象ファイルだけを調べる例。ESLint の TypeScript 検査には、プロジェクトの TypeScript 用パーサー設定を使う。
 
 | 言語 | 実行例 | 見る点 |
 | --- | --- | --- |
 | Python | `uv run ruff check --select C901,PLR0912 <file.py>` | 経路の数と分岐の多さ |
 | TypeScript | `pnpm exec eslint --rule 'complexity: warn' --rule 'max-depth: warn' <file.ts>` | 経路の数と入れ子の深さ |
 
-- Ruff は Windows・macOS・Linux 共通で、uv 管理のプロジェクトなら `uv add --dev ruff` で導入できる。一時確認は [Ruff の導入手順](https://docs.astral.sh/ruff/installation/) にある `uvx ruff` を使える。
+- Ruff は Windows・macOS・Linux 共通で、uv 管理のプロジェクトなら `uv add --dev ruff` で導入できる。一時的な実行は [Ruff の導入手順](https://docs.astral.sh/ruff/installation/) にある `uvx ruff` を使える。
 - ESLint は Windows・macOS・Linux 共通で、pnpm 管理のプロジェクトなら `pnpm add -D eslint` で導入できる。TypeScript 用の設定は [typescript-eslint の手順](https://typescript-eslint.io/getting-started/) を参照する。Windows で実行例の規則指定を PowerShell 以外のシェルに渡す場合は、そのシェルの引用符に合わせる。
-- `check_tools.py ruff eslint` は PATH と、ESLint は作業ディレクトリの `node_modules/.bin` も確認する。uv の仮想環境に入れた Ruff は `uv run ruff --version` で確認する。
+- `check_tools.py ruff eslint` は PATH と、ESLint は作業ディレクトリの `node_modules/.bin` も調べる。uv の仮想環境に入れた Ruff は `uv run ruff --version` で調べる。

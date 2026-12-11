@@ -197,6 +197,20 @@ def check_structure(plugin: Path) -> list[str]:
 CORE_LINK = re.compile(r"\(\.\./\.\./shared/[a-z-]+-core\.md\)")
 
 
+def check_banned(plugin: Path) -> list[str]:
+    """多義語（schemas/banned-terms.json）が library/・shared/ の Markdown に残っていないか検査する。"""
+    terms = json.loads((REPO / "schemas/banned-terms.json").read_text(encoding="utf-8"))["terms"]
+    errors = []
+    for md in sorted([*(plugin / "library").rglob("*.md"), *(plugin / "shared").rglob("*.md"), *(plugin / "agents").rglob("*.md")]):
+        if md.name == "glossary.md":
+            continue
+        text = md.read_text(encoding="utf-8")
+        for term, hint in terms.items():
+            if term in text:
+                errors.append(f"{md.relative_to(plugin).as_posix()}: 多義語「{term}」を使わない（{hint}）")
+    return errors
+
+
 def dirs_equal(a: Path, b: Path) -> bool:
     cmp = filecmp.dircmp(a, b)
     if cmp.left_only or cmp.right_only or cmp.funny_files:
@@ -257,7 +271,7 @@ def main() -> int:
             shutil.copytree(library / name, skills_dir / name)
 
     if not errors:
-        errors += check_links(plugin) + check_emoji(plugin) + check_personal(plugin) + check_structure(plugin)
+        errors += check_links(plugin) + check_emoji(plugin) + check_banned(plugin) + check_personal(plugin) + check_structure(plugin)
     for e in errors:
         print(f"error: {e}", file=sys.stderr)
     if errors:

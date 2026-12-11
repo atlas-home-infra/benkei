@@ -146,6 +146,98 @@
       }
     },
     {
+      "name": "design-repo-commands",
+      "description": "リポジトリの開発コマンド（セットアップ・検査・リソース操作）の入口を設計する。公開する操作、名前（リソース名:動詞）、引数、標準出力の契約、副作用と冪等性を、Taskfile・Makefile などのツールに依存せず決める。task・make の入口やセットアップコマンドを新しく決める、コマンド名を揃えるときに使う。定義の実装は implement-repo-commands を使う。",
+      "path": "library/design-repo-commands/SKILL.md",
+      "metadata": {
+        "capability": [
+          "design"
+        ],
+        "domain": [
+          "software",
+          "infrastructure"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "design-responsibility-boundary",
+      "description": "コンポーネント（複数のモジュールの集まり）とモジュールの責務境界を設計する。階層ごとに、責務・所有する状態・公開する操作（入出力）・依存方向・持たないもの（担当する別の部品）を決め、境界表にする。リポジトリに境界の定義がなければ、既存コードから推定するか案を作って承認を得る。Issue や実装で「どこの責務か」を決める根拠が必要なとき、責務の分割が曖昧なときに使う。評価は review-responsibility-boundary、個々の振る舞いの割り当ては assign-responsibilities、データの形は design-contract を使う。",
+      "path": "library/design-responsibility-boundary/SKILL.md",
+      "metadata": {
+        "capability": [
+          "design"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "design-trust-boundary",
+      "description": "システムの信頼境界を設計する。守る対象と主体を洗い出し、信頼が変わる面ごとに、到達できる主体・信頼の根拠・本人認証・認可・入力検証の位置と失敗時の扱いを決め、境界表にする。認証・認可、公開する入口、サービス間通信、本人情報の受け渡し、秘密情報の置き場を新しく決めるときに使う。実装・設定済みの境界の評価は review-trust-boundary、アドレスや通信経路の設計は design-network を使う。",
+      "path": "library/design-trust-boundary/SKILL.md",
+      "metadata": {
+        "capability": [
+          "design"
+        ],
+        "domain": [
+          "security",
+          "infrastructure",
+          "backend"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan",
+          "code"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "design-work-breakdown",
+      "description": "受入条件が決まった作業 1 件を、サブエージェントに渡せる作業単位に分ける。単位ごとに、やりたいこと・現状・理想（実現したい振る舞いやロジック）・対象ファイルと実装または削除の内容・依存・完了の検証を書く。実装を複数のサブエージェントや担当に分けるとき、変更先が複数ファイルにまたがるときに使う。複数の候補から今回やる項目を選ぶには triage-work、実装は implement-* を使う。",
+      "path": "library/design-work-breakdown/SKILL.md",
+      "metadata": {
+        "capability": [
+          "design"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "explore",
       "description": "コード修正の前に、関連ファイルと影響範囲を読み取り専用で調査して報告する。translate の後、実装に着手する前に使う。",
       "path": "library/explore/SKILL.md",
@@ -282,17 +374,12 @@
       }
     },
     {
-      "name": "manage-repo-tasks",
-      "description": "Go Task（Taskfile）でリポジトリのセットアップやリソース操作を定義・実行する。操作名をリソース名:動詞に揃え、Python は uv run と cli.py、TypeScript は pnpm scripts から呼び出す。",
-      "path": "library/manage-repo-tasks/SKILL.md",
+      "name": "implement-repo-commands",
+      "description": "リポジトリの開発コマンド（セットアップ・検査・リソース操作）の入口を Taskfile（Go Task）または Makefile で実装・実行する。設計済みの操作名をツールの記法に直し、Python は uv run と cli.py、TypeScript は pnpm scripts から呼び出す。task・make の定義を追加・変更するとき、定義済みの操作を実行するときに使う。操作の設計は design-repo-commands を使う。",
+      "path": "library/implement-repo-commands/SKILL.md",
       "metadata": {
         "capability": [
           "implement",
-          "operate"
-        ],
-        "phase": [
-          "code",
-          "build",
           "operate"
         ],
         "domain": [
@@ -301,8 +388,14 @@
         ],
         "technology": [
           "go-task",
+          "make",
           "python",
           "typescript"
+        ],
+        "phase": [
+          "code",
+          "build",
+          "operate"
         ],
         "visibility": [
           "public"
@@ -407,8 +500,31 @@
       }
     },
     {
+      "name": "review-responsibility-boundary",
+      "description": "変更や設計が、コンポーネントとモジュールの責務境界を守っているかをレビューする。振る舞いが担当外の部品に置かれていないか、担当が重複・欠落していないか、依存の向き・公開する操作を越えた参照がないか、同じ表に別の階層が混ざっていないかを、境界表と照合して評価する。差分の一般的なレビューは review-changes、境界の設計は design-responsibility-boundary を使う。",
+      "path": "library/review-responsibility-boundary/SKILL.md",
+      "metadata": {
+        "capability": [
+          "review"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan",
+          "code"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "review-trust-boundary",
-      "description": "公開ポート・リバースプロキシ・認証ゲートウェイ・本人情報ヘッダーやトークンの信頼性など、システムの信頼境界をレビューする。誰がどの経路で到達でき、どこで本人確認・認可しているかを洗い出し、迂回できる経路を評価する。差分の一般的なレビューは review-changes を使う。",
+      "description": "公開ポート・リバースプロキシ・認証ゲートウェイ・本人情報ヘッダーやトークンの信頼性など、システムの信頼境界をレビューする。誰がどの経路で到達でき、どこで本人認証・認可しているかを洗い出し、迂回できる経路を評価する。境界の設計は design-trust-boundary、差分の一般的なレビューは review-changes を使う。",
       "path": "library/review-trust-boundary/SKILL.md",
       "metadata": {
         "capability": [
@@ -434,7 +550,7 @@
     },
     {
       "name": "run-deploy",
-      "description": "リリースした成果物・設定・データ移行を対象環境へ反映する作業を計画し、実行する。前提条件、移行の順序、段階的な展開、反映後の確認、中止とロールバックの基準を決めてから進める。CI/CD やIaCの設定を書くだけなら implement-infra を使う。",
+      "description": "リリースした成果物・設定・データ移行を対象環境へ反映する作業を計画し、実行する。前提条件、移行の順序、段階的な展開、反映後の検証、中止とロールバックの基準を決めてから進める。CI/CD やIaCの設定を書くだけなら implement-infra を使う。",
       "path": "library/run-deploy/SKILL.md",
       "metadata": {
         "capability": [
@@ -457,7 +573,7 @@
     },
     {
       "name": "translate",
-      "description": "ユーザーの指示を論点ごとに構造化し「何を・どこで・どう直すか」を明確にする。固定のモジュール対応表を持たず、リポジトリ構造をその場で調査して対象ファイルを特定するため、どのリポジトリでも使える。翻訳結果をユーザーに確認してから explore へ進む。",
+      "description": "ユーザーの指示を論点ごとに構造化し「何を・どこで・どう直すか」を明確にする。固定のモジュール対応表を持たず、リポジトリ構造をその場で調査して対象ファイルを特定するため、どのリポジトリでも使える。翻訳結果をユーザーに尋ねてから explore へ進む。",
       "path": "library/translate/SKILL.md",
       "metadata": {
         "capability": [
@@ -480,7 +596,7 @@
     },
     {
       "name": "triage-work",
-      "description": "複数の作業候補、Issue、レビュー指摘などをトリアージする。依頼の目的と受入条件に照らし、今回対応する項目を選んで優先順位を付け、後続・対応不要・要確認の理由を示す。",
+      "description": "複数の作業候補、Issue、レビュー指摘などをトリアージする。依頼の目的と受入条件に照らし、今回対応する項目を選んで優先順位を付け、後続・対応不要・要調査の理由を示す。",
       "path": "library/triage-work/SKILL.md",
       "metadata": {
         "capability": [
@@ -574,7 +690,7 @@
     },
     {
       "name": "verify-changes",
-      "description": "変更を検証するときに、自動テスト・HTTP確認・UI操作を実行し、動画または画像の証跡と結果を記録・共有する。",
+      "description": "変更を検証するときに、自動テスト・HTTP検証・UI操作を実行し、動画または画像の証跡と結果を記録・共有する。",
       "path": "library/verify-changes/SKILL.md",
       "metadata": {
         "capability": [
@@ -672,7 +788,7 @@
     },
     {
       "name": "write-docs",
-      "description": "リポジトリの構成・運用・データモデル・API の文書や図を作成・更新する。既存の配置・正本を確認し、必要な文書を選んで検証する。",
+      "description": "リポジトリの構成・運用・データモデル・API の文書や図を作成・更新する。既存の配置・正本を調べ、必要な文書を選んで検証する。",
       "path": "library/write-docs/SKILL.md",
       "metadata": {
         "capability": [
@@ -739,7 +855,7 @@
     },
     {
       "name": "write-release",
-      "description": "本番配布先に出す変更とバージョンを確定し、既定の公開手順で push を確認する。CHANGELOG・リリースノート・タグはプロジェクトで必要な場合に扱う。",
+      "description": "本番配布先に出す変更とバージョンを確定し、既定の公開手順で push を調べる。CHANGELOG・リリースノート・タグはプロジェクトで必要な場合に扱う。",
       "path": "library/write-release/SKILL.md",
       "metadata": {
         "capability": [
@@ -761,7 +877,7 @@
     },
     {
       "name": "write-runbook",
-      "description": "運用手順書（runbook）を書く・更新する。日常の運用操作、定期作業、アラートを受けたときの確認と対処、バックアップからの復旧を、他の人がそのまま実行できるコマンドと判断基準で書く。障害の最中の対応は respond-incident を使う。",
+      "description": "運用手順書（runbook）を書く・更新する。日常の運用操作、定期作業、アラートを受けたときの調査と対処、バックアップからの復旧を、他の人がそのまま実行できるコマンドと判断基準で書く。障害の最中の対応は respond-incident を使う。",
       "path": "library/write-runbook/SKILL.md",
       "metadata": {
         "capability": [

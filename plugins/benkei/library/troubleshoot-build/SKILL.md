@@ -11,7 +11,7 @@ metadata:
 
 # ビルド・CI の失敗を調べる
 
-[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
+[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を検証する](../../shared/verify-outcome.md)。
 
 [共通手順](../../shared/troubleshoot-core.md)に従い、対応する STEP に以下を加える。
 
@@ -29,7 +29,7 @@ metadata:
 ## STEP 3.2: 直す
 
 - リトライ・タイムアウト延長・テストのスキップで通さない。
-- CI の設定変更が他のジョブ・ブランチに及ぼす影響を確認する。
+- CI の設定変更が他のジョブ・ブランチに及ぼす影響を調べる。
 
 ## Phase 3 の完了条件に加えること
 

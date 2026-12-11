@@ -21,6 +21,7 @@ TOOLS: dict[str, tuple[list[str], dict[str, list[str]]]] = {
     "gh": (["gh"], {}),
     "rg": (["rg"], {}),
     "task": (["task", "go-task"], {}),
+    "make": (["make", "gmake"], {}),
     "uv": (["uv"], {}),
     "pnpm": (["pnpm"], {}),
     "ruff": (["ruff"], {}),

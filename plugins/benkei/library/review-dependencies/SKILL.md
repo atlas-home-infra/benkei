@@ -11,7 +11,7 @@ metadata:
 
 # 依存の追加・更新をレビューする
 
-[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
+[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を検証する](../../shared/verify-outcome.md)。
 
 ## 判断基準
 
@@ -30,7 +30,7 @@ package.json・pyproject.toml・Cargo.toml・go.mod・Dockerfile の `FROM`・`.
 
 ### STEP 1.2: 推移的な変化を見る
 
-ロックファイルで新たに入る推移的依存と、大きく上がるバージョンを確認する。
+ロックファイルで新たに入る推移的依存と、大きく上がるバージョンを調べる。
 
 ## Phase 2: 評価する
 
@@ -38,7 +38,7 @@ package.json・pyproject.toml・Cargo.toml・go.mod・Dockerfile の `FROM`・`.
 
 ### STEP 2.1: 信頼性を確かめる
 
-保守状況（最終リリース、メンテナー）、配布元（公式レジストリ・名前の取り違え）、ライセンスとプロジェクトの方針の適合を確認する。
+保守状況（最終リリース、メンテナー）、配布元（公式レジストリ・名前の取り違え）、ライセンスとプロジェクトの方針の適合を調べる。
 
 ### STEP 2.2: 脆弱性と固定を確かめる
 
@@ -46,7 +46,7 @@ package.json・pyproject.toml・Cargo.toml・go.mod・Dockerfile の `FROM`・`.
 
 ### STEP 2.3: 更新の影響を確かめる
 
-変更履歴・移行ガイドの破壊的変更を、実際の呼び出し箇所と突き合わせる。テスト・ビルドの結果を確認する。
+変更履歴・移行ガイドの破壊的変更を、実際の呼び出し箇所と突き合わせる。テスト・ビルドの結果を調べる。
 
 ## Phase 3: 報告する
 

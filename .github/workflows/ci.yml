@@ -53,7 +53,7 @@ jobs:
       - run: python3 tools/release.py dist claude "$RUNNER_TEMP/dist"
       - run: claude plugin validate "$RUNNER_TEMP/dist"
       - run: claude plugin marketplace add "$RUNNER_TEMP/dist" && claude plugin install benkei@benkei
-      - name: インストール先でリンクと検索を確認
+      - name: インストール先でリンクと検索を検証
         run: |
           P=$(dirname "$(find "$CLAUDE_CONFIG_DIR/plugins/cache" -path '*/.claude-plugin/plugin.json' | head -1)")/..
           python3 tools/build.py --links "$P"
@@ -70,7 +70,7 @@ jobs:
       - run: npm install -g "@openai/codex@$CODEX_VERSION"
       - run: python3 tools/release.py dist codex "$RUNNER_TEMP/dist"
       - run: mkdir -p "$CODEX_HOME" && codex plugin marketplace add "$RUNNER_TEMP/dist" && codex plugin add benkei@benkei
-      - name: インストール先でリンクと検索を確認
+      - name: インストール先でリンクと検索を検証
         run: |
           P="$CODEX_HOME/plugins/cache/benkei/benkei/$(python3 tools/release.py version)"
           python3 tools/build.py --links "$P"

@@ -21,7 +21,7 @@ codex plugin add benkei@benkei
 
 `route-skill` に作業を伝えると、候補を検索して該当 skill を読み込む。`review-changes`・`implement-repo-commands`・`triage-work` は直接呼び出せる。
 
-チェックアウトしたリポジトリで一覧を確認する。
+チェックアウトしたリポジトリで一覧を調べる。
 
 ```bash
 python3 plugins/benkei/skills/route-skill/scripts/search.py --list

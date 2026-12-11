@@ -11,7 +11,7 @@ metadata:
 
 # リポジトリの開発コマンドを設計する
 
-[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
+[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を検証する](../../shared/verify-outcome.md)。
 
 操作の名前・引数・出力・副作用を決める。Taskfile・Makefile の記述は implement-repo-commands で行う。
 
@@ -39,7 +39,7 @@ metadata:
 
 ### STEP 2.2: 引数を決める
 
-同じ操作の絞り込み・件数・出力形式は `--status active`、`--limit 20`、`--format json` のような名前付きオプションにする。操作名は維持し、結果や副作用の意味が変わるときに操作を分ける。許容値と既定値は、処理本体（CLI）で検証し、ヘルプで確認できるようにする。
+同じ操作の絞り込み・件数・出力形式は `--status active`、`--limit 20`、`--format json` のような名前付きオプションにする。操作名は維持し、結果や副作用の意味が変わるときに操作を分ける。許容値と既定値は、処理本体（CLI）で検証し、ヘルプで調べられるようにする。
 
 ### STEP 2.3: 出力と終了コードを決める
 

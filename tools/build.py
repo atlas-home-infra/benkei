@@ -201,7 +201,7 @@ def check_banned(plugin: Path) -> list[str]:
     """多義語（schemas/banned-terms.json）が library/・shared/ の Markdown に残っていないか検査する。"""
     terms = json.loads((REPO / "schemas/banned-terms.json").read_text(encoding="utf-8"))["terms"]
     errors = []
-    for md in sorted([*(plugin / "library").rglob("*.md"), *(plugin / "shared").rglob("*.md")]):
+    for md in sorted([*(plugin / "library").rglob("*.md"), *(plugin / "shared").rglob("*.md"), *(plugin / "agents").rglob("*.md")]):
         if md.name == "glossary.md":
             continue
         text = md.read_text(encoding="utf-8")

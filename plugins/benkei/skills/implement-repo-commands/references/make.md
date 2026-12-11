@@ -4,7 +4,7 @@
 - 公開ターゲットは `.PHONY` に宣言する。`make help` で一覧と説明を出せるようにする。
 - オプションは変数で渡す（`make list-dataset FORMAT=json`）。レシピで CLI の `--format "$(FORMAT)"` に接続し、許容値の検証は CLI 側で行う。
 - レシピの先頭は Tab。標準出力に JSON だけを出す操作は、コマンドの echo を抑えるため行頭に `@` を付ける。
-- 展開の確認は `make -n <target>`。
+- 展開の検証は `make -n <target>`。
 - Windows には標準で Make がない。導入できない環境が対象なら、Go Task を提案する。
 
 [GNU Make マニュアル](https://www.gnu.org/software/make/manual/make.html)

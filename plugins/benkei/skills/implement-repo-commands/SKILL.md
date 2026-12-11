@@ -11,20 +11,20 @@ metadata:
 
 # リポジトリの開発コマンドを実装する
 
-[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
+[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を検証する](../../shared/verify-outcome.md)。
 
 [共通手順](../../shared/implement-core.md)に従い、対応する STEP に以下を加える。
 
 ## STEP 1.1 に加える: ツールを決める
 
-既存の Taskfile・Makefile・`package.json` の scripts・CLI を読み、既存の入口を優先する。使うツールはリポジトリが既に使うものに従い、どちらもなければ依頼に従う。決まらなければ確認する。
+既存の Taskfile・Makefile・`package.json` の scripts・CLI を読み、既存の入口を優先する。使うツールはリポジトリが既に使うものに従い、どちらもなければ依頼に従う。決まらなければ調べる。
 
-| ツール | 記法 | 確認 |
+| ツール | 記法 | 導入の検証 |
 | --- | --- | --- |
 | Go Task | [references/task.md](references/task.md) | `task --version`。[導入手順](../../shared/setup/README.md#task) |
 | Make | [references/make.md](references/make.md) | `make --version`。[導入手順](../../shared/setup/README.md#make) |
 
-Python は `pyproject.toml`・`uv.lock`、TypeScript は `package.json` の scripts・`packageManager`・ロックファイルも確認する。
+Python は `pyproject.toml`・`uv.lock`、TypeScript は `package.json` の scripts・`packageManager`・ロックファイルも調べる。
 
 ## STEP 1.2 に加える: 操作を設計する
 
@@ -45,7 +45,7 @@ Python は `pyproject.toml`・`uv.lock`、TypeScript は `package.json` の scri
 
 ## Phase 3 の完了条件に加えること
 
-- 定義した操作を一覧から発見でき、展開（dry run）を確認している。
+- 定義した操作を一覧から発見でき、展開（dry run）を調べている。
 - 既定値と代表的なオプションで実行し、`--format json` は標準出力全体を JSON としてパースできることを確かめている。
 - セットアップや再試行される更新は、同じ入力で再実行してインストールした依存や作成したデータが重複しないことを確かめている。
-- 操作の実行を依頼された場合は、対象と引数を確定して実行し、更新後は `get`・`list` などで状態を確認している。途中で失敗したら、再実行する前に適用済みの変更を確認する。
+- 操作の実行を依頼された場合は、対象と引数を確定して実行し、更新後は `get`・`list` などで状態を調べている。途中で失敗したら、再実行する前に適用済みの変更を調べる。

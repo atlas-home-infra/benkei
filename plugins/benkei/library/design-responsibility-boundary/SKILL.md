@@ -11,7 +11,7 @@ metadata:
 
 # 責務境界を設計する
 
-[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を確認する](../../shared/verify-outcome.md)。
+[説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を検証する](../../shared/verify-outcome.md)。
 
 部品ごとの責務の範囲と、部品どうしが接する面を決める。個々の振る舞いをどの部品に置くかは assign-responsibilities、置き先のファイルは decide-implementation-location で決める。
 
@@ -34,7 +34,7 @@ metadata:
 
 ### STEP 1.2: 定義がなければコードから推定する
 
-ディレクトリの区切り、import の方向、公開している関数・API・CLI を `rg` で調べ、現状の境界を推定する。推定は根拠（ファイル・参照）とともに残し、確認していないものを断定しない。
+ディレクトリの区切り、import の方向、公開している関数・API・CLI を `rg` で調べ、現状の境界を推定する。推定は根拠（ファイル・参照）とともに残し、調べていないものを断定しない。
 
 ## Phase 2: 境界を決める
 

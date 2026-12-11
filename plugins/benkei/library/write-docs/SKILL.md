@@ -28,7 +28,7 @@ metadata:
 | 種別 | 配置例 | 定義元の例 |
 | --- | --- | --- |
 | 構成 | `architecture/overview.md`、`architecture/<component>/modules.md` | 実行設定、IaC |
-| 運用 | `operations/setup.md`、`operations/deploy.md` | タスク定義、CI |
+| 運用 | `operations/setup.md`、`operations/deploy.md` | 開発コマンドの定義、CI |
 | データモデル | `data-model/er.md`、`data-model/tables/<table>.md` | DB スキーマ、移行 |
 | API・CLI | `api/<resource>.md`、`api/errors.md` | OpenAPI、ルート・引数定義 |
 | 設定 | `configuration/env-vars.md` | 設定定義、環境変数の例 |

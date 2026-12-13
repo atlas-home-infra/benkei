@@ -5,7 +5,7 @@ scan-* の各 skill が共通で従う手順。各 skill は、ここの STEP �
 ```mermaid
 flowchart LR
   A[対象を決める] --> B[scanner を実行する]
-  A --> C[観点ごとに読む]
+  A --> C[security-scan-investigator が観点ごとに読む]
   B -->|findings| D[security-scan-reviewer が判定する]
   C -->|findings| D
   D --> E[報告する]
@@ -39,7 +39,7 @@ JSON 出力で実行し、出力を作業ツリーの外に置く。scan 結果�
 
 ### STEP 2.2: 観点ごとに読む
 
-各 skill が挙げる観点について、該当する箇所を探して読む。scanner が拾えない論理上の問題を探す。
+各 skill が挙げる観点ごとに security-scan-investigator を起動し、scanner が拾えない論理上の問題を探させる。観点は互いに独立なので並行に起動してよい。Claude Code では `subagent_type` に `benkei:security-scan-investigator` を指定する。依頼には層、観点、範囲、各 skill の見ること、agent 定義の絶対パスを含める。
 
 ### STEP 2.3: findings に整える
 
@@ -51,7 +51,7 @@ JSON 出力で実行し、出力を作業ツリーの外に置く。scan 結果�
 
 ### STEP 3.1: 判定を依頼する
 
-[独立レビュー](independent-review.md)の手順で、観点ごとに security-scan-reviewer を起動する。Claude Code では `subagent_type` に `benkei:security-scan-reviewer` を指定する。
+[独立レビュー](independent-review.md)の手順で、findings を出した側とは別に security-scan-reviewer を起動する。Claude Code では `subagent_type` に `benkei:security-scan-reviewer` を指定する。
 
 ### STEP 3.2: 報告する
 

@@ -13,6 +13,8 @@ metadata:
 
 [説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を検証する](../../shared/verify-outcome.md)。
 
+提示・投稿・保存する文章は、全文を [文章の規則](../../shared/writing-rules.md) で調べる。
+
 本番配布先への push が成功した時点でリリース完了とする。配布先と公開手順はプロジェクトの規約・CI/CD 設定で調べる。
 
 ## Phase 1: 公開対象を確定する

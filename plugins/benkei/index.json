@@ -572,6 +572,32 @@
       }
     },
     {
+      "name": "scan-security",
+      "description": "リポジトリ全体をセキュリティスキャンする。secret・依存の既知脆弱性・SAST・IaC とコンテナ設定の scanner を実行し、findings を集めて security-scan-reviewer で判定する。依存の追加・更新の差分は review-dependencies、公開経路は review-trust-boundary を使う。",
+      "path": "library/scan-security/SKILL.md",
+      "metadata": {
+        "capability": [
+          "review"
+        ],
+        "domain": [
+          "security",
+          "software",
+          "infrastructure"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code",
+          "build",
+          "release"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "translate",
       "description": "ユーザーの指示を論点ごとに構造化し「何を・どこで・どう直すか」を明確にする。固定のモジュール対応表を持たず、リポジトリ構造をその場で調査して対象ファイルを特定するため、どのリポジトリでも使える。翻訳結果をユーザーに尋ねてから explore へ進む。",
       "path": "library/translate/SKILL.md",

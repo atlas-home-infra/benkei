@@ -22,6 +22,7 @@ Windows では `python3` の代わりに `py -3` を使う。
 | [plantuml / dot / mmdc](#plantuml--dot--mmdc) | write-docs | 既存の図がその形式のとき |
 | [tla（java + tla2tools.jar）](#tla) | verify-workflow | TLA+ で検証するとき |
 | [lean（elan・lake）](#lean) | verify-equation | Lean 4 で証明するとき |
+| [gitleaks / osv-scanner / semgrep / trivy](#セキュリティ-scanner) | scan-security | 対象の種類に合うものだけ |
 | [ruff / eslint](#静的解析) | implement-* | 分岐や入れ子を調べるとき |
 | [node / cargo](#node--cargo) | verify-logic | TypeScript・Rust を検証するとき |
 
@@ -180,3 +181,14 @@ GNU Make を導入する。Windows には標準で入っていないため、Mak
 - Ruff は Windows・macOS・Linux 共通で、uv 管理のプロジェクトなら `uv add --dev ruff` で導入できる。一時的な実行は [Ruff の導入手順](https://docs.astral.sh/ruff/installation/) にある `uvx ruff` を使える。
 - ESLint は Windows・macOS・Linux 共通で、pnpm 管理のプロジェクトなら `pnpm add -D eslint` で導入できる。TypeScript 用の設定は [typescript-eslint の手順](https://typescript-eslint.io/getting-started/) を参照する。Windows で実行例の規則指定を PowerShell 以外のシェルに渡す場合は、そのシェルの引用符に合わせる。
 - `check_tools.py ruff eslint` は PATH と、ESLint は作業ディレクトリの `node_modules/.bin` も調べる。uv の仮想環境に入れた Ruff は `uv run ruff --version` で調べる。
+
+## セキュリティ scanner
+
+scan-security が使う。対象の種類に合うものだけ入れる。
+
+| ツール | 対象 | Windows | macOS | Linux |
+| --- | --- | --- | --- | --- |
+| gitleaks | secret | `winget install Gitleaks.Gitleaks` | `brew install gitleaks` | [Releases](https://github.com/gitleaks/gitleaks/releases) |
+| osv-scanner | 依存 | `winget install Google.OSVScanner` | `brew install osv-scanner` | [Releases](https://github.com/google/osv-scanner/releases) |
+| semgrep | SAST | `pipx install semgrep` | `brew install semgrep` | `pipx install semgrep` |
+| trivy | IaC・コンテナ設定 | `winget install AquaSecurity.Trivy` | `brew install trivy` | [公式の手順](https://trivy.dev/latest/getting-started/installation/) |

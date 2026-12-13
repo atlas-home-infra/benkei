@@ -309,7 +309,7 @@
     },
     {
       "name": "implement-data",
-      "description": "データベーススキーマ、マイグレーション、データパイプライン（ETL・変換・取込）を実装する。永続データの形や流れを変える変更で使う。",
+      "description": "データベーススキーマ、マイグレーション、ETL・変換・取込のデータパイプラインを実装する。永続データの形や流れを変える変更で使う。",
       "path": "library/implement-data/SKILL.md",
       "metadata": {
         "capability": [
@@ -331,7 +331,7 @@
     },
     {
       "name": "implement-infra",
-      "description": "IaC（Terraform・Ansible等）、コンテナ、CI/CD、実行環境の設定を実装する。宣言した状態と実環境の差分を扱う変更で使う。CI/CD パイプラインの設計は design-ci-cd を使う。",
+      "description": "Terraform や Ansible の IaC、コンテナ、CI/CD、実行環境の設定を実装する。宣言した状態と実環境の差分を扱う変更で使う。CI/CD パイプラインの設計は design-ci-cd を使う。",
       "path": "library/implement-infra/SKILL.md",
       "metadata": {
         "capability": [
@@ -353,7 +353,7 @@
     },
     {
       "name": "implement-interface",
-      "description": "利用者や他システムとの境界（UI・HTTP API・CLI・ライブラリの公開関数）を実装する。入力の検証、契約（型・スキーマ）、エラーの伝え方、互換性が中心になる変更で使う。契約そのものの設計は design-contract を使う。",
+      "description": "利用者や他システムとの境界を実装する。境界は UI、HTTP API、CLI、ライブラリの公開関数。入力の検証、型やスキーマの契約、エラーの伝え方、互換性が中心になる変更で使う。契約そのものの設計は design-contract を使う。",
       "path": "library/implement-interface/SKILL.md",
       "metadata": {
         "capability": [
@@ -422,7 +422,7 @@
     },
     {
       "name": "implement-repo-commands",
-      "description": "リポジトリの開発コマンド（セットアップ・検査・リソース操作）の入口を Taskfile（Go Task）または Makefile で実装・実行する。設計済みの操作名をツールの記法に直し、Python は uv run と cli.py、TypeScript は pnpm scripts から呼び出す。task・make の定義を追加・変更するとき、定義済みの操作を実行するときに使う。操作の設計は design-repo-commands を使う。",
+      "description": "リポジトリのセットアップ・検査・リソース操作の開発コマンドの入口を、Go Task の Taskfile または Makefile で実装・実行する。設計済みの操作名をツールの記法に直し、Python は uv run と cli.py、TypeScript は pnpm scripts から呼び出す。task・make の定義を追加・変更するとき、定義済みの操作を実行するときに使う。操作の設計は design-repo-commands を使う。",
       "path": "library/implement-repo-commands/SKILL.md",
       "metadata": {
         "capability": [
@@ -689,7 +689,7 @@
     },
     {
       "name": "troubleshoot-build",
-      "description": "ビルド・CI・依存解決・実行環境のセットアップが失敗するときに、原因を特定して直す。ローカルでは通るのに CI で落ちる、不安定に落ちるテスト（flaky）、OS・バージョン差による失敗を含む。コードの誤動作は troubleshoot-bug を使う。",
+      "description": "ビルド・CI・依存解決・実行環境のセットアップが失敗するときに、原因を特定して直す。ローカルでは通るのに CI で落ちる、不安定に落ちる flaky なテスト、OS・バージョン差による失敗を含む。コードの誤動作は troubleshoot-bug を使う。",
       "path": "library/troubleshoot-build/SKILL.md",
       "metadata": {
         "capability": [

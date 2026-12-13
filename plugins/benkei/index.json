@@ -217,7 +217,7 @@
     },
     {
       "name": "design-responsibility-boundary",
-      "description": "コンポーネント（複数のモジュールの集まり）とモジュールの責務境界を設計する。階層ごとに、責務・所有する状態・公開する操作（入出力）・依存方向・持たないもの（担当する別の部品）を決め、境界表にする。リポジトリに境界の定義がなければ、既存コードから推定するか案を作って承認を得る。Issue や実装で「どこの責務か」を決める根拠が必要なとき、責務の分割が曖昧なときに使う。評価は review-responsibility-boundary、個々の振る舞いの割り当ては assign-responsibilities、データの形は design-contract を使う。",
+      "description": "コンポーネント（複数のモジュールの集まり）とモジュールの責務境界を設計する。階層ごとに、責務・所有する状態・公開する操作（入出力）・依存方向・持たないもの（担当する別の部品）を決め、境界表にする。依存の向きや禁止した依存を CI で検査する手順も扱う。リポジトリに境界の定義がなければ、既存コードから推定するか案を作って承認を得る。Issue や実装で「どこの責務か」を決める根拠が必要なとき、責務の分割が曖昧なときに使う。評価は review-responsibility-boundary、個々の振る舞いの割り当ては assign-responsibilities、データの形は design-contract を使う。",
       "path": "library/design-responsibility-boundary/SKILL.md",
       "metadata": {
         "capability": [
@@ -810,7 +810,7 @@
     },
     {
       "name": "verify-workflow",
-      "description": "状態遷移を持つ処理（ジョブ・承認フロー・リトライ・並行処理・分散プロトコル等）を、テストと実装の前にTLA+で設計し、TLCで不変条件と活性を網羅検査する。仕様のアクションからテストの分岐を導き、実装との対応と反例の再現テストまで整える。仕様は formal/tla/ に置く。",
+      "description": "状態遷移を持つ処理（ジョブ・承認フロー・リトライ・並行処理・分散プロトコル等）を、テストと実装の前にTLA+で設計し、TLCで不変条件と活性を網羅検査する。仕様のアクションからテストの分岐を導き、実装との対応と反例の再現テストまで整える。仕様はワークフローごとの formal/tla/<workflow>/（1 サービスに閉じるものはサービス配下）に置く。",
       "path": "library/verify-workflow/SKILL.md",
       "metadata": {
         "capability": [

@@ -475,7 +475,7 @@
     },
     {
       "name": "review-changes",
-      "description": "コードや設定の変更を論点に分け、論点ごとにサブエージェントで独立レビューし、行単位の指摘に4段階の重大度（青<緑<黄<赤）を付けて、承認・修正要求・判断保留を判定する。PR（GitHub・Gitea）にも、PRを使わない開発のブランチ差分・コミット範囲・未コミットの変更にも使う。変更がリリース・デプロイなど後続工程に影響する場合はその準備も評価する。PRへの投稿は内容の承認後に行う。",
+      "description": "コードや設定の変更を論点に分け、論点ごとにサブエージェントで独立レビューし、行単位の指摘に青<緑<黄<赤の4段階の重大度を付けて、承認・修正要求・判断保留を判定する。GitHub や Gitea の PR にも、PRを使わない開発のブランチ差分・コミット範囲・未コミットの変更にも使う。変更がリリース・デプロイなど後続工程に影響する場合はその準備も評価する。PRへの投稿は内容の承認後に行う。",
       "path": "library/review-changes/SKILL.md",
       "metadata": {
         "capability": [
@@ -759,7 +759,7 @@
     },
     {
       "name": "verify-equation",
-      "description": "実装する数式（離散化・係数・近似式・物理量の関係など）をLean 4で証明し、証明に使った定義と実装コードの係数を照合し、数値精度を検証する。証明は formal/lean/ に置く。数式を含む実装の形式検証を追加・更新するときに使う。",
+      "description": "実装する離散化・係数・近似式・物理量の関係の数式をLean 4で証明し、証明に使った定義と実装コードの係数を照合し、数値精度を検証する。証明は formal/lean/ に置く。数式を含む実装の形式検証を追加・更新するときに使う。",
       "path": "library/verify-equation/SKILL.md",
       "metadata": {
         "capability": [
@@ -784,7 +784,7 @@
     },
     {
       "name": "verify-logic",
-      "description": "実装した計算ロジック・業務ルール・アルゴリズムの正しさを、言語ごとの道具（型検査、性質ベーステスト、ミューテーションテスト、分岐カバレッジ、ファジング・モデル検査）で検証する。Python・TypeScript・Rust に対応し、言語別の手順は references/ にある。既存テストを実行して証跡を残すだけなら verify-changes、数式の証明は verify-equation、状態遷移は verify-workflow を使う。",
+      "description": "実装した計算ロジック・業務ルール・アルゴリズムの正しさを、言語ごとの道具で検証する。道具は型検査、性質ベーステスト、ミューテーションテスト、分岐カバレッジ、ファジング・モデル検査。Python・TypeScript・Rust に対応し、言語別の手順は references/ にある。既存テストを実行して証跡を残すだけなら verify-changes、数式の証明は verify-equation、状態遷移は verify-workflow を使う。",
       "path": "library/verify-logic/SKILL.md",
       "metadata": {
         "capability": [
@@ -810,7 +810,7 @@
     },
     {
       "name": "verify-workflow",
-      "description": "状態遷移を持つ処理（ジョブ・承認フロー・リトライ・並行処理・分散プロトコル等）を、テストと実装の前にTLA+で設計し、TLCで不変条件と活性を網羅検査する。仕様のアクションからテストの分岐を導き、実装との対応と反例の再現テストまで整える。仕様はワークフローごとの formal/tla/<workflow>/（1 サービスに閉じるものはサービス配下）に置く。",
+      "description": "ジョブ・承認フロー・リトライ・並行処理・分散プロトコルのような状態遷移を持つ処理を、テストと実装の前にTLA+で設計し、TLCで不変条件と活性を網羅検査する。仕様のアクションからテストの分岐を導き、実装との対応と反例の再現テストまで整える。仕様はワークフローごとの formal/tla/<workflow>/ に置く。1 サービスに閉じるものはサービス配下に置く。",
       "path": "library/verify-workflow/SKILL.md",
       "metadata": {
         "capability": [

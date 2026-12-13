@@ -20,7 +20,7 @@ metadata:
 - 境界は階層ごとに決める。コンポーネントとモジュールを同じ表に混ぜない。表の行はすべて同じ階層の部品にする。
 - 変更理由が同じものを 1 つの部品にまとめ、別の理由で変わるものを分ける。
 - 振る舞いは、ちょうど 1 つの部品が担当する。すべての振る舞いに、担当を 1 つだけ付ける。
-- 部品間は、公開する操作だけで接する。操作は入出力を含む。依存は一方向にする。
+- 部品間は、公開する操作だけで接する。操作は入出力を含む。依存は一方向にし、循環を作らない。
 - 各部品に、持たないものと、それを担当する別の部品を書く。Issue の対象外の根拠になる。
 - 名前は [コンポーネントの命名](../../shared/component-naming.md) に従う。
 
@@ -82,8 +82,8 @@ metadata:
 
 利用先が使っている道具を優先し、なければ言語に合うものを開発依存として追加する。
 
-- import の向き: import の lint 規則。Python は import-linter、TypeScript は dependency-cruiser か ESLint の `no-restricted-imports`、Go は depguard を使う
-- パッケージの混入: `uv tree`・`pnpm list`・`go list -deps`・`cargo tree` が出す依存グラフを禁止一覧と照合する。間接の依存も対象にする
+- import の向き: import の lint 規則。Python は import-linter、TypeScript は dependency-cruiser か ESLint の `no-restricted-imports`、Go は depguard などを使う
+- パッケージの混入: `uv tree`・`pnpm list`・`go list -deps`・`cargo tree` など言語ごとの道具が出す依存グラフを禁止一覧と照合する。間接の依存も対象にする
 
 ### STEP 4.3: 組み込んで確かめる
 

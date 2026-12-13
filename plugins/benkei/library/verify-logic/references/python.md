@@ -1,6 +1,6 @@
 # Python
 
-開発用依存として入れる。方式は `pip install`、`uv add --dev`、`poetry add --group dev` のうち、プロジェクトのものに従う。
+開発用依存として入れる。方式は `pip install`、`uv add --dev`、`poetry add --group dev` など、プロジェクトのものに従う。
 
 | 種類 | 道具 | 実行例 |
 | --- | --- | --- |
@@ -26,5 +26,5 @@ def test_sort_is_idempotent(xs):
 
 ## 注意
 
-- mutmut は対象パスを`pyproject.toml` の `[tool.mutmut]` の設定で絞る。全体に掛けると時間がかかる。
+- mutmut は対象パスを `pyproject.toml` の `[tool.mutmut]` の設定で絞る。全体に掛けると時間がかかる。
 - Windows では mutmut が動かない版がある。その場合は WSL か CI で実行し、未実施の理由として書く。

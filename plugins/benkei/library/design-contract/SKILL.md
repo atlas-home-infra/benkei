@@ -89,3 +89,5 @@ HTTP・gRPC API では、対象に該当する [Google AIP](../../shared/google-
 ### STEP 3.3: 未決事項を渡す
 
 未検証の実装と項目、決めた理由を残し、implement-interface に渡す。
+
+複数の部品を拘束する判断は write-adr で記録する。

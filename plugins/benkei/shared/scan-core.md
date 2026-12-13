@@ -40,7 +40,7 @@ flowchart LR
 
 1. 新しい一時ディレクトリを OS の一時領域に作り、scanner の JSON 出力をそこへ書く。作業が終わったら、そのディレクトリを消す。
 2. scanner の終了コードと出力を調べる。異常終了、または出力が空で終了コードが 0 でない場合は「失敗」と書く。
-3. 出力は この文書と同じ場所の `scan/sanitize_検出結果.py` に `python3 sanitize_検出結果.py <gitleaks|semgrep|trivy> <出力ファイル>` の形で通してから読む。osv-scanner の出力は、そのまま読んでよい。Windows では `python3` を `py -3` に読み替える。
+3. 出力は この文書と同じ場所の `scan/sanitize_findings.py` に `python3 sanitize_findings.py <gitleaks|semgrep|trivy> <出力ファイル>` の形で通してから読む。osv-scanner の出力は、そのまま読んでよい。Windows では `python3` を `py -3` に読み替える。
 
 secret の値は、このスクリプトが末尾 4 文字だけを残す。会話・報告・agent への依頼には、通した後の検出結果だけを書く。値の全体は、読まず、転記せず、保存しない。secret が見つかったときは、その secret の失効と再発行を報告で勧める。履歴に残った値は、消しても有効なままだから。
 

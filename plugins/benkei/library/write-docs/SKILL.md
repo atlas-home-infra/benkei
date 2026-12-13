@@ -13,6 +13,8 @@ metadata:
 
 [説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を検証する](../../shared/verify-outcome.md)。
 
+提示・投稿・保存する文章は、全文を [文章の規則](../../shared/writing-rules.md) で調べる。
+
 既存の規約と配置を優先する。利用者に影響する変更の文書は、定義元（コード・設定・IaC）と同じ PR で更新する。
 
 ## Phase 1: 対象を決める
@@ -67,7 +69,7 @@ metadata:
 ### STEP 4.1: 最終文書を検査する
 
 ```bash
-python3 <skillのディレクトリ>/scripts/check_docs.py docs [--exclude docs/features]
+python3 <skillのディレクトリ>/scripts/check_docs.py docs [--exclude docs/features] [--skip issues readme]
 ```
 
-実在する文書フォルダを指定し、除外で対象が抜けていないことを確かめる。検査で出た問題を修正して再実行する。正本との一致・項目の粒度・図の表示は、文書を開いて調べる。
+利用先の規約が許す検査は `--skip` に `links`・`issues`・`svg`・`readme` を指定して外し、外した項目と理由を報告する。実在する文書フォルダを指定し、除外で対象が抜けていないことを確かめる。検査で出た問題を修正して再実行する。正本との一致・項目の粒度・図の表示は、文書を開いて調べる。

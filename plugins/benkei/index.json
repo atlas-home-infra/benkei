@@ -880,7 +880,7 @@
     },
     {
       "name": "write-issue",
-      "description": "GitHubのIssueを作成・更新する。関連コードと文書を調べ、リポジトリのIssueテンプレートに沿った本文（目的・設計・受入条件）を書き、ユーザーの承認後に投稿する。Issueの妥当性の評価にはreview-issueを使う。",
+      "description": "GitHubのIssueを作成・更新する。関連コードと文書を調べ、利用先のテンプレート、なければIssueの種類（不具合・調査・検討・検証・機能追加）ごとの構成で本文を書いて投稿する。投稿前の承認は利用先が不要と定める場合を除き得る。Issueの妥当性の評価にはreview-issueを使う。",
       "path": "library/write-issue/SKILL.md",
       "metadata": {
         "capability": [

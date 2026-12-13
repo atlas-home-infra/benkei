@@ -1,6 +1,6 @@
 ---
 name: verify-workflow
-description: 状態遷移を持つ処理（ジョブ・承認フロー・リトライ・並行処理・分散プロトコル等）を、テストと実装の前にTLA+で設計し、TLCで不変条件と活性を網羅検査する。仕様のアクションからテストの分岐を導き、実装との対応と反例の再現テストまで整える。仕様は formal/tla/ に置く。
+description: 状態遷移を持つ処理（ジョブ・承認フロー・リトライ・並行処理・分散プロトコル等）を、テストと実装の前にTLA+で設計し、TLCで不変条件と活性を網羅検査する。仕様のアクションからテストの分岐を導き、実装との対応と反例の再現テストまで整える。仕様はワークフローごとの formal/tla/<workflow>/（1 サービスに閉じるものはサービス配下）に置く。
 metadata:
   capability: design,verify
   domain: any
@@ -18,12 +18,26 @@ metadata:
 
 ## 配置
 
+置き場は、ワークフローの状態を変えるサービスの数で決める。
+
 ```
-formal/tla/
+<root>/
+  formal/tla/
+    README.md                 全ワークフローの索引
+    <workflow>/               複数のサービスにまたがるもの
+  services/<service>/
+    formal/tla/<workflow>/    1 つのサービスに閉じるもの
+
+<workflow>/
   <Name>.tla      仕様（状態・遷移・性質）
   <Name>.cfg      TLC の設定（定数・INVARIANT・PROPERTY）
-  README.md       各仕様が対応する実装と、実行コマンド
+  README.md       実装との対応と、実行コマンド
 ```
+
+- `services/<service>/` は例で、利用先のサービスの置き場に合わせる。単一サービスの利用先は、直下の `formal/tla/<workflow>/` を使う。
+- `<workflow>` は、利用先が業務や処理を呼ぶ名前にする。`main`・`state` のような汎用名を使わない。
+- 直下の `README.md` は索引で、ワークフロー名・関わるサービス・仕様のパスだけを書く。仕様と実装の対応の詳細は書かない。
+- `formal/tla/` の直下に仕様を並べた既存の配置は、ユーザーに尋ねてから移す。
 
 ## Phase 1: 対象を決める
 
@@ -51,7 +65,7 @@ decide-logic の決定・Issue・既存の実装から、状態変数、遷移�
 ### STEP 2.2: TLC で検査する
 
 ```bash
-java -XX:+UseParallelGC -cp <tla2tools.jar> tlc2.TLC -workers auto -config formal/tla/<Name>.cfg formal/tla/<Name>.tla
+java -XX:+UseParallelGC -cp <tla2tools.jar> tlc2.TLC -workers auto -config <workflow のパス>/<Name>.cfg <workflow のパス>/<Name>.tla
 ```
 
 - 反例が出たら、トレースを読んで仕様の誤りか実装上の問題かを切り分ける。性質を弱めて通さない。
@@ -63,7 +77,7 @@ java -XX:+UseParallelGC -cp <tla2tools.jar> tlc2.TLC -workers auto -config forma
 
 ## Phase 3: 実装と結びつける
 
-完了条件: 仕様からテストの分岐が導かれ、実装との対応が書かれ、反例がテストとして残っている。
+完了条件: 仕様からテストの分岐が導かれ、実装との対応が索引・`README.md`・実装の入口から辿れ、反例がテストとして残り、CI の検査がある。
 
 ### STEP 3.1: テストの分岐を導く
 
@@ -71,7 +85,9 @@ java -XX:+UseParallelGC -cp <tla2tools.jar> tlc2.TLC -workers auto -config forma
 
 ### STEP 3.2: 対応を記録する
 
-`formal/tla/README.md` に、仕様の状態・アクションと実装の関数・状態の対応を書く。
+- ワークフローの `README.md`: ワークフロー名、開始の契機、終了状態、関わるサービス、仕様の状態と実装の状態の対応、各アクションを実装するサービスと関数（ファイルのパスを添える）
+- 直下の `README.md`: 索引に 1 行足す
+- 実装の入口（状態を変える関数のファイル）: コメントで仕様のパス（`<root>` からの相対）を参照する
 
 ### STEP 3.3: 反例をテストにする
 
@@ -79,7 +95,10 @@ java -XX:+UseParallelGC -cp <tla2tools.jar> tlc2.TLC -workers auto -config forma
 
 ### STEP 3.4: CI で実行する
 
-仕様と `.cfg` を変えたときに TLC を実行する。tla2tools.jar はバージョンを固定して取得する。
+仕様・`.cfg`・`README.md` か、ワークフローの `README.md` に書いた実装のファイルが変わったときに、該当するワークフローを検査する。対象のファイルは `README.md` から求め、CI の設定に一覧を複写しない。tla2tools.jar はバージョンを固定して取得する。
+
+- TLC を実行する。
+- 対応の食い違いを調べる: `README.md` に書いたファイルと関数があるか、そのファイルが仕様のパスを参照しているか、直下の索引が一致するか。
 
 ## 報告
 

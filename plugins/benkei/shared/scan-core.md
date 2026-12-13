@@ -50,7 +50,7 @@ secret の値は、このスクリプトが末尾 4 文字だけを残す。会�
 
 - 起動と結果の統合は、[独立レビュー](independent-review.md)の「論点ごとに別 agent を起動する」と「結果を統合する」に従う。
 - Claude Code では `subagent_type` に `benkei:security-scan-investigator` を指定する。Codex では会話履歴を引き継がない新規サブエージェントに、[agent 定義](../agents/security-scan-investigator.md)の本文に従うよう依頼する。
-- 依頼には、層、観点、範囲、各 skill が挙げる見ること、agent 定義の絶対パスを含める。
+- 依頼文は [調査 agent への依頼文](scan/request-investigator.md) のひな形を埋めて渡す。ひな形の 5 項目だけを渡す。
 
 ### STEP 2.3: 検出結果に整える
 
@@ -72,7 +72,7 @@ secret の値は、このスクリプトが末尾 4 文字だけを残す。会�
 
 ### STEP 3.1: 判定を依頼する
 
-検出結果を出した側とは別に、security-scan-reviewer を起動する。起動と結果の統合は STEP 2.2 と同じ手順に従う。Claude Code では `subagent_type` に `benkei:security-scan-reviewer` を指定し、Codex では [agent 定義](../agents/security-scan-reviewer.md)の本文に従うよう依頼する。依頼には、層、観点、検出結果、調べた入口の一覧、対象の版、agent 定義の絶対パスを含める。
+検出結果を出した側とは別に、security-scan-reviewer を起動する。起動と結果の統合は STEP 2.2 と同じ手順に従う。Claude Code では `subagent_type` に `benkei:security-scan-reviewer` を指定し、Codex では [agent 定義](../agents/security-scan-reviewer.md)の本文に従うよう依頼する。依頼文は [判定 agent への依頼文](scan/request-reviewer.md) のひな形を埋めて渡す。ひな形の 6 項目だけを渡す。
 
 ### STEP 3.2: 報告する
 

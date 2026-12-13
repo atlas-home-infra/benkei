@@ -20,7 +20,7 @@ metadata:
 | 対象 | scanner |
 | --- | --- |
 | secret | gitleaks。作業ツリーと履歴を見る。出力には secret の値が入るので、STEP 2.1 のスクリプトを必ず通す |
-| SAST | semgrep。`--metrics=off` を付けて、利用状況データの送信を止める |
+| SAST | semgrep。必ず `--metrics=off` を付けて、利用状況データの送信を止める。`--config auto` は使わず、規則を `--config p/default` のように指定する |
 
 ## STEP 2.2: 観点ごとに読む
 

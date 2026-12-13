@@ -13,6 +13,8 @@ metadata:
 
 [説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を検証する](../../shared/verify-outcome.md)。
 
+提示・投稿・保存する文章は、全文を [文章の規則](../../shared/writing-rules.md) で調べる。
+
 既存の規約と配置を優先する。利用者に影響する変更の文書は、定義元（コード・設定・IaC）と同じ PR で更新する。
 
 ## Phase 1: 対象を決める

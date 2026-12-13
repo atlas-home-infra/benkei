@@ -1,6 +1,6 @@
 ---
 name: route-skill
-description: Benkei Skill Library から今のタスクに合う skill を探して読み込む。設計・実装・レビュー・検証・原因調査・リリース・運用など DevOps の作業を始めるとき、タスクが切り替わったとき、使える skill が分からないときに使う。プロジェクトや他のプラグインの skill を名前の印象で選ぶ前にも、ここで候補を確かめる。
+description: Benkei Skill Library から今のタスクに合う skill を探して読み込む。設計・実装・レビュー・検証・原因調査・リリース・運用など DevOps の作業を始めるとき、タスクが切り替わったとき、使える skill が分からないときに使う。プロジェクトや他のプラグインの skill を名前の印象で選ぶ前にも、ここで候補を確かめる。同じ作業の skill がプロジェクトにあれば、そちらを優先する。
 metadata:
   capability: analyze
   phase: any
@@ -27,6 +27,7 @@ Benkei の Skill Library（ネイティブに発見されない skill を含む�
   | 本番環境を操作する | operate |
 
   「仕様書を書く」でも、中身を決める段階なら design を選ぶ。決めた内容を文書にする段階で write に移る。
+- プロジェクトの規約と skill は、benkei の既定より優先する。同じ作業の skill がプロジェクトにあれば、benkei の skill ではなくプロジェクトの skill を選ぶ。
 - 存在を確かめていない skill 名を使わない。使う skill は、検索結果か、ランタイムが一覧に出したものから選ぶ。
 - 合う skill がなければ、無いと伝えて通常どおり作業する。無理に当てはめない。
 

@@ -65,3 +65,20 @@ jobs:
           git add -A
           git commit -qm "release claude v$VERSION (${SHA::7})"
           git push origin "$BRANCH"
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(python3 tools/release.py version)
+          TAG="claude/v$VERSION"
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
+            echo "::notice::$TAG は作成済み"
+            exit 0
+          fi
+          git fetch -q origin "refs/heads/$BRANCH"
+          PUBLISHED=$(git show "FETCH_HEAD:plugins/benkei/.claude-plugin/plugin.json" | python3 -c 'import json, sys; print(json.load(sys.stdin)["version"])')
+          if [ "$PUBLISHED" != "$VERSION" ]; then
+            echo "::notice::$BRANCH は v$PUBLISHED（対象 v$VERSION）。release を作らない"
+            exit 0
+          fi
+          gh release create "$TAG" --target "$(git rev-parse FETCH_HEAD)" --title "benkei claude v$VERSION" --notes "main ${SHA::7} から生成"

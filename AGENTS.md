@@ -38,7 +38,7 @@ Claude Code・Codex 向けの DevOps 横断 Agent Toolkit。1 repo が Marketpla
 | リリース | バージョンを上げて、両ランタイムへ配布するまでの一連の作業 |
 | リリース PR | バージョンだけを上げる PR。通常の PR はバージョンを据え置く |
 | 配布 | `dist/claude`・`dist/codex` へ push すること |
-| GitHub の release | 配布の記録。tag `claude/vX.Y.Z`・`codex/vX.Y.Z` に対応する。「リリース」と書かない |
+| GitHub の release | 配布の記録。配布ワークフローが、`plugin.json` の version で作る。tag `claude/vX.Y.Z`・`codex/vX.Y.Z` に対応する。「リリース」と書かない |
 | 正本 / 生成物 | 「構成と正本」の区分 |
 
 ## Git・GitHub
@@ -62,7 +62,7 @@ Claude Code・Codex 向けの DevOps 横断 Agent Toolkit。1 repo が Marketpla
 1. 通常の PR は、バージョンを据え置いて `main` にマージする。
 2. 変更をまとめて公開するタイミングで、リリース PR を作り、Claude Code と Codex の `plugin.json` の `version` を同じ新しい値に更新する。`python3 tools/release.py version` で一致を調べる。
 3. リリース PR をマージする。`main` の CI 成功後、配布済みより新しい版を `deploy-claude.yml`・`deploy-codex.yml` が自動で公開する。
-4. `dist/claude` と `dist/codex` それぞれへの push 成功を調べる。そのランタイムのリリースは push 成功で完了する。
+4. `dist/claude` と `dist/codex` それぞれへの push 成功と、GitHub の release（tag `claude/vX.Y.Z`・`codex/vX.Y.Z`）の作成を調べる。そのランタイムのリリースは、push と release の作成で完了する。
 
 ### 片方の配布に失敗した場合
 

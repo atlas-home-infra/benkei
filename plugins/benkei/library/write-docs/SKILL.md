@@ -13,6 +13,8 @@ metadata:
 
 [説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を検証する](../../shared/verify-outcome.md)。
 
+提示・投稿・保存する文章は、全文を [文章の規則](../../shared/writing-rules.md) で調べる。
+
 既存の規約と配置を優先する。利用者に影響する変更の文書は、定義元（コード・設定・IaC）と同じ PR で更新する。
 
 ## Phase 1: 対象を決める
@@ -33,6 +35,7 @@ metadata:
 | API・CLI | `api/<resource>.md`、`api/errors.md` | OpenAPI、ルート・引数定義 |
 | 設定 | `configuration/env-vars.md` | 設定定義、環境変数の例 |
 | テスト | `testing/running.md`、`testing/isolation.md` | テスト設定 |
+| 設計判断（ADR。書き方は write-adr） | `adr/<番号>-<slug>.md` | design-*・decide-* の判断 |
 
 既存の配置がなければ `docs/<種別>/` を使い、monorepo では対象パッケージ配下または `docs/<component>/` に分ける。環境別の文書は差分を示し、共通手順にリンクする。
 
@@ -42,7 +45,7 @@ metadata:
 
 ### STEP 2.1: 必要な情報を書く
 
-- 現在の設計、設定値と理由、実行手順、検証条件を書く。検証結果・更新履歴・設計の経緯は Issue・PR などの記録に残す。文書本文では Issue・PR の番号や題名を省き、未決事項は状態が分かるように書く。
+- 現在の設計、設定値と理由、実行手順、検証条件を書く。検証結果・更新履歴・設計の経緯は Issue・PR などの記録に残す（複数の部品を拘束する判断と理由は ADR）。文書本文では Issue・PR の番号や題名を省き、未決事項は状態が分かるように書く。
 - 定義元がある情報は、定義元へのリンクと利用者に必要な補足を書く。画面名・コマンド名・用語は実物と揃える。
 - 手順ごとに前提・コマンド・期待結果を示す。複数段階の手順は Phase > STEP を使う。分岐や復旧経路を一覧で追いにくい場合は Phase 3 を使う。
 - 構成は [コンポーネントの命名と構成例](../../shared/component-naming.md) に従う。比較では項目名・順序を揃え、共通点は一度だけ示す。該当しない箇所は「なし」、判断できない箇所は「未確定」とする。
@@ -66,7 +69,7 @@ metadata:
 ### STEP 4.1: 最終文書を検査する
 
 ```bash
-python3 <skillのディレクトリ>/scripts/check_docs.py docs [--exclude docs/features]
+python3 <skillのディレクトリ>/scripts/check_docs.py docs [--exclude docs/features] [--skip issues readme]
 ```
 
-実在する文書フォルダを指定し、除外で対象が抜けていないことを確かめる。検査で出た問題を修正して再実行する。正本との一致・項目の粒度・図の表示は、文書を開いて調べる。
+利用先の規約が許す検査は `--skip` に `links`・`issues`・`svg`・`readme` を指定して外し、外した項目と理由を報告する。実在する文書フォルダを指定し、除外で対象が抜けていないことを確かめる。検査で出た問題を修正して再実行する。正本との一致・項目の粒度・図の表示は、文書を開いて調べる。

@@ -1,19 +1,6 @@
 # セキュリティスキャンの共通手順
 
-scan-* の各 skill が共通で従う手順。各 skill は、ここの STEP 番号に対応させて追加分だけを書く。scan は検出と判定だけを行い、修正しない。
-
-## 用語
-
-| 語 | 意味 |
-| --- | --- |
-| 層 | 調べる対象の区分。source・dependency・infrastructure |
-| 観点 | 層の中で調べる問い 1 つ。injection、認可など |
-| scanner | 検査用の外部ツール。gitleaks・semgrep・osv-scanner・trivy |
-| 検出結果 | scan で見つかった、問題の候補 1 件。判定する前のもの |
-| 調査 agent | 観点ごとにコードを読んで問題を探す。security-scan-investigator |
-| 判定 agent | 検出結果が本当の問題かを判定する。security-scan-reviewer |
-
-## 全体の流れ
+scan-* の各 skill が共通で従う手順。各 skill は、ここの STEP 番号に対応させて追加分だけを書く。scan は検出と判定だけを行い、修正しない。用語（層・観点・検出結果・scanner・調査 agent・判定 agent）は[用語集](glossary.md)に従う。
 
 ```mermaid
 flowchart LR
@@ -29,55 +16,43 @@ flowchart LR
 
 ### STEP 1.1: 範囲と版を決める
 
-依頼で指定された範囲を使う。無ければリポジトリ全体にする。版は `git rev-parse HEAD` で調べる。未コミットの変更があれば、版を「<SHA> と未コミットの変更」と書く。
+依頼で指定された範囲を使う。無ければリポジトリ全体にする。版は `git rev-parse HEAD` で調べる。未コミットの変更があれば「<SHA> と未コミットの変更」と書く。
 
 ### STEP 1.2: 道具を決める
 
-scanner は `run_scan.py` が導入済みのものを自動で選ぶ。ここで決めることはない。リポジトリの scan コマンドは使わない。scanner が読む設定ファイル（`.gitleaks.toml` など）は、scanner が自動で読む。
+scanner は、各 skill が挙げるものを `run_scan.py` が導入済みの範囲で自動で選ぶ。リポジトリの scan コマンドは使わない。
 
 ## Phase 2: 検査する
 
-完了条件: 実行状況のすべての行に状況が付き、状況が「実行済」以外の行には理由が付いている。検出結果の欄がそろっている。
+完了条件: 実行状況のすべての行に状況が付き、「実行済」以外の行には理由が付いている。
 
 ### STEP 2.1: scanner を実行する
 
-`run_scan.py` を、この文書と同じ場所の `scan/` から実行する。
+この文書と同じ場所の `scan/run_scan.py` を実行する。Windows では `python3` を `py -3` に読み替える。ユーザーに実行を頼まない。
 
 ```bash
-python3 run_scan.py <source|dependency|infrastructure> [対象ディレクトリ]
+python3 run_scan.py <source|dependency|infrastructure> [対象ディレクトリ] [--offline]
 ```
 
-Windows では `python3` を `py -3` に読み替える。ユーザーに実行を頼まない。
-
-- scanner の選択、設定ミスの検出、除外設定の検出、secret の値の隠蔽、一時ファイルの削除は、スクリプトが行う。
-- 出力は 1 行 1 件の JSON で、`type` が `status`（実行状況）、`finding`（検出結果）、`usage`（依存の使用箇所）のどれかになる。
-- secret は末尾 4 文字だけが残る。それ以外の値は、読まず、転記せず、保存しない。secret が見つかったときは、その失効と再発行を報告で勧める。履歴に残った値は、消しても有効なままだから。
-- scanner が未導入のとき、`status` に「未実行」と理由が出る。導入の案内は、報告の最後にまとめて 1 回だけ書く。
+- 出力は 1 行 1 件の JSON。`type` が `status`（実行状況）か `finding`（検出結果）。
+- secret は末尾 4 文字だけが出る。それ以外の値は、読まず、転記せず、保存しない。secret が見つかったときは、その失効と再発行を報告で勧める。履歴に残った値は、消しても有効なままだから。
+- 「未実行」の scanner は、導入の案内を報告の最後に 1 回だけ書く。
 
 ### STEP 2.2: 観点ごとに読む
 
-観点表で「調査 agent が読む」と書かれた観点ごとに、調査 agent を起動する。観点は互いに独立なので、並行に起動してよい。
+skill の観点表で「調査 agent が読む」層は、観点ごとに調査 agent を起動する。観点は互いに独立なので、並行に起動してよい。
 
-- 起動と結果の統合は、[独立レビュー](independent-review.md)の「論点ごとに別 agent を起動する」と「結果を統合する」に従う。
+- 起動と結果の統合は、[独立レビュー](independent-review.md)の「論点ごとに別 agent を起動する」と「結果を統合する」に従う。ひな形の項目は、独立レビューの依頼項目より優先する。
 - Claude Code では `subagent_type` に `benkei:security-scan-investigator` を指定する。Codex では、会話履歴を引き継がない新規サブエージェントに、[agent 定義](../agents/security-scan-investigator.md)の本文に従うよう依頼する。
-- 依頼文は [調査 agent への依頼文](scan/request-investigator.md)を埋めて渡す。ひな形の項目だけを渡し、独立レビューの依頼項目より優先する。
-- 調査 agent の状況は、観点ごとに実行状況へ加える。読めない範囲が一部あれば「一部」と書く。
+- 調査 agent が返した問題は、そのまま検出結果に加える。状況は、観点ごとの行として実行状況に加える。
 
-### STEP 2.3: 検出結果の欄をそろえる
-
-scanner 由来は `run_scan.py` の出力のまま使う。調査 agent 由来は、次の欄に合わせて 1 件 1 行の JSON にする。
-
-| 欄 | 調査 agent 由来の値 |
-| --- | --- |
-| `layer` | 層 |
-| `aspect` | 観点名 |
-| `tool` | `investigator` |
-| `rule` | 観点名 |
-| `file`・`line` | 調査 agent が返した `path:line` |
-| `severity` | 空 |
-| `message` | 発生条件と影響を 1 文にしたもの |
-
-scanner 由来だけにある欄は、`commit`・`secret`（gitleaks）、`package`・`version`・`fixed`・`direct`（osv-scanner）。同じ箇所の重複は 1 件にまとめる。
+```text
+担当する層: <source | infrastructure>
+担当する観点: <観点名>
+調べる範囲: <パス。リポジトリ全体なら「リポジトリ全体」>
+見ること: <skill の観点表の「探す箇所」と「見ること」>
+agent 定義の絶対パス: <security-scan-investigator.md の絶対パス>
+```
 
 ## Phase 3: 判定して報告する
 
@@ -85,7 +60,17 @@ scanner 由来だけにある欄は、`commit`・`secret`（gitleaks）、`packa
 
 ### STEP 3.1: 判定を依頼する
 
-検出結果を出した側とは別に、判定 agent を起動する。起動と結果の統合は STEP 2.2 と同じ手順に従う。Claude Code では `subagent_type` に `benkei:security-scan-reviewer` を指定し、Codex では[agent 定義](../agents/security-scan-reviewer.md)の本文に従うよう依頼する。依頼文は [判定 agent への依頼文](scan/request-reviewer.md)を埋めて渡す。ひな形の項目だけを渡す。
+検出結果を出した側とは別に、判定 agent を起動する。起動と結果の統合は STEP 2.2 と同じ手順に従う。Claude Code では `subagent_type` に `benkei:security-scan-reviewer` を指定し、Codex では[agent 定義](../agents/security-scan-reviewer.md)の本文に従うよう依頼する。
+
+```text
+担当する層: <source | dependency | infrastructure>
+担当する観点: <観点名または scanner 名>
+検出結果: <finding の行。1 件 1 行の JSON>
+見ること: <skill の観点表の「見ること」>
+調べた入口の一覧: <調査 agent が返した一覧。scanner の検出結果だけなら「なし」>
+対象の版: <STEP 1.1 で決めた版>
+agent 定義の絶対パス: <security-scan-reviewer.md の絶対パス>
+```
 
 ### STEP 3.2: 報告する
 

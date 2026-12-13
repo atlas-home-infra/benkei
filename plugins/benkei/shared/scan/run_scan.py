@@ -2,7 +2,7 @@
 """層ごとの scan を実行し、secret の値を含まない検出結果と実行状況を JSON 行で出す。
 
 使い方: python3 run_scan.py <source|dependency|infrastructure> [対象ディレクトリ] [--offline]
-出力:   1 行 1 件の JSON。type は status（実行状況）、finding（検出結果）、usage（依存の使用箇所）。
+出力:   1 行 1 件の JSON。type は status（実行状況）か finding（検出結果）。
 導入済みの scanner と対象ファイルを調べ、実行するものを自動で選ぶ。
 scanner の生の出力は、所有者だけが読める一時ディレクトリに書き、終了時に消す。
 scanner の標準出力と標準エラー出力は読み捨てる。
@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -23,232 +22,122 @@ LOCKFILES = {
     "package-lock.json", "pnpm-lock.yaml", "yarn.lock", "poetry.lock", "uv.lock", "Pipfile.lock", "requirements.txt",
     "Cargo.lock", "go.sum", "Gemfile.lock", "composer.lock", "pom.xml", "gradle.lockfile",
 }
-MANIFESTS = {
-    "package.json", "pyproject.toml", "requirements.txt", "Cargo.toml", "go.mod", "pom.xml",
-    "build.gradle", "Gemfile", "composer.json", "setup.py", "setup.cfg", "Pipfile",
-}
-SOURCE_EXT = {".py", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".go", ".rs", ".rb", ".java", ".kt", ".php", ".cs", ".scala"}
 IAC_EXT = {".tf", ".yaml", ".yml", ".bicep"}
 IGNORE_FILES = {
     "source": [".gitleaks.toml", ".gitleaksignore", ".semgrepignore"],
     "dependency": [".osv-scanner.toml", "osv-scanner.toml"],
     "infrastructure": [".trivyignore", ".trivyignore.yaml", "trivy.yaml"],
 }
-MAX_USAGE = 20
 
 
-def emit(obj: dict) -> None:
-    print(json.dumps(obj, ensure_ascii=False), flush=True)
+def emit(**fields) -> None:
+    print(json.dumps(fields, ensure_ascii=False), flush=True)
 
 
-def status(layer: str, aspect: str, tool: str, state: str, reason: str = "") -> None:
-    emit({"type": "status", "layer": layer, "aspect": aspect, "tool": tool, "state": state, "reason": reason})
-
-
-def finding(layer: str, aspect: str, tool: str, **fields) -> None:
-    emit({"type": "finding", "layer": layer, "aspect": aspect, "tool": tool, **fields})
-
-
-def walk(root: Path):
+def has_file(root: Path, match) -> bool:
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
-        for name in filenames:
-            yield Path(dirpath) / name
+        if any(match(Path(n)) for n in filenames):
+            return True
+    return False
 
 
-def rel(path: Path, root: Path) -> str:
+def execute(layer: str, aspect: str, tool: str, args: list[str], out: Path, ok: tuple[int, ...],
+            env: dict | None = None, note: str = "", partial=lambda data: ""):
+    """scanner を実行して JSON を返す。実行できなければ status を出して None を返す。
+    partial は、一部しか読めなかったときの理由を返す。note は、実行済に添える理由。"""
+    def status(state: str, reason: str = "") -> None:
+        emit(type="status", layer=layer, aspect=aspect, tool=tool, state=state, reason=reason)
+
+    if not shutil.which(tool):
+        return status("未実行", "未導入。導入手順は shared/setup/README.md の「セキュリティ scanner」")
     try:
-        return path.relative_to(root).as_posix()
-    except ValueError:
-        return str(path)
+        done = subprocess.run([tool, *args], capture_output=True, timeout=1800, env={**os.environ, **(env or {})})
+    except subprocess.TimeoutExpired:
+        return status("失敗", "30 分で終わらなかった")
+    if done.returncode not in ok:
+        return status("失敗", f"終了コード {done.returncode}")
+    if not out.is_file() or out.stat().st_size == 0:
+        return status("失敗", "出力が空")
+    data = json.loads(out.read_text(encoding="utf-8"))
+    reason = partial(data)
+    status("一部" if reason else "実行済", reason or note)
+    return data
+
+
+def finding(layer: str, aspect: str, tool: str, rule: str, file: str, line, severity: str = "", message: str = "", **extra) -> None:
+    emit(type="finding", layer=layer, aspect=aspect, tool=tool, rule=rule, file=file, line=line,
+         severity=severity, message=message, **extra)
 
 
 def mask(value: str) -> str:
     return "****" + value[-4:] if len(value) >= 20 else "****"
 
 
-def run(cmd: list[str], ok_codes: tuple[int, ...], env_extra: dict | None = None) -> str:
-    """実行して問題がなければ空文字、失敗なら理由を返す。出力は読み捨てる。"""
-    try:
-        done = subprocess.run(cmd, capture_output=True, timeout=1800, env={**os.environ, **(env_extra or {})})
-    except FileNotFoundError:
-        return "実行ファイルが見つからない"
-    except subprocess.TimeoutExpired:
-        return "30 分で終わらなかった"
-    return "" if done.returncode in ok_codes else f"終了コード {done.returncode}"
-
-
-def load(path: Path):
-    if not path.is_file() or path.stat().st_size == 0:
-        return None
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def missing(layer: str, aspect: str, tool: str) -> bool:
-    if shutil.which(tool):
-        return False
-    status(layer, aspect, tool, "未実行", "未導入。導入手順は shared/setup/README.md の「セキュリティ scanner」")
-    return True
-
-
-def scan_gitleaks(root: Path, tmp: Path) -> None:
-    layer, aspect, tool = "source", "secret", "gitleaks"
-    if missing(layer, aspect, tool):
-        return
+def scan_source(root: Path, tmp: Path) -> None:
     out = tmp / "gitleaks.json"
-    err = run([tool, "detect", "--source", str(root), "--report-format", "json", "--report-path", str(out), "--no-banner"], (0, 1))
-    data = None if err else load(out)
-    if err or (data is None and out.exists()):
-        return status(layer, aspect, tool, "失敗", err or "出力が空")
-    for f in data or []:
-        finding(layer, aspect, tool, rule=f["RuleID"], file=f["File"], line=f["StartLine"], severity="",
-                message="", commit=(f.get("Commit") or "")[:8], secret=mask(f.get("Secret", "")))
-    status(layer, aspect, tool, "実行済")
-
-
-def scan_semgrep(root: Path, tmp: Path) -> None:
-    layer, aspect, tool = "source", "SAST", "semgrep"
-    if missing(layer, aspect, tool):
-        return
+    for f in execute("source", "secret", "gitleaks",
+                     ["detect", "--source", str(root), "--report-format", "json", "--report-path", str(out), "--no-banner"],
+                     out, (0, 1)) or []:
+        finding("source", "secret", "gitleaks", f["RuleID"], f["File"], f["StartLine"],
+                commit=(f.get("Commit") or "")[:8], secret=mask(f.get("Secret", "")))
     out = tmp / "semgrep.json"
-    cmd = [tool, "scan", "--metrics=off", "--config", "p/default", "--json", "--output", str(out), "--quiet", str(root)]
-    err = run(cmd, (0, 1), {"SEMGREP_SEND_METRICS": "off", "SEMGREP_ENABLE_VERSION_CHECK": "0"})
-    data = None if err else load(out)
-    if err or data is None:
-        return status(layer, aspect, tool, "失敗", err or "出力が空")
-    for r in data.get("results", []):
-        finding(layer, aspect, tool, rule=r["check_id"], file=rel(Path(r["path"]), root), line=r["start"]["line"],
-                severity=r["extra"].get("severity", ""), message="")
-    errors = len(data.get("errors", []))
-    status(layer, aspect, tool, "一部" if errors else "実行済", f"解析エラー {errors} 件" if errors else "")
+    data = execute("source", "SAST", "semgrep",
+                   ["scan", "--metrics=off", "--config", "p/default", "--json", "--output", str(out), "--quiet", str(root)],
+                   out, (0, 1), {"SEMGREP_SEND_METRICS": "off", "SEMGREP_ENABLE_VERSION_CHECK": "0"},
+                   partial=lambda d: f"解析エラー {len(d['errors'])} 件" if d.get("errors") else "")
+    for r in (data or {}).get("results", []):
+        finding("source", "SAST", "semgrep", r["check_id"], os.path.relpath(r["path"], root), r["start"]["line"],
+                r["extra"].get("severity", ""))
 
 
 def fixed_version(vuln: dict) -> str:
-    for a in vuln.get("affected", []):
-        for r in a.get("ranges", []):
-            for e in r.get("events", []):
-                if "fixed" in e:
-                    return e["fixed"]
-    return ""
+    events = [e for a in vuln.get("affected", []) for r in a.get("ranges", []) for e in r.get("events", [])]
+    return next((e["fixed"] for e in events if "fixed" in e), "")
 
 
-def name_re(name: str) -> str:
-    return "[-_.]".join(re.escape(p) for p in re.split(r"[-_.]", name))
-
-
-def usage_patterns(name: str, ecosystem: str) -> list[str]:
-    e = re.escape
-    eco = ecosystem.lower()
-    if eco == "pypi":
-        return [rf"^\s*(import|from)\s+{e(name.lower().replace('-', '_'))}\b"]
-    if eco == "npm":
-        return [rf"""['"]{e(name)}(/[^'"]*)?['"]"""]
-    if eco == "go":
-        return [rf'"{e(name)}(/[^"]*)?"']
-    if eco == "crates.io":
-        mod = e(name.replace("-", "_"))
-        return [rf"\b{mod}::", rf"extern\s+crate\s+{mod}\b"]
-    if eco == "rubygems":
-        return [rf"""require\s+['"]{e(name)}(/[^'"]*)?['"]"""]
-    if eco == "maven":
-        return [rf"\b{e(name.split(':')[0])}\b"]
-    return [rf"\b{e(name)}\b"]
-
-
-def scan_osv(root: Path, tmp: Path, offline: bool) -> None:
-    layer, aspect, tool = "dependency", "既知脆弱性", "osv-scanner"
-    if missing(layer, aspect, tool):
-        return
-    if not any(p.name in LOCKFILES for p in walk(root)):
-        return status(layer, aspect, tool, "未実行", "ロックファイルがない")
+def scan_dependency(root: Path, tmp: Path, offline: bool) -> None:
+    if not has_file(root, lambda p: p.name in LOCKFILES):
+        return emit(type="status", layer="dependency", aspect="既知脆弱性", tool="osv-scanner", state="未実行", reason="ロックファイルがない")
     out = tmp / "osv.json"
-    extra = ["--offline"] if offline else []
-    err = run([tool, "scan", "source", "-r", str(root), "--format", "json", "--output", str(out), *extra], (0, 1))
-    if err:
-        err = run([tool, "--format", "json", "--output", str(out), "-r", str(root), *extra], (0, 1))
-    data = None if err else load(out)
-    if err or data is None:
-        return status(layer, aspect, tool, "失敗", err or "出力が空")
-    packages: dict[tuple[str, str], str] = {}
-    rows = []
-    for res in data.get("results", []):
-        lock = rel(Path(res["source"]["path"]), root)
+    data = execute("dependency", "既知脆弱性", "osv-scanner",
+                   ["scan", "source", "-r", str(root), "--format", "json", "--output", str(out), *(["--offline"] if offline else [])],
+                   out, (0, 1), note="" if offline else "パッケージ名と版を OSV の API へ送った")
+    for res in (data or {}).get("results", []):
         for pkg in res.get("packages", []):
-            p = pkg["package"]
-            packages[(p["name"], p["ecosystem"])] = p.get("version", "")
             for v in pkg.get("vulnerabilities", []):
-                rows.append((lock, p, v))
-    direct = direct_dependencies(root, {n for n, _ in packages})
-    for lock, p, v in rows:
-        finding(layer, aspect, tool, rule=v["id"], file=lock, line=None,
-                severity=(v.get("database_specific") or {}).get("severity", ""), message="",
-                package=p["name"], version=p.get("version", ""), fixed=fixed_version(v), direct=p["name"] in direct)
-    emit_usage(root, packages)
-    status(layer, aspect, tool, "実行済", "パッケージ名と版を OSV の API へ送った" if not offline else "")
+                finding("dependency", "既知脆弱性", "osv-scanner", v["id"], os.path.relpath(res["source"]["path"], root), None,
+                        (v.get("database_specific") or {}).get("severity", ""),
+                        package=pkg["package"]["name"], version=pkg["package"].get("version", ""), fixed=fixed_version(v))
 
 
-def direct_dependencies(root: Path, names: set[str]) -> set[str]:
-    found: set[str] = set()
-    regexes = {n: re.compile(rf"(?<![\w.-]){name_re(n)}(?![\w.-])", re.IGNORECASE) for n in names}
-    for path in walk(root):
-        if path.name in MANIFESTS:
-            text = path.read_text(encoding="utf-8", errors="replace")
-            found |= {n for n, rx in regexes.items() if rx.search(text)}
-    return found
-
-
-def emit_usage(root: Path, packages: dict[tuple[str, str], str]) -> None:
-    compiled = {k: [re.compile(p) for p in usage_patterns(*k)] for k in packages}
-    counts = {k: 0 for k in packages}
-    for path in walk(root):
-        if path.suffix not in SOURCE_EXT or path.stat().st_size > 1_000_000:
-            continue
-        for number, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-            for key, patterns in compiled.items():
-                if counts[key] < MAX_USAGE and any(p.search(line) for p in patterns):
-                    counts[key] += 1
-                    emit({"type": "usage", "package": key[0], "file": rel(path, root), "line": number, "text": line.strip()[:160]})
-
-
-def scan_trivy(root: Path, tmp: Path) -> None:
-    layer, aspect, tool = "infrastructure", "設定ミス", "trivy"
-    if missing(layer, aspect, tool):
-        return
-    if not any(p.suffix in IAC_EXT or p.name.startswith(("Dockerfile", "Containerfile")) for p in walk(root)):
-        return status(layer, aspect, tool, "未実行", "インフラの設定ファイルがない")
+def scan_infrastructure(root: Path, tmp: Path) -> None:
+    if not has_file(root, lambda p: p.suffix in IAC_EXT or p.name.startswith(("Dockerfile", "Containerfile"))):
+        return emit(type="status", layer="infrastructure", aspect="設定ミス", tool="trivy", state="未実行", reason="インフラの設定ファイルがない")
     out = tmp / "trivy.json"
-    err = run([tool, "config", "--format", "json", "--output", str(out), str(root)], (0,))
-    data = None if err else load(out)
-    if err or data is None:
-        return status(layer, aspect, tool, "失敗", err or "出力が空")
-    for r in data.get("Results", []):
+    data = execute("infrastructure", "設定ミス", "trivy", ["config", "--format", "json", "--output", str(out), str(root)], out, (0,))
+    for r in (data or {}).get("Results", []):
         for m in r.get("Misconfigurations") or []:
-            finding(layer, aspect, tool, rule=m["ID"], file=r["Target"], line=(m.get("CauseMetadata") or {}).get("StartLine"),
-                    severity=m.get("Severity", ""), message=m.get("Title", ""))
-    status(layer, aspect, tool, "実行済")
+            finding("infrastructure", "設定ミス", "trivy", m["ID"], r["Target"], (m.get("CauseMetadata") or {}).get("StartLine"),
+                    m.get("Severity", ""), m.get("Title", ""))
 
 
 def main(argv: list[str]) -> int:
     offline = "--offline" in argv
     args = [a for a in argv if a != "--offline"]
-    layers = ("source", "dependency", "infrastructure")
-    if not args or args[0] not in layers or len(args) > 2 or (len(args) == 2 and not Path(args[1]).is_dir()):
-        print(f"使い方: run_scan.py <{'|'.join(layers)}> [対象ディレクトリ] [--offline]", file=sys.stderr)
+    if not args or args[0] not in IGNORE_FILES or len(args) > 2 or (len(args) == 2 and not Path(args[1]).is_dir()):
+        print(f"使い方: run_scan.py <{'|'.join(IGNORE_FILES)}> [対象ディレクトリ] [--offline]", file=sys.stderr)
         return 2
     sys.stdout.reconfigure(encoding="utf-8")
     layer, root = args[0], Path(args[1] if len(args) == 2 else ".").resolve()
     for name in IGNORE_FILES[layer]:
         if (root / name).is_file():
-            status(layer, "除外設定", name, "除外あり", f"{name} により、一部が scan の対象外になっている可能性がある")
+            emit(type="status", layer=layer, aspect="除外設定", tool=name, state="除外あり",
+                 reason=f"{name} により、一部が scan の対象外になっている可能性がある")
     tmp = Path(tempfile.mkdtemp(prefix="scan-"))
     try:
-        if layer == "source":
-            scan_gitleaks(root, tmp)
-            scan_semgrep(root, tmp)
-        elif layer == "dependency":
-            scan_osv(root, tmp, offline)
-        else:
-            scan_trivy(root, tmp)
+        {"source": lambda: scan_source(root, tmp), "dependency": lambda: scan_dependency(root, tmp, offline),
+         "infrastructure": lambda: scan_infrastructure(root, tmp)}[layer]()
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return 0

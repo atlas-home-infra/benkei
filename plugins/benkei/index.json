@@ -144,7 +144,7 @@
     },
     {
       "name": "design-contract",
-      "description": "システム間・モジュール間・ツール間でやり取りするデータの契約（キー・型・単位・意味・必須かどうか・検証条件・互換性）を設計する。実際の出力・入力を根拠に、複数の実装（例: 別のソルバー・別のサービス・別の形式）で共通にできる部分と固有の部分を切り分け、スキーマとして1か所に定義する。ファイル形式・API・CLI の入出力・イベント・設定にも使う。契約の実装は implement-interface、振る舞いの判断は decide-logic を使う。",
+      "description": "システム間・モジュール間・ツール間でやり取りするデータの契約を設計する。契約に含めるのは、キー、型、単位、意味、必須かどうか、検証条件、互換性。実際の出力・入力を根拠に、別のソルバーや別のサービスなど複数の実装で共通にできる部分と固有の部分を切り分け、スキーマとして1か所に定義する。ファイル形式・API・CLI の入出力・イベント・設定にも使う。契約の実装は implement-interface、振る舞いの判断は decide-logic を使う。",
       "path": "library/design-contract/SKILL.md",
       "metadata": {
         "capability": [
@@ -170,7 +170,7 @@
     },
     {
       "name": "design-network",
-      "description": "ネットワークを設計する。通信の要件から、アドレス計画（CIDR）、セグメント分割、許可する通信の一覧（フロー表）、入口・出口、名前解決、拠点・VPN・クラウド間の接続、冗長化を決め、構成図と表にまとめる。クラウドの VPC、オンプレミス・自宅の LAN、コンテナ・Kubernetes のネットワークに使う。設定の実装は implement-infra、既存の公開経路の点検は review-trust-boundary を使う。",
+      "description": "ネットワークを設計する。通信の要件から、CIDR によるアドレス計画、セグメント分割、許可する通信の一覧であるフロー表、入口・出口、名前解決、拠点・VPN・クラウド間の接続、冗長化を決め、構成図と表にまとめる。クラウドの VPC、オンプレミス・自宅の LAN、コンテナ・Kubernetes のネットワークに使う。設定の実装は implement-infra、既存の公開経路の点検は review-trust-boundary を使う。",
       "path": "library/design-network/SKILL.md",
       "metadata": {
         "capability": [
@@ -194,7 +194,7 @@
     },
     {
       "name": "design-repo-commands",
-      "description": "リポジトリの開発コマンド（セットアップ・検査・リソース操作）の入口を設計する。公開する操作、名前（リソース名:動詞）、引数、標準出力の契約、副作用と冪等性を、Taskfile・Makefile などのツールに依存せず決める。task・make の入口やセットアップコマンドを新しく決める、コマンド名を揃えるときに使う。定義の実装は implement-repo-commands を使う。",
+      "description": "リポジトリの開発コマンドの入口を設計する。公開する操作、リソース名:動詞の形の名前、引数、標準出力の契約、副作用と冪等性を、Taskfile・Makefile などのツールに依存せず決める。task・make の入口やセットアップコマンドを新しく決める、コマンド名を揃えるときに使う。定義の実装は implement-repo-commands を使う。",
       "path": "library/design-repo-commands/SKILL.md",
       "metadata": {
         "capability": [
@@ -217,7 +217,7 @@
     },
     {
       "name": "design-responsibility-boundary",
-      "description": "コンポーネント（複数のモジュールの集まり）とモジュールの責務境界を設計する。階層ごとに、責務・所有する状態・公開する操作（入出力）・依存方向・持たないもの（担当する別の部品）を決め、境界表にする。依存の向きや禁止した依存を CI で検査する手順も扱う。リポジトリに境界の定義がなければ、既存コードから推定するか案を作って承認を得る。Issue や実装で「どこの責務か」を決める根拠が必要なとき、責務の分割が曖昧なときに使う。評価は review-responsibility-boundary、個々の振る舞いの割り当ては assign-responsibilities、データの形は design-contract を使う。",
+      "description": "コンポーネントとモジュールの責務境界を設計する。階層ごとに、責務、所有する状態、入出力を含む公開する操作、依存方向、持たないもの、それを担当する別の部品を決め、境界表にする。依存の向きや禁止した依存を CI で検査する手順も扱う。リポジトリに境界の定義がなければ、既存コードから推定するか案を作って承認を得る。Issue や実装で「どこの責務か」を決める根拠が必要なとき、責務の分割が曖昧なときに使う。評価は review-responsibility-boundary、個々の振る舞いの割り当ては assign-responsibilities、データの形は design-contract を使う。",
       "path": "library/design-responsibility-boundary/SKILL.md",
       "metadata": {
         "capability": [
@@ -264,7 +264,7 @@
     },
     {
       "name": "design-work-breakdown",
-      "description": "受入条件が決まった作業 1 件を、サブエージェントに渡せる作業単位に分ける。単位ごとに、やりたいこと・現状・理想（実現したい振る舞いやロジック）・対象ファイルと実装または削除の内容・依存・完了の検証を書く。実装を複数のサブエージェントや担当に分けるとき、変更先が複数ファイルにまたがるときに使う。複数の候補から今回やる項目を選ぶには triage-work、実装は implement-* を使う。",
+      "description": "受入条件が決まった作業 1 件を、サブエージェントに渡せる作業単位に分ける。単位ごとに、やりたいこと・現状・実現したい振る舞いやロジックである理想・対象ファイルと実装または削除の内容・依存・完了の検証を書く。実装を複数のサブエージェントや担当に分けるとき、変更先が複数ファイルにまたがるときに使う。複数の候補から今回やる項目を選ぶには triage-work、実装は implement-* を使う。",
       "path": "library/design-work-breakdown/SKILL.md",
       "metadata": {
         "capability": [

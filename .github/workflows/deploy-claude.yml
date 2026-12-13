@@ -71,8 +71,8 @@ jobs:
         run: |
           VERSION=$(python3 tools/release.py version)
           TAG="claude/v$VERSION"
-          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
-            echo "::notice::$TAG は作成済み"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "::notice::$TAG の release は作成済み"
             exit 0
           fi
           git fetch -q origin "refs/heads/$BRANCH"

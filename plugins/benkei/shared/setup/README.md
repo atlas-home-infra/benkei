@@ -22,7 +22,7 @@ Windows では `python3` の代わりに `py -3` を使う。
 | [plantuml / dot / mmdc](#plantuml--dot--mmdc) | write-docs | 既存の図がその形式のとき |
 | [tla（java + tla2tools.jar）](#tla) | verify-workflow | TLA+ で検証するとき |
 | [lean（elan・lake）](#lean) | verify-equation | Lean 4 で証明するとき |
-| [gitleaks / osv-scanner / semgrep / trivy](#セキュリティ-scanner) | scan-security | 対象の種類に合うものだけ |
+| [gitleaks / osv-scanner / semgrep / trivy](#セキュリティ-scanner) | scan-source、scan-dependency、scan-infrastructure | 対象の種類に合うものだけ |
 | [ruff / eslint](#静的解析) | implement-* | 分岐や入れ子を調べるとき |
 | [node / cargo](#node--cargo) | verify-logic | TypeScript・Rust を検証するとき |
 
@@ -184,7 +184,7 @@ GNU Make を導入する。Windows には標準で入っていないため、Mak
 
 ## セキュリティ scanner
 
-scan-security が使う。対象の種類に合うものだけ入れる。
+scan-source、scan-dependency、scan-infrastructure が使う。対象の種類に合うものだけ入れる。
 
 | ツール | 対象 | Windows | macOS | Linux |
 | --- | --- | --- | --- | --- |

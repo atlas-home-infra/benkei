@@ -25,7 +25,7 @@ metadata:
 
 ## STEP 2.2: 仮説を検証する
 
-- プロファイラーで時間・メモリを使う箇所を特定する（例: py-spy・cProfile、Chrome DevTools・`node --prof`、perf・flamegraph、言語のメモリプロファイラー）。
+- プロファイラーで時間・メモリを使う箇所を特定する。道具は py-spy・cProfile、Chrome DevTools・`node --prof`、perf・flamegraph、言語のメモリプロファイラーから選ぶ。
 - データベースは`EXPLAIN` の実行計画と、N+1 を含むクエリの発行回数を見る。
 - メモリの増加は、時間をおいた複数のスナップショットの差分で、解放されない参照を探す。
 

@@ -1,14 +1,14 @@
 # Python
 
-開発用依存として入れる（`pip install`、`uv add --dev`、`poetry add --group dev` などプロジェクトの方式に従う）。
+開発用依存として入れる。方式は `pip install`、`uv add --dev`、`poetry add --group dev` のうち、プロジェクトのものに従う。
 
 | 種類 | 道具 | 実行例 |
 | --- | --- | --- |
-| 型 | mypy（`--strict`）または pyright | `mypy --strict <pkg>` / `pyright <pkg>` |
+| 型 | `mypy --strict` または pyright | `mypy --strict <pkg>` / `pyright <pkg>` |
 | 性質ベース | Hypothesis | `pytest` から実行 |
 | ミューテーション | mutmut | `mutmut run` の後 `mutmut results` |
 | 分岐カバレッジ | coverage.py | `coverage run --branch -m pytest` の後 `coverage report -m` |
-| ファジング（任意） | Atheris | 入力の解析処理に限る |
+| ファジング。任意 | Atheris | 入力の解析処理に限る |
 
 ## 性質ベーステストの書き方
 
@@ -26,5 +26,5 @@ def test_sort_is_idempotent(xs):
 
 ## 注意
 
-- mutmut は対象パスを設定（`pyproject.toml` の `[tool.mutmut]` 等）で絞る。全体に掛けると時間がかかる。
+- mutmut は対象パスを`pyproject.toml` の `[tool.mutmut]` の設定で絞る。全体に掛けると時間がかかる。
 - Windows では mutmut が動かない版がある。その場合は WSL か CI で実行し、未実施の理由として書く。

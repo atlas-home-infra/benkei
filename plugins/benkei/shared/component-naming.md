@@ -26,14 +26,14 @@
 
 | 製品・用途 | 同じ階層に置く部品の例 |
 | --- | --- |
-| Web アプリ | `storefront-web`（画面）、`orders-api`（注文操作の入口）、`order-processing`（注文処理）、`payment-integration`（決済連携） |
-| シミュレーション | `model-input`（条件の読込）、`mesh-generator`（離散化）、`thermal-solver`（求解）、`result-export`（結果の出力） |
-| データパイプライン | `event-ingestion`（取込）、`schema-validation`（検証）、`event-transformation`（変換）、`warehouse-load`（格納） |
-| 機械学習 | `feature-preparation`（特徴量）、`model-training`（学習）、`model-evaluation`（評価）、`model-serving`（推論提供） |
-| CLI・開発ツール | `command-handling`（引数と操作の解決）、`task-execution`（実行）、`result-formatting`（表示） |
-| ライブラリ・SDK | `request-builder`（要求の構築）、`http-transport`（送受信）、`response-decoder`（応答データの変換） |
-| デスクトップ・モバイル | `editor-ui`（画面と操作）、`document-editing`（編集）、`local-storage`（端末保存）、`document-sync`（同期） |
-| イベント駆動サービス・バッチ | `job-dispatch`（配送）、`job-processing`（実行）、`result-storage`（結果保存）、`retry-scheduling`（再実行の調整） |
-| IoT・組み込み | `sensor-input`（測定）、`control-loop`（制御）、`actuator-output`（駆動）、`telemetry-export`（観測値の送信） |
-| インフラ・運用基盤 | `network-provisioning`（接続基盤）、`runtime-provisioning`（実行基盤）、`service-deployment`（配備）、`observability`（可観測性） |
-| ゲーム | `input-handling`（操作入力）、`game-rules`（進行と判定）、`world-rendering`（描画）、`save-storage`（保存） |
+| Web アプリ | `storefront-web` は画面、`orders-api` は注文操作の入口、`order-processing` は注文処理、`payment-integration` は決済連携 |
+| シミュレーション | `model-input` は条件の読込、`mesh-generator` は離散化、`thermal-solver` は求解、`result-export` は結果の出力 |
+| データパイプライン | `event-ingestion` は取込、`schema-validation` は検証、`event-transformation` は変換、`warehouse-load` は格納 |
+| 機械学習 | `feature-preparation` は特徴量、`model-training` は学習、`model-evaluation` は評価、`model-serving` は推論提供 |
+| CLI・開発ツール | `command-handling` は引数と操作の解決、`task-execution` は実行、`result-formatting` は表示 |
+| ライブラリ・SDK | `request-builder` は要求の構築、`http-transport` は送受信、`response-decoder` は応答データの変換 |
+| デスクトップ・モバイル | `editor-ui` は画面と操作、`document-editing` は編集、`local-storage` は端末保存、`document-sync` は同期 |
+| イベント駆動サービス・バッチ | `job-dispatch` は配送、`job-processing` は実行、`result-storage` は結果保存、`retry-scheduling` は再実行の調整 |
+| IoT・組み込み | `sensor-input` は測定、`control-loop` は制御、`actuator-output` は駆動、`telemetry-export` は観測値の送信 |
+| インフラ・運用基盤 | `network-provisioning` は接続基盤、`runtime-provisioning` は実行基盤、`service-deployment` は配備、`observability` は可観測性 |
+| ゲーム | `input-handling` は操作入力、`game-rules` は進行と判定、`world-rendering` は描画、`save-storage` は保存 |

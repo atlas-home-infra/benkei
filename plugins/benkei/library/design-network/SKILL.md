@@ -76,3 +76,5 @@ write-docs の規約で draw.io を使って描く。セグメント・入口・
 ### STEP 3.2: 文書にする
 
 アドレス表、フロー表、決めた理由、残した単一障害点と未決事項を書く。実装は implement-infra、できあがった経路の点検は review-trust-boundary で行う。
+
+複数の部品を拘束する判断は write-adr で記録する。

@@ -25,6 +25,29 @@
       }
     },
     {
+      "name": "clarify-requirements",
+      "description": "曖昧な要求や業務ルールを、コードで実装できる粒度の仕様に具体化する。論点を「確定」「要定義」「要データ」に分類し、既存ルールとの衝突を件数で検算して、業務側へ転送できる番号付きの質問一覧を作る。ルール・制約の追加や変更の依頼で、対象・境界・データの出どころ・優先順位が欠けているときに使う。実装はしない。指示から対象ファイルを特定するには translate、動作の決定は decide-logic を使う。",
+      "path": "library/clarify-requirements/SKILL.md",
+      "metadata": {
+        "capability": [
+          "analyze",
+          "design"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "decide-implementation-location",
       "description": "決定したロジックと責務に基づき、既存コードのどこを変更・拡張するか、新設先とテスト配置はどこかを判断する。",
       "path": "library/decide-implementation-location/SKILL.md",
@@ -56,6 +79,30 @@
         ],
         "domain": [
           "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan",
+          "code"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "design-agent-instructions",
+      "description": "エージェント向けの規約の置き場を、情報が答える問いで分ける。追記したい内容に置き場を 1 つ決め、重複した理由や一覧を検出して、残す場所と参照にする場所を示して移す。CLAUDE.md・AGENTS.md・パス限定の rule・README・docstring・ADR のどこに書くか迷うとき、毎回読む規約が長くなったときに使う。ADR を書くのは write-adr、一般の文書と図は write-docs を使う。",
+      "path": "library/design-agent-instructions/SKILL.md",
+      "metadata": {
+        "capability": [
+          "design"
+        ],
+        "domain": [
+          "docs",
+          "software"
         ],
         "technology": [
           "any"
@@ -780,6 +827,30 @@
           "plan",
           "code",
           "test"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "write-adr",
+      "description": "設計判断の記録（ADR）を書く・置き換える。渡された判断を ADR・docstring・記録しないのどれにするか判定し、ADR は背景・決定・決定しないこと・結果・採らなかった案・関連で書く。複数の部品を拘束する判断を残すとき、承認済みの決定を変えるときに使う。判断そのものは design-*・decide-*、他の文書は write-docs を使う。",
+      "path": "library/write-adr/SKILL.md",
+      "metadata": {
+        "capability": [
+          "write"
+        ],
+        "domain": [
+          "docs",
+          "software"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan",
+          "code"
         ],
         "visibility": [
           "public"

@@ -451,7 +451,7 @@
     },
     {
       "name": "respond-incident",
-      "description": "本番などで起きている障害に対応する。影響範囲を把握し、原因究明より先に影響を止める緩和策（ロールバック・機能の無効化・切り替え）を取り、時系列を記録して、収束後に振り返り（ポストモーテム）を書く。障害ではない不具合の調査は troubleshoot-* を使う。",
+      "description": "本番などで起きている障害に対応する。影響範囲を把握し、原因究明より先に影響を止めるロールバック・機能の無効化・切り替えの緩和策を取り、時系列を記録して、収束後にポストモーテムの振り返りを書く。障害ではない不具合の調査は troubleshoot-* を使う。",
       "path": "library/respond-incident/SKILL.md",
       "metadata": {
         "capability": [
@@ -835,7 +835,7 @@
     },
     {
       "name": "write-adr",
-      "description": "設計判断の記録（ADR）を書く・置き換える。渡された判断を ADR・docstring・記録しないのどれにするか判定し、ADR は背景・決定・決定しないこと・結果・採らなかった案・関連で書く。複数の部品を拘束する判断を残すとき、承認済みの決定を変えるときに使う。判断そのものは design-*・decide-*、他の文書は write-docs を使う。",
+      "description": "設計判断の記録である ADR を書く・置き換える。渡された判断を ADR・docstring・記録しないのどれにするか判定し、ADR は背景・決定・決定しないこと・結果・採らなかった案・関連で書く。複数の部品を拘束する判断を残すとき、承認済みの決定を変えるときに使う。判断そのものは design-*・decide-*、他の文書は write-docs を使う。",
       "path": "library/write-adr/SKILL.md",
       "metadata": {
         "capability": [
@@ -881,7 +881,7 @@
     },
     {
       "name": "write-issue",
-      "description": "GitHubのIssueを作成・更新する。関連コードと文書を調べ、利用先のテンプレート、なければIssueの種類（不具合・調査・検討・検証・機能追加）ごとの構成で本文を書いて投稿する。投稿前の承認は利用先が不要と定める場合を除き得る。Issueの妥当性の評価にはreview-issueを使う。",
+      "description": "GitHubのIssueを作成・更新する。関連コードと文書を調べ、利用先のテンプレート、なければ不具合・調査・検討・検証・機能追加のIssueの種類ごとの構成で本文を書いて投稿する。投稿前の承認は利用先が不要と定める場合を除き得る。Issueの妥当性の評価にはreview-issueを使う。",
       "path": "library/write-issue/SKILL.md",
       "metadata": {
         "capability": [
@@ -948,7 +948,7 @@
     },
     {
       "name": "write-runbook",
-      "description": "運用手順書（runbook）を書く・更新する。日常の運用操作、定期作業、アラートを受けたときの調査と対処、バックアップからの復旧を、他の人がそのまま実行できるコマンドと判断基準で書く。障害の最中の対応は respond-incident を使う。",
+      "description": "運用手順書である runbook を書く・更新する。日常の運用操作、定期作業、アラートを受けたときの調査と対処、バックアップからの復旧を、他の人がそのまま実行できるコマンドと判断基準で書く。障害の最中の対応は respond-incident を使う。",
       "path": "library/write-runbook/SKILL.md",
       "metadata": {
         "capability": [

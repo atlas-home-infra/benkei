@@ -6,13 +6,13 @@ scan-* の各 skill が共通で従う手順。各 skill は、ここの STEP �
 
 - 層: 調べる対象の区分。source・dependency・infrastructure。
 - 観点: 層の中で調べる問い 1 つ。injection、認可など。
-- findings: scanner と investigator が出した、問題の候補 1 件。
+- 検出結果: scan で見つかった、問題の候補 1 件。判定する前のもの。
 
 ```mermaid
 flowchart LR
   A[対象を決める] --> B[scanner を実行する]
   A --> C[investigator が観点ごとに読む]
-  B --> D[findings に整える]
+  B --> D[検出結果に整える]
   C --> D
   D --> E[reviewer が判定する]
   E --> F[報告する]
@@ -34,15 +34,15 @@ flowchart LR
 
 ## Phase 2: 検査する
 
-完了条件: 実行状況の表のすべての行に、状況（実行済・未実行・失敗・除外）と理由が付いている。findings は secret の値を含まない形に整っている。
+完了条件: 実行状況の表のすべての行に、状況（実行済・未実行・失敗・除外）と理由が付いている。検出結果は secret の値を含まない形に整っている。
 
 ### STEP 2.1: scanner を実行する
 
 1. 新しい一時ディレクトリを OS の一時領域に作り、scanner の JSON 出力をそこへ書く。作業が終わったら、そのディレクトリを消す。
 2. scanner の終了コードと出力を調べる。異常終了、または出力が空で終了コードが 0 でない場合は「失敗」と書く。
-3. 出力は この文書と同じ場所の `scan/sanitize_findings.py` に `python3 sanitize_findings.py <gitleaks|semgrep|trivy> <出力ファイル>` の形で通してから読む。osv-scanner の出力は、そのまま読んでよい。Windows では `python3` を `py -3` に読み替える。
+3. 出力は この文書と同じ場所の `scan/sanitize_検出結果.py` に `python3 sanitize_検出結果.py <gitleaks|semgrep|trivy> <出力ファイル>` の形で通してから読む。osv-scanner の出力は、そのまま読んでよい。Windows では `python3` を `py -3` に読み替える。
 
-secret の値は、このスクリプトが末尾 4 文字だけを残す。会話・報告・agent への依頼には、通した後の findings だけを書く。値の全体は、読まず、転記せず、保存しない。secret が見つかったときは、その secret の失効と再発行を報告で勧める。履歴に残った値は、消しても有効なままだから。
+secret の値は、このスクリプトが末尾 4 文字だけを残す。会話・報告・agent への依頼には、通した後の 検出結果 だけを書く。値の全体は、読まず、転記せず、保存しない。secret が見つかったときは、その secret の失効と再発行を報告で勧める。履歴に残った値は、消しても有効なままだから。
 
 ### STEP 2.2: 観点ごとに読む
 
@@ -52,7 +52,7 @@ secret の値は、このスクリプトが末尾 4 文字だけを残す。会�
 - Claude Code では `subagent_type` に `benkei:security-scan-investigator` を指定する。Codex では会話履歴を引き継がない新規サブエージェントに、[agent 定義](../agents/security-scan-investigator.md)の本文に従うよう依頼する。
 - 依頼には、層、観点、範囲、各 skill が挙げる見ること、agent 定義の絶対パスを含める。
 
-### STEP 2.3: findings に整える
+### STEP 2.3: 検出結果に整える
 
 次の欄を 1 件 1 行にする。
 
@@ -64,15 +64,15 @@ secret の値は、このスクリプトが末尾 4 文字だけを残す。会�
 | scanner の重大度 | scanner の出力 | 空 |
 | 発生条件・影響 | scanner のメッセージ | investigator が返した文 |
 
-同じ箇所の重複は 1 件にまとめる。investigator が返した「調べた入口の一覧」は、findings とは別に残す。見つからなかった観点も、実行状況の表に「実行済」と書く。
+同じ箇所の重複は 1 件にまとめる。investigator が返した「調べた入口の一覧」は、検出結果とは別に残す。見つからなかった観点も、実行状況の表に「実行済」と書く。
 
 ## Phase 3: 判定して報告する
 
-完了条件: findings ごとに判定があり、報告が下の形式で書かれている。
+完了条件: 検出結果 ごとに判定があり、報告が下の形式で書かれている。
 
 ### STEP 3.1: 判定を依頼する
 
-findings を出した側とは別に、security-scan-reviewer を起動する。起動と結果の統合は STEP 2.2 と同じ手順に従う。Claude Code では `subagent_type` に `benkei:security-scan-reviewer` を指定し、Codex では [agent 定義](../agents/security-scan-reviewer.md)の本文に従うよう依頼する。依頼には、層、観点、findings、調べた入口の一覧、対象の版、agent 定義の絶対パスを含める。
+検出結果を出した側とは別に、security-scan-reviewer を起動する。起動と結果の統合は STEP 2.2 と同じ手順に従う。Claude Code では `subagent_type` に `benkei:security-scan-reviewer` を指定し、Codex では [agent 定義](../agents/security-scan-reviewer.md)の本文に従うよう依頼する。依頼には、層、観点、検出結果、調べた入口の一覧、対象の版、agent 定義の絶対パスを含める。
 
 ### STEP 3.2: 報告する
 

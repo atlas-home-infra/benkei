@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""scanner の JSON 出力を、secret の値を含まない findings に変換する。
+"""scanner の JSON 出力を、secret の値を含まない 検出結果に変換する。
 
 使い方: python3 sanitize_findings.py <gitleaks|semgrep|trivy> <出力ファイル>
 出力:   1 行 1 件の JSON。許可した欄だけを書き出す。

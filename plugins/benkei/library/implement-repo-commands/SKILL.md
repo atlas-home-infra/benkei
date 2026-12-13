@@ -1,6 +1,6 @@
 ---
 name: implement-repo-commands
-description: リポジトリの開発コマンド（セットアップ・検査・リソース操作）の入口を Taskfile（Go Task）または Makefile で実装・実行する。設計済みの操作名をツールの記法に直し、Python は uv run と cli.py、TypeScript は pnpm scripts から呼び出す。task・make の定義を追加・変更するとき、定義済みの操作を実行するときに使う。操作の設計は design-repo-commands を使う。
+description: リポジトリのセットアップ・検査・リソース操作の開発コマンドの入口を、Go Task の Taskfile または Makefile で実装・実行する。設計済みの操作名をツールの記法に直し、Python は uv run と cli.py、TypeScript は pnpm scripts から呼び出す。task・make の定義を追加・変更するとき、定義済みの操作を実行するときに使う。操作の設計は design-repo-commands を使う。
 metadata:
   capability: implement, operate
   domain: software,infrastructure
@@ -33,7 +33,7 @@ Python は `pyproject.toml`・`uv.lock`、TypeScript は `package.json` の scri
 ## STEP 2.2 に加える: 入口を定義する
 
 - 定義には、説明・依存関係・実行順序だけを書く。引数の検証や処理本体は既存の CLI やスクリプトで共有する。
-- 設計の論理名（`dataset:list`）は、各ツールの記法に変換する。
+- `dataset:list` のような設計の論理名は、各ツールの記法に変換する。
 
 | 操作 | 新規に定義する場合の入口 |
 | --- | --- |
@@ -45,7 +45,7 @@ Python は `pyproject.toml`・`uv.lock`、TypeScript は `package.json` の scri
 
 ## Phase 3 の完了条件に加えること
 
-- 定義した操作を一覧から発見でき、展開（dry run）を調べている。
+- 定義した操作を一覧から発見でき、dry run による展開を調べている。
 - 既定値と代表的なオプションで実行し、`--format json` は標準出力全体を JSON としてパースできることを確かめている。
 - セットアップや再試行される更新は、同じ入力で再実行してインストールした依存や作成したデータが重複しないことを確かめている。
 - 操作の実行を依頼された場合は、対象と引数を確定して実行し、更新後は `get`・`list` などで状態を調べている。途中で失敗したら、再実行する前に適用済みの変更を調べる。

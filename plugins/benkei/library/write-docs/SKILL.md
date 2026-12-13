@@ -68,7 +68,7 @@ metadata:
 ### STEP 4.1: 最終文書を検査する
 
 ```bash
-python3 <skillのディレクトリ>/scripts/check_docs.py docs [--exclude docs/features]
+python3 <skillのディレクトリ>/scripts/check_docs.py docs [--exclude docs/features] [--skip issues readme]
 ```
 
-実在する文書フォルダを指定し、除外で対象が抜けていないことを確かめる。検査で出た問題を修正して再実行する。正本との一致・項目の粒度・図の表示は、文書を開いて調べる。
+利用先の規約が許す検査は `--skip` に `links`・`issues`・`svg`・`readme` を指定して外し、外した項目と理由を報告する。実在する文書フォルダを指定し、除外で対象が抜けていないことを確かめる。検査で出た問題を修正して再実行する。正本との一致・項目の粒度・図の表示は、文書を開いて調べる。

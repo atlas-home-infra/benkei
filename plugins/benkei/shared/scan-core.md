@@ -2,24 +2,25 @@
 
 scan-* の各 skill が共通で従う手順。各 skill は、ここの STEP 番号に対応させて追加分だけを書く。scan は検出と判定だけを行い、修正しない。
 
+用語は次の意味で使う。
+
+- 層: 調べる対象の区分。source・dependency・infrastructure。
+- 観点: 層の中で調べる問い 1 つ。injection、認可など。
+- findings: scanner と investigator が出した、問題の候補 1 件。
+
 ```mermaid
 flowchart LR
   A[対象を決める] --> B[scanner を実行する]
-  A --> C[security-scan-investigator が観点ごとに読む]
-  B -->|findings| D[security-scan-reviewer が判定する]
-  C -->|findings| D
-  D --> E[報告する]
+  A --> C[investigator が観点ごとに読む]
+  B --> D[findings に整える]
+  C --> D
+  D --> E[reviewer が判定する]
+  E --> F[報告する]
 ```
-
-## 判断基準
-
-- プロジェクトに scan のコマンドや設定があれば、それを使う。
-- scanner の出力は findings であり、脆弱性の確定ではない。判定は security-scan-reviewer が行う。
-- secret が見つかったら、値を報告に書かない。ファイルと行だけを書く。
 
 ## Phase 1: 対象を決める
 
-完了条件: scan する範囲、使う scanner、読む観点が決まっている。
+完了条件: 範囲、使う scanner、読む観点が決まり、層ごとの実行状況の表が作られている。
 
 ### STEP 1.1: 範囲を決める
 
@@ -27,32 +28,73 @@ flowchart LR
 
 ### STEP 1.2: 道具を調べる
 
-プロジェクトの scan コマンドを AGENTS.md・Makefile・CI 設定で探す。無ければ [setup](setup/README.md) の `check_tools.py` で、各 skill が挙げる scanner が導入済みか調べる。未導入なら導入手順を示してユーザーに尋ねる。scanner が無くても、観点ごとの読解は進める。
+プロジェクトの scan コマンドと設定を AGENTS.md・Makefile・CI 設定で探し、あればそれを使う。無ければ [setup](setup/README.md) の `check_tools.py` で、各 skill が挙げる scanner が導入済みか調べる。未導入なら導入手順を示してユーザーに尋ねる。導入されなかった scanner は、実行状況の表に「未実行」と理由を書き、観点ごとの読解は進める。
+
+リポジトリの除外設定（`.gitleaks.toml`、`.semgrepignore` など）で除外された範囲は、実行状況の表に「除外」と範囲を書く。
 
 ## Phase 2: 検査する
 
-完了条件: scanner の結果と観点ごとの読解結果が、findings として手元にある。
+完了条件: 実行状況の表のすべての行に、状況（実行済・未実行・失敗・除外）と理由が付いている。findings は secret の値を含まない形に整っている。
 
 ### STEP 2.1: scanner を実行する
 
-JSON 出力で実行し、出力を作業ツリーの外に置く。scan 結果をコミットしない。
+1. 新しい一時ディレクトリを OS の一時領域に作り、scanner の JSON 出力をそこへ書く。作業が終わったら、そのディレクトリを消す。
+2. scanner の終了コードと出力を調べる。異常終了、または出力が空で終了コードが 0 でない場合は「失敗」と書く。
+3. 出力は この文書と同じ場所の `scan/sanitize_findings.py` に `python3 sanitize_findings.py <gitleaks|semgrep|trivy> <出力ファイル>` の形で通してから読む。osv-scanner の出力は、そのまま読んでよい。Windows では `python3` を `py -3` に読み替える。
+
+secret の値は、このスクリプトが末尾 4 文字だけを残す。会話・報告・agent への依頼には、通した後の findings だけを書く。値の全体は、読まず、転記せず、保存しない。secret が見つかったときは、その secret の失効と再発行を報告で勧める。履歴に残った値は、消しても有効なままだから。
 
 ### STEP 2.2: 観点ごとに読む
 
-各 skill が挙げる観点ごとに security-scan-investigator を起動し、scanner が拾えない論理上の問題を探させる。観点は互いに独立なので並行に起動してよい。Claude Code では `subagent_type` に `benkei:security-scan-investigator` を指定する。依頼には層、観点、範囲、各 skill の見ること、agent 定義の絶対パスを含める。
+各 skill が挙げる観点ごとに security-scan-investigator を起動し、scanner が拾えない論理上の問題を探させる。観点は互いに独立なので、並行に起動してよい。
+
+- 起動と結果の統合は、[独立レビュー](independent-review.md)の「論点ごとに別 agent を起動する」と「結果を統合する」に従う。
+- Claude Code では `subagent_type` に `benkei:security-scan-investigator` を指定する。Codex では会話履歴を引き継がない新規サブエージェントに、[agent 定義](../agents/security-scan-investigator.md)の本文に従うよう依頼する。
+- 依頼には、層、観点、範囲、各 skill が挙げる見ること、agent 定義の絶対パスを含める。
 
 ### STEP 2.3: findings に整える
 
-層・観点・ファイル・行・規則 ID・scanner の重大度を1件1行にする。同じ箇所の重複は1件にまとめる。
+次の欄を 1 件 1 行にする。
+
+| 欄 | scanner 由来 | investigator 由来 |
+| --- | --- | --- |
+| 層・観点 | skill の対応表から決める | investigator が返した観点 |
+| ファイル・行 | scanner の出力 | investigator が返した `path:line` |
+| 規則 ID | scanner の規則 ID | 観点名 |
+| scanner の重大度 | scanner の出力 | 空 |
+| 発生条件・影響 | scanner のメッセージ | investigator が返した文 |
+
+同じ箇所の重複は 1 件にまとめる。investigator が返した「調べた入口の一覧」は、findings とは別に残す。見つからなかった観点も、実行状況の表に「実行済」と書く。
 
 ## Phase 3: 判定して報告する
 
-完了条件: findings ごとに判定があり、報告に未実行の範囲と未検証の事項が書かれている。
+完了条件: findings ごとに判定があり、報告が下の形式で書かれている。
 
 ### STEP 3.1: 判定を依頼する
 
-[独立レビュー](independent-review.md)の手順で、findings を出した側とは別に security-scan-reviewer を起動する。Claude Code では `subagent_type` に `benkei:security-scan-reviewer` を指定する。
+findings を出した側とは別に、security-scan-reviewer を起動する。起動と結果の統合は STEP 2.2 と同じ手順に従う。Claude Code では `subagent_type` に `benkei:security-scan-reviewer` を指定し、Codex では [agent 定義](../agents/security-scan-reviewer.md)の本文に従うよう依頼する。依頼には、層、観点、findings、調べた入口の一覧、対象の版、agent 定義の絶対パスを含める。
 
 ### STEP 3.2: 報告する
 
-[重大度の基準](review-severity.md)で、重大度順に書く。誤検知は理由を添えて分ける。scan しなかった範囲は、理由とともに未実行として書く。
+[重大度の基準](review-severity.md)で、次の形式で書く。
+
+```markdown
+## 結論
+赤 N 件、黄 N 件。次にすること: <1 文>。
+
+## 実行状況
+| 層 | 観点・scanner | 状況 | 理由 |
+| --- | --- | --- | --- |
+| source | gitleaks | 実行済 | |
+| source | 認可 | 未実行 | 対象のディレクトリを読めなかった |
+
+## 指摘
+[赤] ファイル:行 → 発生条件 → 影響 → 必要な対応
+
+## 誤検知
+ファイル:行 → 誤検知と判断した理由
+```
+
+- 状況は、実行済・未実行・失敗・除外のどれかで書く。
+- 「実行済」だけの行が並び、赤・黄の指摘がないときに限り、「問題は見つからなかった」と書く。未実行・失敗・除外が 1 行でもあれば、結論に「未実行・失敗・除外あり」と書く。
+- 指摘は重大度順に並べる。

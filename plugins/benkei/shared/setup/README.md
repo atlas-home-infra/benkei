@@ -188,7 +188,9 @@ scan-source、scan-dependency、scan-infrastructure が使う。対象の種類�
 
 | ツール | 対象 | Windows | macOS | Linux |
 | --- | --- | --- | --- | --- |
-| gitleaks | secret | `winget install Gitleaks.Gitleaks` | `brew install gitleaks` | [Releases](https://github.com/gitleaks/gitleaks/releases) |
-| osv-scanner | 依存 | `winget install Google.OSVScanner` | `brew install osv-scanner` | [Releases](https://github.com/google/osv-scanner/releases) |
+| gitleaks | secret | `winget install Gitleaks.Gitleaks` | `brew install gitleaks` | `brew install gitleaks`（Homebrew）、または [Releases](https://github.com/gitleaks/gitleaks/releases) の実行ファイル |
+| osv-scanner | 依存 | `winget install Google.OSVScanner` | `brew install osv-scanner` | `brew install osv-scanner`（Homebrew）、または [Releases](https://github.com/google/osv-scanner/releases) の実行ファイル |
 | semgrep | SAST | `pipx install semgrep` | `brew install semgrep` | `pipx install semgrep` |
 | trivy | IaC・コンテナ設定 | `winget install AquaSecurity.Trivy` | `brew install trivy` | [公式の手順](https://trivy.dev/latest/getting-started/installation/) |
+
+Releases から実行ファイルを入れるときは、同じページのチェックサムで検証する。

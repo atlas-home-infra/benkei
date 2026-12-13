@@ -17,7 +17,7 @@ metadata:
 
 ## STEP 1.2: 道具を調べる
 
-trivy の `config` を使う。
+trivy の `config` を使う。出力には定義の一部が入るので、STEP 2.1 のスクリプトを通す。
 
 ## STEP 2.2: 観点ごとに読む
 

@@ -51,7 +51,12 @@ TOOLS: dict[str, tuple[list[str], dict[str, list[str]]]] = {
 }
 
 
-ANCHORS = {"gitleaks": "セキュリティ-scanner", "osv-scanner": "セキュリティ-scanner", "semgrep": "セキュリティ-scanner", "trivy": "セキュリティ-scanner", "ruff": "静的解析", "eslint": "静的解析", "elan": "lean", "lake": "lean", "java": "tla", "plantuml": "plantuml--dot--mmdc", "dot": "plantuml--dot--mmdc", "mmdc": "plantuml--dot--mmdc", "node": "node--cargo", "cargo": "node--cargo"}
+ANCHORS = {
+    "gitleaks": "セキュリティ-scanner", "osv-scanner": "セキュリティ-scanner", "semgrep": "セキュリティ-scanner", "trivy": "セキュリティ-scanner",
+    "ruff": "静的解析", "eslint": "静的解析", "elan": "lean", "lake": "lean", "java": "tla",
+    "plantuml": "plantuml--dot--mmdc", "dot": "plantuml--dot--mmdc", "mmdc": "plantuml--dot--mmdc",
+    "node": "node--cargo", "cargo": "node--cargo",
+}
 
 
 def find_tla() -> str | None:

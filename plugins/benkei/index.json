@@ -25,6 +25,29 @@
       }
     },
     {
+      "name": "clarify-requirements",
+      "description": "曖昧な要求や業務ルールを、コードで実装できる粒度の仕様に具体化する。論点を「確定」「要定義」「要データ」に分類し、既存ルールとの衝突を件数で検算して、業務側へ転送できる番号付きの質問一覧を作る。ルール・制約の追加や変更の依頼で、対象・境界・データの出どころ・優先順位が欠けているときに使う。実装はしない。指示から対象ファイルを特定するには translate、動作の決定は decide-logic を使う。",
+      "path": "library/clarify-requirements/SKILL.md",
+      "metadata": {
+        "capability": [
+          "analyze",
+          "design"
+        ],
+        "domain": [
+          "any"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "decide-implementation-location",
       "description": "決定したロジックと責務に基づき、既存コードのどこを変更・拡張するか、新設先とテスト配置はどこかを判断する。",
       "path": "library/decide-implementation-location/SKILL.md",
@@ -70,6 +93,30 @@
       }
     },
     {
+      "name": "design-agent-instructions",
+      "description": "エージェント向けの規約の置き場を、情報が答える問いで分ける。追記したい内容に置き場を 1 つ決め、重複した理由や一覧を検出して、残す場所と参照にする場所を示して移す。CLAUDE.md・AGENTS.md・パス限定の rule・README・docstring・ADR のどこに書くか迷うとき、毎回読む規約が長くなったときに使う。ADR を書くのは write-adr、一般の文書と図は write-docs を使う。",
+      "path": "library/design-agent-instructions/SKILL.md",
+      "metadata": {
+        "capability": [
+          "design"
+        ],
+        "domain": [
+          "docs",
+          "software"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan",
+          "code"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "design-ci-cd",
       "description": "CI・リリース・デプロイをつなぐパイプラインを設計する。起動条件、必須チェック、成果物の識別、本番への昇格、権限、並行実行、失敗時の停止と切り戻し、受入条件を決める。ワークフローの実装は implement-infra、デプロイ実行は run-deploy を使う。",
       "path": "library/design-ci-cd/SKILL.md",
@@ -97,7 +144,7 @@
     },
     {
       "name": "design-contract",
-      "description": "システム間・モジュール間・ツール間でやり取りするデータの契約（キー・型・単位・意味・必須かどうか・検証条件・互換性）を設計する。実際の出力・入力を根拠に、複数の実装（例: 別のソルバー・別のサービス・別の形式）で共通にできる部分と固有の部分を切り分け、スキーマとして1か所に定義する。ファイル形式・API・CLI の入出力・イベント・設定にも使う。契約の実装は implement-interface、振る舞いの判断は decide-logic を使う。",
+      "description": "システム間・モジュール間・ツール間でやり取りするデータの契約を設計する。契約に含めるのは、キー、型、単位、意味、必須かどうか、検証条件、互換性。実際の出力・入力を根拠に、別のソルバーや別のサービスなど複数の実装で共通にできる部分と固有の部分を切り分け、スキーマとして1か所に定義する。ファイル形式・API・CLI の入出力・イベント・設定にも使う。契約の実装は implement-interface、振る舞いの判断は decide-logic を使う。",
       "path": "library/design-contract/SKILL.md",
       "metadata": {
         "capability": [
@@ -123,7 +170,7 @@
     },
     {
       "name": "design-network",
-      "description": "ネットワークを設計する。通信の要件から、アドレス計画（CIDR）、セグメント分割、許可する通信の一覧（フロー表）、入口・出口、名前解決、拠点・VPN・クラウド間の接続、冗長化を決め、構成図と表にまとめる。クラウドの VPC、オンプレミス・自宅の LAN、コンテナ・Kubernetes のネットワークに使う。設定の実装は implement-infra、既存の公開経路の点検は review-trust-boundary を使う。",
+      "description": "ネットワークを設計する。通信の要件から、CIDR によるアドレス計画、セグメント分割、許可する通信の一覧であるフロー表、入口・出口、名前解決、拠点・VPN・クラウド間の接続、冗長化を決め、構成図と表にまとめる。クラウドの VPC、オンプレミス・自宅の LAN、コンテナ・Kubernetes のネットワークに使う。設定の実装は implement-infra、既存の公開経路の点検は review-trust-boundary を使う。",
       "path": "library/design-network/SKILL.md",
       "metadata": {
         "capability": [
@@ -147,7 +194,7 @@
     },
     {
       "name": "design-repo-commands",
-      "description": "リポジトリの開発コマンド（セットアップ・検査・リソース操作）の入口を設計する。公開する操作、名前（リソース名:動詞）、引数、標準出力の契約、副作用と冪等性を、Taskfile・Makefile などのツールに依存せず決める。task・make の入口やセットアップコマンドを新しく決める、コマンド名を揃えるときに使う。定義の実装は implement-repo-commands を使う。",
+      "description": "リポジトリの開発コマンドの入口を設計する。公開する操作、リソース名:動詞の形の名前、引数、標準出力の契約、副作用と冪等性を、Taskfile・Makefile などのツールに依存せず決める。task・make の入口やセットアップコマンドを新しく決める、コマンド名を揃えるときに使う。定義の実装は implement-repo-commands を使う。",
       "path": "library/design-repo-commands/SKILL.md",
       "metadata": {
         "capability": [
@@ -170,7 +217,7 @@
     },
     {
       "name": "design-responsibility-boundary",
-      "description": "コンポーネント（複数のモジュールの集まり）とモジュールの責務境界を設計する。階層ごとに、責務・所有する状態・公開する操作（入出力）・依存方向・持たないもの（担当する別の部品）を決め、境界表にする。リポジトリに境界の定義がなければ、既存コードから推定するか案を作って承認を得る。Issue や実装で「どこの責務か」を決める根拠が必要なとき、責務の分割が曖昧なときに使う。評価は review-responsibility-boundary、個々の振る舞いの割り当ては assign-responsibilities、データの形は design-contract を使う。",
+      "description": "コンポーネントとモジュールの責務境界を設計する。階層ごとに、責務、所有する状態、入出力を含む公開する操作、依存方向、持たないもの、それを担当する別の部品を決め、境界表にする。依存の向きや禁止した依存を CI で検査する手順も扱う。リポジトリに境界の定義がなければ、既存コードから推定するか案を作って承認を得る。Issue や実装で「どこの責務か」を決める根拠が必要なとき、責務の分割が曖昧なときに使う。評価は review-responsibility-boundary、個々の振る舞いの割り当ては assign-responsibilities、データの形は design-contract を使う。",
       "path": "library/design-responsibility-boundary/SKILL.md",
       "metadata": {
         "capability": [
@@ -217,7 +264,7 @@
     },
     {
       "name": "design-work-breakdown",
-      "description": "受入条件が決まった作業 1 件を、サブエージェントに渡せる作業単位に分ける。単位ごとに、やりたいこと・現状・理想（実現したい振る舞いやロジック）・対象ファイルと実装または削除の内容・依存・完了の検証を書く。実装を複数のサブエージェントや担当に分けるとき、変更先が複数ファイルにまたがるときに使う。複数の候補から今回やる項目を選ぶには triage-work、実装は implement-* を使う。",
+      "description": "受入条件が決まった作業 1 件を、サブエージェントに渡せる作業単位に分ける。単位ごとに、やりたいこと・現状・実現したい振る舞いやロジックである理想・対象ファイルと実装または削除の内容・依存・完了の検証を書く。実装を複数のサブエージェントや担当に分けるとき、変更先が複数ファイルにまたがるときに使う。複数の候補から今回やる項目を選ぶには triage-work、実装は implement-* を使う。",
       "path": "library/design-work-breakdown/SKILL.md",
       "metadata": {
         "capability": [
@@ -262,7 +309,7 @@
     },
     {
       "name": "implement-data",
-      "description": "データベーススキーマ、マイグレーション、データパイプライン（ETL・変換・取込）を実装する。永続データの形や流れを変える変更で使う。",
+      "description": "データベーススキーマ、マイグレーション、ETL・変換・取込のデータパイプラインを実装する。永続データの形や流れを変える変更で使う。",
       "path": "library/implement-data/SKILL.md",
       "metadata": {
         "capability": [
@@ -284,7 +331,7 @@
     },
     {
       "name": "implement-infra",
-      "description": "IaC（Terraform・Ansible等）、コンテナ、CI/CD、実行環境の設定を実装する。宣言した状態と実環境の差分を扱う変更で使う。CI/CD パイプラインの設計は design-ci-cd を使う。",
+      "description": "Terraform や Ansible の IaC、コンテナ、CI/CD、実行環境の設定を実装する。宣言した状態と実環境の差分を扱う変更で使う。CI/CD パイプラインの設計は design-ci-cd を使う。",
       "path": "library/implement-infra/SKILL.md",
       "metadata": {
         "capability": [
@@ -306,7 +353,7 @@
     },
     {
       "name": "implement-interface",
-      "description": "利用者や他システムとの境界（UI・HTTP API・CLI・ライブラリの公開関数）を実装する。入力の検証、契約（型・スキーマ）、エラーの伝え方、互換性が中心になる変更で使う。契約そのものの設計は design-contract を使う。",
+      "description": "利用者や他システムとの境界を実装する。境界は UI、HTTP API、CLI、ライブラリの公開関数。入力の検証、型やスキーマの契約、エラーの伝え方、互換性が中心になる変更で使う。契約そのものの設計は design-contract を使う。",
       "path": "library/implement-interface/SKILL.md",
       "metadata": {
         "capability": [
@@ -375,7 +422,7 @@
     },
     {
       "name": "implement-repo-commands",
-      "description": "リポジトリの開発コマンド（セットアップ・検査・リソース操作）の入口を Taskfile（Go Task）または Makefile で実装・実行する。設計済みの操作名をツールの記法に直し、Python は uv run と cli.py、TypeScript は pnpm scripts から呼び出す。task・make の定義を追加・変更するとき、定義済みの操作を実行するときに使う。操作の設計は design-repo-commands を使う。",
+      "description": "リポジトリのセットアップ・検査・リソース操作の開発コマンドの入口を、Go Task の Taskfile または Makefile で実装・実行する。設計済みの操作名をツールの記法に直し、Python は uv run と cli.py、TypeScript は pnpm scripts から呼び出す。task・make の定義を追加・変更するとき、定義済みの操作を実行するときに使う。操作の設計は design-repo-commands を使う。",
       "path": "library/implement-repo-commands/SKILL.md",
       "metadata": {
         "capability": [
@@ -404,7 +451,7 @@
     },
     {
       "name": "respond-incident",
-      "description": "本番などで起きている障害に対応する。影響範囲を把握し、原因究明より先に影響を止める緩和策（ロールバック・機能の無効化・切り替え）を取り、時系列を記録して、収束後に振り返り（ポストモーテム）を書く。障害ではない不具合の調査は troubleshoot-* を使う。",
+      "description": "本番などで起きている障害に対応する。影響範囲を把握し、原因究明より先に影響を止めるロールバック・機能の無効化・切り替えの緩和策を取り、時系列を記録して、収束後にポストモーテムの振り返りを書く。障害ではない不具合の調査は troubleshoot-* を使う。",
       "path": "library/respond-incident/SKILL.md",
       "metadata": {
         "capability": [
@@ -428,7 +475,7 @@
     },
     {
       "name": "review-changes",
-      "description": "コードや設定の変更を論点に分け、論点ごとにサブエージェントで独立レビューし、行単位の指摘に4段階の重大度（青<緑<黄<赤）を付けて、承認・修正要求・判断保留を判定する。PR（GitHub・Gitea）にも、PRを使わない開発のブランチ差分・コミット範囲・未コミットの変更にも使う。変更がリリース・デプロイなど後続工程に影響する場合はその準備も評価する。PRへの投稿は内容の承認後に行う。",
+      "description": "コードや設定の変更を論点に分け、論点ごとにサブエージェントで独立レビューし、行単位の指摘に青<緑<黄<赤の4段階の重大度を付けて、承認・修正要求・判断保留を判定する。GitHub や Gitea の PR にも、PRを使わない開発のブランチ差分・コミット範囲・未コミットの変更にも使う。変更がリリース・デプロイなど後続工程に影響する場合はその準備も評価する。PRへの投稿は内容の承認後に行う。",
       "path": "library/review-changes/SKILL.md",
       "metadata": {
         "capability": [
@@ -642,7 +689,7 @@
     },
     {
       "name": "troubleshoot-build",
-      "description": "ビルド・CI・依存解決・実行環境のセットアップが失敗するときに、原因を特定して直す。ローカルでは通るのに CI で落ちる、不安定に落ちるテスト（flaky）、OS・バージョン差による失敗を含む。コードの誤動作は troubleshoot-bug を使う。",
+      "description": "ビルド・CI・依存解決・実行環境のセットアップが失敗するときに、原因を特定して直す。ローカルでは通るのに CI で落ちる、不安定に落ちる flaky なテスト、OS・バージョン差による失敗を含む。コードの誤動作は troubleshoot-bug を使う。",
       "path": "library/troubleshoot-build/SKILL.md",
       "metadata": {
         "capability": [
@@ -712,7 +759,7 @@
     },
     {
       "name": "verify-equation",
-      "description": "実装する数式（離散化・係数・近似式・物理量の関係など）をLean 4で証明し、証明に使った定義と実装コードの係数を照合し、数値精度を検証する。証明は formal/lean/ に置く。数式を含む実装の形式検証を追加・更新するときに使う。",
+      "description": "実装する離散化・係数・近似式・物理量の関係の数式をLean 4で証明し、証明に使った定義と実装コードの係数を照合し、数値精度を検証する。証明は formal/lean/ に置く。数式を含む実装の形式検証を追加・更新するときに使う。",
       "path": "library/verify-equation/SKILL.md",
       "metadata": {
         "capability": [
@@ -737,7 +784,7 @@
     },
     {
       "name": "verify-logic",
-      "description": "実装した計算ロジック・業務ルール・アルゴリズムの正しさを、言語ごとの道具（型検査、性質ベーステスト、ミューテーションテスト、分岐カバレッジ、ファジング・モデル検査）で検証する。Python・TypeScript・Rust に対応し、言語別の手順は references/ にある。既存テストを実行して証跡を残すだけなら verify-changes、数式の証明は verify-equation、状態遷移は verify-workflow を使う。",
+      "description": "実装した計算ロジック・業務ルール・アルゴリズムの正しさを、言語ごとの道具で検証する。道具は型検査、性質ベーステスト、ミューテーションテスト、分岐カバレッジ、ファジング・モデル検査。Python・TypeScript・Rust に対応し、言語別の手順は references/ にある。既存テストを実行して証跡を残すだけなら verify-changes、数式の証明は verify-equation、状態遷移は verify-workflow を使う。",
       "path": "library/verify-logic/SKILL.md",
       "metadata": {
         "capability": [
@@ -763,7 +810,7 @@
     },
     {
       "name": "verify-workflow",
-      "description": "状態遷移を持つ処理（ジョブ・承認フロー・リトライ・並行処理・分散プロトコル等）を、テストと実装の前にTLA+で設計し、TLCで不変条件と活性を網羅検査する。仕様のアクションからテストの分岐を導き、実装との対応と反例の再現テストまで整える。仕様は formal/tla/ に置く。",
+      "description": "ジョブ・承認フロー・リトライ・並行処理・分散プロトコルのような状態遷移を持つ処理を、テストと実装の前にTLA+で設計し、TLCで不変条件と活性を網羅検査する。仕様のアクションからテストの分岐を導き、実装との対応と反例の再現テストまで整える。仕様はワークフローごとの formal/tla/<workflow>/ に置く。1 サービスに閉じるものはサービス配下に置く。",
       "path": "library/verify-workflow/SKILL.md",
       "metadata": {
         "capability": [
@@ -780,6 +827,30 @@
           "plan",
           "code",
           "test"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "write-adr",
+      "description": "設計判断の記録である ADR を書く・置き換える。渡された判断を ADR・docstring・記録しないのどれにするか判定し、ADR は背景・決定・決定しないこと・結果・採らなかった案・関連で書く。複数の部品を拘束する判断を残すとき、承認済みの決定を変えるときに使う。判断そのものは design-*・decide-*、他の文書は write-docs を使う。",
+      "path": "library/write-adr/SKILL.md",
+      "metadata": {
+        "capability": [
+          "write"
+        ],
+        "domain": [
+          "docs",
+          "software"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan",
+          "code"
         ],
         "visibility": [
           "public"
@@ -810,7 +881,7 @@
     },
     {
       "name": "write-issue",
-      "description": "GitHubのIssueを作成・更新する。関連コードと文書を調べ、リポジトリのIssueテンプレートに沿った本文（目的・設計・受入条件）を書き、ユーザーの承認後に投稿する。Issueの妥当性の評価にはreview-issueを使う。",
+      "description": "GitHubのIssueを作成・更新する。関連コードと文書を調べ、利用先のテンプレート、なければ不具合・調査・検討・検証・機能追加のIssueの種類ごとの構成で本文を書いて投稿する。投稿前の承認は利用先が不要と定める場合を除き得る。Issueの妥当性の評価にはreview-issueを使う。",
       "path": "library/write-issue/SKILL.md",
       "metadata": {
         "capability": [
@@ -877,7 +948,7 @@
     },
     {
       "name": "write-runbook",
-      "description": "運用手順書（runbook）を書く・更新する。日常の運用操作、定期作業、アラートを受けたときの調査と対処、バックアップからの復旧を、他の人がそのまま実行できるコマンドと判断基準で書く。障害の最中の対応は respond-incident を使う。",
+      "description": "運用手順書である runbook を書く・更新する。日常の運用操作、定期作業、アラートを受けたときの調査と対処、バックアップからの復旧を、他の人がそのまま実行できるコマンドと判断基準で書く。障害の最中の対応は respond-incident を使う。",
       "path": "library/write-runbook/SKILL.md",
       "metadata": {
         "capability": [

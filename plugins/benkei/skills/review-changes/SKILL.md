@@ -1,6 +1,6 @@
 ---
 name: review-changes
-description: コードや設定の変更を論点に分け、論点ごとにサブエージェントで独立レビューし、行単位の指摘に4段階の重大度（青<緑<黄<赤）を付けて、承認・修正要求・判断保留を判定する。PR（GitHub・Gitea）にも、PRを使わない開発のブランチ差分・コミット範囲・未コミットの変更にも使う。変更がリリース・デプロイなど後続工程に影響する場合はその準備も評価する。PRへの投稿は内容の承認後に行う。
+description: コードや設定の変更を論点に分け、論点ごとにサブエージェントで独立レビューし、行単位の指摘に青<緑<黄<赤の4段階の重大度を付けて、承認・修正要求・判断保留を判定する。GitHub や Gitea の PR にも、PRを使わない開発のブランチ差分・コミット範囲・未コミットの変更にも使う。変更がリリース・デプロイなど後続工程に影響する場合はその準備も評価する。PRへの投稿は内容の承認後に行う。
 metadata:
   capability: review
   domain: any
@@ -15,7 +15,7 @@ metadata:
 
 ## 判断基準
 
-- 迎合も過剰指摘もしない。
+- 実装者に合わせず、根拠に基づいて必要な指摘だけを書く。
 - 実行・検索・テストで確かめられる主張は確かめる。事実・推測・未検証を区別して書く。
 - 変更が生んだ問題と、既存の無関係な問題を分ける。
 
@@ -27,7 +27,7 @@ metadata:
 
 | 開発の形 | 差分の取り方 | 受入条件の出どころ |
 | --- | --- | --- |
-| PR | `gh pr view <N> --json title,body,author,headRefOid,closingIssuesReferences`、`gh pr diff <N>`（Gitea は対応する API・CLI） | PR 本文、リンク先 Issue |
+| PR | `gh pr view <N> --json title,body,author,headRefOid,closingIssuesReferences`、`gh pr diff <N>`。Gitea は対応する API・CLI を使う | PR 本文、リンク先 Issue |
 | ブランチ | `git diff <base>...HEAD`、`git log <base>..HEAD` | Issue、ユーザーの指示、コミットメッセージ |
 | コミット範囲 | `git diff <from>..<to>` | 同上 |
 | 未コミット | `git diff`、`git diff --staged`、`git status` | ユーザーの指示 |
@@ -56,16 +56,16 @@ AGENTS.md・CLAUDE.md・CONTRIBUTING・PR/Issue テンプレート、CI 結果�
 変更に関係するときだけ:
 - 後方互換・移行・ロールバック
 - HTTP・gRPC API の契約変更は、既存クライアントへの影響と、プロジェクトが採用した [Google AIP](../../shared/google-aip.md) の項目を調べる。
-- 入力検証・秘密情報・権限（接続経路や認証の前提に及ぶなら review-trust-boundary、依存の追加・更新なら review-dependencies を併用する）
+- 入力検証・秘密情報・権限。接続経路や認証の前提に及ぶなら review-trust-boundary、依存の追加・更新なら review-dependencies を併用する
 - 計算量・並行性・冪等性
 - ログと可観測性
-- テストの質（境界値、実装を壊すと落ちるか、モックの過多）
+- テストの質。境界値、実装を壊すと落ちるか、モックの過多を見る
 - スコープ外の変更の混入
-- 説明（PR 本文・コミットメッセージ）と差分の乖離
+- PR 本文・コミットメッセージの説明と差分の乖離
 
 ### STEP 2.2: 後続工程の論点を加えて委譲する
 
-変更が関わる DevOps 工程だけを [工程ごとの調べる内容](#工程ごとの調べる内容) で評価する。後続工程の完了は求めず、取り込み時点で必要な準備を見る。実際のデプロイ等は行わない。
+変更が関わる DevOps 工程だけを [工程ごとの調べる内容](#工程ごとの調べる内容) で評価する。後続工程の完了は求めず、取り込み時点で必要な準備を見る。実際のデプロイなど後続作業は行わない。
 
 [独立レビュー](../../shared/independent-review.md)に従い、論点ごとに別のサブエージェントへ依頼する。実装時の結果は、差分・受入条件・担当論点が一致する場合に再利用できる。未検証の論点は新たに依頼する。
 
@@ -85,18 +85,18 @@ AGENTS.md・CLAUDE.md・CONTRIBUTING・PR/Issue テンプレート、CI 結果�
 
 判定・指摘・実施した検証・未検証事項を提示する。PR がなければ、指摘を `path:line` 付きの一覧で会話に出して完了する。ファイルへの保存は求められたときだけ行う。
 
-## Phase 4: PR に投稿する（PR のときだけ）
+## Phase 4: PR のときだけ投稿する
 
 完了条件: 投稿結果を調べている。
 
 ### STEP 4.1: 承認後に前提を調べ直す
 
-具体的な投稿内容（判定・本文・インラインコメント）への承認を得る。承認後に head が変わっていれば、影響範囲を再レビューし、内容が変わるなら承認を取り直す。
+判定・本文・インラインコメントの具体的な投稿内容への承認を得る。承認後に head が変わっていれば、影響範囲を再レビューし、内容が変わるなら承認を取り直す。
 
 ### STEP 4.2: 投稿する
 
-- GitHub: `gh api repos/{owner}/{repo}/pulls/<N>/reviews` に `commit_id`（head）・`event`（`APPROVE` / `REQUEST_CHANGES` / `COMMENT`）・`body`・`comments[]`（`path`・`line`・`side`・`body`）を JSON ファイルで渡す。差分外の指摘は本文に書く。
-- Gitea: 使っているバージョンのレビュー API を調べてから投稿する。仕様を推測しない。
+- GitHub: `gh api repos/{owner}/{repo}/pulls/<N>/reviews` に JSON ファイルで渡す。欄は、head の `commit_id`、`APPROVE` / `REQUEST_CHANGES` / `COMMENT` のいずれかを入れる `event`、`body`、`comments[]`。`comments[]` の各要素は `path`・`line`・`side`・`body`。差分外の指摘は本文に書く。
+- Gitea: 使っているバージョンのレビュー API を調べてから投稿する。仕様は公式の資料で調べ、資料がなければ未検証と書く。
 - 自分の PR など承認・修正要求ができない場合は、`COMMENT` 等の代替内容への承認を得る。
 - 結果が不明なら、既存レビューを調べてから再試行する。
 

@@ -7,10 +7,10 @@ crate は `cargo add --dev` で、サブコマンドは `cargo install` で入�
 | 型・静的検査 | clippy | `cargo clippy --all-targets -- -D warnings` |
 | 性質ベース | proptest | `cargo test` から実行 |
 | ミューテーション | cargo-mutants | `cargo mutants` |
-| 分岐カバレッジ | cargo-llvm-cov | `cargo llvm-cov --branch`（nightly が必要な版がある） |
+| 分岐カバレッジ | cargo-llvm-cov | `cargo llvm-cov --branch`。版によっては nightly が必要 |
 | unsafe の検査 | Miri | `cargo +nightly miri test` |
-| ファジング（任意） | cargo-fuzz | `cargo +nightly fuzz run <target>`（Linux・macOS） |
-| モデル検査（任意） | Kani | `cargo kani`（Linux・macOS） |
+| ファジング。任意 | cargo-fuzz | `cargo +nightly fuzz run <target>`。Linux・macOS |
+| モデル検査。任意 | Kani | `cargo kani`。Linux・macOS |
 
 ## 性質ベーステストの書き方
 
@@ -31,5 +31,5 @@ proptest! {
 ## 注意
 
 - `unsafe` を含む変更は Miri を通す。Miri が対応しない FFI 等は未実施として書く。
-- Kani は小さな関数の全入力（範囲を区切った）について性質を証明できる。境界処理・インデックス計算に使う。
+- Kani は小さな関数の範囲を区切った全入力について性質を証明できる。境界処理・インデックス計算に使う。
 - Windows では cargo-fuzz・Kani が動かない。WSL か CI で実行する。

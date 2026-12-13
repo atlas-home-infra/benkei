@@ -30,7 +30,8 @@
       "path": "library/clarify-requirements/SKILL.md",
       "metadata": {
         "capability": [
-          "analyze"
+          "analyze",
+          "design"
         ],
         "domain": [
           "any"

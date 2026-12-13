@@ -2,7 +2,7 @@
 name: clarify-requirements
 description: 曖昧な要求や業務ルールを、コードで実装できる粒度の仕様に具体化する。論点を「確定」「要定義」「要データ」に分類し、既存ルールとの衝突を件数で検算して、業務側へ転送できる番号付きの質問一覧を作る。ルール・制約の追加や変更の依頼で、対象・境界・データの出どころ・優先順位が欠けているときに使う。実装はしない。指示から対象ファイルを特定するには translate、動作の決定は decide-logic を使う。
 metadata:
-  capability: analyze
+  capability: analyze,design
   domain: any
   technology: any
   phase: plan

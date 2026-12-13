@@ -13,6 +13,8 @@ metadata:
 
 [説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を検証する](../../shared/verify-outcome.md)。
 
+提示・投稿・保存する文章は、全文を [文章の規則](../../shared/writing-rules.md) で調べる。
+
 決まった判断と理由を記録する。判断そのものは変えず、未決の判断は design-*・decide-* に戻す。利用先に ADR の規約（置き場・節立て・状態・番号）があれば、この skill より優先する。
 
 ## 判断基準

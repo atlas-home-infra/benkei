@@ -17,6 +17,7 @@ Benkei の Skill Library（ネイティブに発見されない skill を含む�
 
   | 作業の中身 | capability |
   | --- | --- |
+  | 指示・影響範囲・作業候補を調べて整理する | analyze |
   | 何をどう作るかを決める（仕様・契約・ロジック・責務・配置・ネットワーク） | design |
   | 決まったものをコード・設定にする | implement |
   | 決まった内容を文書・Issue・PR に書く | write |

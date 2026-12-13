@@ -42,7 +42,7 @@ package.json・pyproject.toml・Cargo.toml・go.mod・Dockerfile の `FROM`・`.
 
 ### STEP 2.2: 脆弱性と固定を確かめる
 
-プロジェクトの監査コマンドがあれば使う。例は `npm audit`、`pip-audit`、`cargo audit`、`osv-scanner`。GitHub Actions はタグではなくコミット SHA で固定されているか、コンテナはダイジェストで固定されているかを見る。プロジェクトの方針に従う。
+プロジェクトの監査コマンドがあれば使う。例は `npm audit`、`pip-audit`、`cargo audit`、`osv-scanner`。GitHub Actions はタグではなくコミット SHA で固定されているか、コンテナはダイジェストで固定されているかを見る。固定の方法はプロジェクトの方針に従う。
 
 ### STEP 2.3: 更新の影響を確かめる
 

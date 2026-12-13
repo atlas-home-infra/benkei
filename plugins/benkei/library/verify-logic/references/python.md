@@ -8,7 +8,7 @@
 | 性質ベース | Hypothesis | `pytest` から実行 |
 | ミューテーション | mutmut | `mutmut run` の後 `mutmut results` |
 | 分岐カバレッジ | coverage.py | `coverage run --branch -m pytest` の後 `coverage report -m` |
-| ファジング。任意 | Atheris | 入力の解析処理に限る |
+| ファジング（任意） | Atheris | 入力の解析処理に限る |
 
 ## 性質ベーステストの書き方
 

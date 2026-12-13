@@ -1,6 +1,6 @@
 ---
 name: review-trust-boundary
-description: 公開ポート・リバースプロキシ・認証ゲートウェイ・本人情報ヘッダーやトークンの信頼性など、システムの信頼境界をレビューする。誰がどの経路で到達でき、どこで本人認証・認可しているかを洗い出し、迂回できる経路を評価する。境界の設計は design-trust-boundary、差分の一般的なレビューは review-changes を使う。
+description: 公開ポート・リバースプロキシ・認証ゲートウェイ・本人情報ヘッダーやトークンの信頼性など、システムの信頼境界をレビューする。誰がどの経路で到達でき、どこで本人認証・認可しているかを洗い出し、迂回できる経路を評価する。境界の設計は design-trust-boundary、差分の一般的なレビューは review-changes、インフラ定義の設定値の scan は scan-infrastructure を使う。
 metadata:
   capability: review
   domain: security,infrastructure,backend

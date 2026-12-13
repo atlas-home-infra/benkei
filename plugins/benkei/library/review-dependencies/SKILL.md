@@ -1,6 +1,6 @@
 ---
 name: review-dependencies
-description: 依存ライブラリ・ツール・ベースイメージ・GitHub Actions 等の追加や更新をレビューする。必要性、保守状況、ライセンス、既知の脆弱性、バージョン固定とロックファイル、破壊的変更の影響を評価する。差分の一般的なレビューは review-changes を使う。
+description: 依存ライブラリ・ツール・ベースイメージ・GitHub Actions 等の追加や更新をレビューする。必要性、保守状況、ライセンス、既知の脆弱性、バージョン固定とロックファイル、破壊的変更の影響を評価する。差分の一般的なレビューは review-changes、すでに取り込んでいる依存の既知脆弱性の scan は scan-dependency を使う。
 metadata:
   capability: review
   domain: security,software,infrastructure

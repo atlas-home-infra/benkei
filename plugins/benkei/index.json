@@ -500,7 +500,7 @@
     },
     {
       "name": "review-dependencies",
-      "description": "依存ライブラリ・ツール・ベースイメージ・GitHub Actions 等の追加や更新をレビューする。必要性、保守状況、ライセンス、既知の脆弱性、バージョン固定とロックファイル、破壊的変更の影響を評価する。差分の一般的なレビューは review-changes を使う。",
+      "description": "依存ライブラリ・ツール・ベースイメージ・GitHub Actions 等の追加や更新をレビューする。必要性、保守状況、ライセンス、既知の脆弱性、バージョン固定とロックファイル、破壊的変更の影響を評価する。差分の一般的なレビューは review-changes、すでに取り込んでいる依存の既知脆弱性の scan は scan-dependency を使う。",
       "path": "library/review-dependencies/SKILL.md",
       "metadata": {
         "capability": [
@@ -571,7 +571,7 @@
     },
     {
       "name": "review-trust-boundary",
-      "description": "公開ポート・リバースプロキシ・認証ゲートウェイ・本人情報ヘッダーやトークンの信頼性など、システムの信頼境界をレビューする。誰がどの経路で到達でき、どこで本人認証・認可しているかを洗い出し、迂回できる経路を評価する。境界の設計は design-trust-boundary、差分の一般的なレビューは review-changes を使う。",
+      "description": "公開ポート・リバースプロキシ・認証ゲートウェイ・本人情報ヘッダーやトークンの信頼性など、システムの信頼境界をレビューする。誰がどの経路で到達でき、どこで本人認証・認可しているかを洗い出し、迂回できる経路を評価する。境界の設計は design-trust-boundary、差分の一般的なレビューは review-changes、インフラ定義の設定値の scan は scan-infrastructure を使う。",
       "path": "library/review-trust-boundary/SKILL.md",
       "metadata": {
         "capability": [

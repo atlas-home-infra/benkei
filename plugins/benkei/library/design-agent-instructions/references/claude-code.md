@@ -21,6 +21,6 @@ paths:
 - `@path` はファイルを取り込む。相対パスは書いたファイルが基準で、最大 4 段。起動時の文脈量は減らない。
 - `AGENTS.md` を直接読むのは v2.1.277 以降で、既定では作業ディレクトリと上位に `CLAUDE.md`・`.claude/CLAUDE.md`・`CLAUDE.local.md` がない場合。両方のランタイムで同じ本文を使うなら、`CLAUDE.md` に `@AGENTS.md` を書く。
 - `CLAUDE.md` は 1 ファイル 200 行未満が目安。
-- 未検証: 一致するパスに新規ファイルを作るときに rule が読まれるか。文書は Write を挙げるが、新規作成への言及は未確認。
+- 未検証: 一致するパスに新規ファイルを作るときに rule が読まれるか。文書は Write を挙げるが、新規作成への言及は未検証。
 
 検証: 新しいセッションで `/context all` の Memory files を調べる。後から読まれるファイルは、対象を読んだ後に [InstructionsLoaded hook](https://code.claude.com/docs/en/hooks#instructionsloaded) の記録で調べる。

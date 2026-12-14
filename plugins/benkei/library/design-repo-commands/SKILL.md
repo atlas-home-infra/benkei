@@ -33,7 +33,7 @@ metadata:
 
 ### STEP 2.1: 名前を決める
 
-名前は `<resource>:<verb>` の形にする。対象を表す名詞と動詞を小文字の kebab-case で書く。[Google AIP の標準操作](../../shared/google-aip.md) を手がかりに、一覧・個別取得・作成・更新・削除には `list`・`get`・`create`・`update`・`delete` を使う。同じリソースには同じ動詞を使う。リポジトリ全体の操作は `repo:setup`・`repo:check` のように目的を表す動詞にする。
+名前は `<resource>:<verb>` の形を基本にする。対象を表す名詞と動詞を小文字の kebab-case で書く。[Google AIP の標準操作](../../shared/google-aip.md) を手がかりに、一覧・個別取得・作成・更新・削除には `list`・`get`・`create`・`update`・`delete` を使う。同じリソースには同じ動詞を使う。リポジトリ全体の操作は `repo:setup`・`repo:check` のように目的を表す動詞にする。
 
 ここで決めるのはツールに依存しない論理名である。Make の慣習に合わせた綴りへの変換は implement-repo-commands の `references/make.md` で行う。
 

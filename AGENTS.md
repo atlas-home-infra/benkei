@@ -2,9 +2,9 @@
 
 Claude Code・Codex 向けの DevOps 横断 Agent Toolkit。1 repo が Marketplace と Plugin（`plugins/benkei`）を兼ねる。
 
-## 構成と元のファイル
+## 構成と正本
 
-- `plugins/benkei/library/<skill>/`: skill の元になるファイル。編集はここで行う。
+- `plugins/benkei/library/<skill>/`: skill の正本。編集はここで行う。
 - `plugins/benkei/shared/`: 複数 skill が参照する共通文書。
 - `plugins/benkei/skills/route-skill/`: 手書きの router。
 - `plugins/benkei/skills/<skill>/`（route-skill 以外）と `plugins/benkei/index.json`: 生成物。手で編集しない。
@@ -39,7 +39,7 @@ Claude Code・Codex 向けの DevOps 横断 Agent Toolkit。1 repo が Marketpla
 | リリース PR | バージョンだけを上げる PR。通常の PR はバージョンを据え置く |
 | 配布 | `dist/claude`・`dist/codex` へ push すること |
 | GitHub の release | 配布の記録。配布ワークフローが、`plugin.json` の version で作る。tag `claude/vX.Y.Z`・`codex/vX.Y.Z` に対応する。「リリース」と書かない |
-| 元のファイル / 生成物 | 「構成と元のファイル」の区分 |
+| 正本 / 生成物 | 「構成と正本」の区分 |
 
 ## Git・GitHub
 

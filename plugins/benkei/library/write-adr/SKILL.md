@@ -45,7 +45,7 @@ metadata:
 
 ### STEP 2.1: ファイルを作る
 
-規約がなければ `docs/adr/<4 桁の連番>-<slug>.md` にし、状態は承認前が `Proposed`、承認後が `Accepted`。
+規約がなければ `docs/adr/<4 桁の連番>-<slug>.md` にし、状態は承認前を `Proposed`、承認後を `Accepted` にする。
 
 ```markdown
 # ADR-NNNN: <決定を 1 文で>

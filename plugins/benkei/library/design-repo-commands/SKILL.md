@@ -25,7 +25,7 @@ metadata:
 
 ### STEP 1.2: 利用者と操作を洗い出す
 
-操作を呼ぶのが人・CI・エージェントのどれかと、必要な操作を挙げる。操作はセットアップ、検査、リソースの一覧・更新のような単位。
+操作を呼ぶのが人・CI・エージェントのどれかと、必要な操作を挙げる。操作の単位は、セットアップ、検査、リソースの一覧・更新である。
 
 ## Phase 2: 操作を設計する
 
@@ -33,9 +33,9 @@ metadata:
 
 ### STEP 2.1: 名前を決める
 
-理想の形は `<resource>:<verb>`。対象を表す名詞と動詞を小文字の kebab-case で書く。[Google AIP の標準操作](../../shared/google-aip.md) を手がかりに、一覧・個別取得・作成・更新・削除には `list`・`get`・`create`・`update`・`delete` を使う。同じリソースには同じ動詞を使う。リポジトリ全体の操作は `repo:setup`・`repo:check` のように目的を表す動詞にする。
+名前は `<resource>:<verb>` の形にする。対象を表す名詞と動詞を小文字の kebab-case で書く。[Google AIP の標準操作](../../shared/google-aip.md) を手がかりに、一覧・個別取得・作成・更新・削除には `list`・`get`・`create`・`update`・`delete` を使う。同じリソースには同じ動詞を使う。リポジトリ全体の操作は `repo:setup`・`repo:check` のように目的を表す動詞にする。
 
-ここで決めるのはツールに依存しない論理名。Make の慣習に合わせた綴りへの変換は implement-repo-commands の `references/make.md` で行う。
+ここで決めるのはツールに依存しない論理名である。Make の慣習に合わせた綴りへの変換は implement-repo-commands の `references/make.md` で行う。
 
 ### STEP 2.2: 引数を決める
 

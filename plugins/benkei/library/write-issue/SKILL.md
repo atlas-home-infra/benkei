@@ -71,4 +71,4 @@ Issue の作成と本文更新だけをする。
 
 ### STEP 3.2: 投稿する
 
-作成は `gh issue create --title <title> --body-file <file>`、更新は `gh issue edit <n> --body-file <file>`。必要な設定を適用し、投稿後に番号・URL・本文を調べる。
+作成は `gh issue create --title <title> --body-file <file>`、更新は `gh issue edit <n> --body-file <file>` を実行する。必要な設定を適用し、投稿後に番号・URL・本文を調べる。

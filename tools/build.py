@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Benkei の生成処理。
 
-正本（library/ 配下の SKILL.md frontmatter）から次を生成する:
+元になるファイル（library/ 配下の SKILL.md frontmatter）から次を生成する:
   - <plugin_root>/index.json            route-skill の検索用 Manifest
   - <plugin_root>/skills/<name>/        benkei.config.json の expose に挙げた skill のコピー
 
@@ -256,7 +256,7 @@ def main() -> int:
 
     if args.check:
         if not index_path.exists() or index_path.read_text(encoding="utf-8") != index_text:
-            errors.append("index.json が正本とずれている。tools/build.py を実行してコミットする")
+            errors.append("index.json が元のファイルとずれている。tools/build.py を実行してコミットする")
         for name in sorted(present - expected):
             errors.append(f"skills/{name} は expose にない（生成物の取り残し）")
         for name in sorted(set(config["expose"]) & known):

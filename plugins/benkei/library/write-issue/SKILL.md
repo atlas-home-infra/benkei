@@ -13,7 +13,7 @@ metadata:
 
 [説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を検証する](../../shared/verify-outcome.md)。
 
-Issue の作成・本文更新だけを行う。
+Issue の作成と本文更新だけをする。
 
 [Issue・PR のリポジトリ設定と再実行の手順](../../shared/issue-pr-settings.md)に従う。
 
@@ -71,4 +71,4 @@ Issue の作成・本文更新だけを行う。
 
 ### STEP 3.2: 投稿する
 
-作成は `gh issue create --title <title> --body-file <file>`、更新は `gh issue edit <n> --body-file <file>`。必要な設定を適用し、投稿後に番号・URL・本文を調べる。
+作成は `gh issue create --title <title> --body-file <file>`、更新は `gh issue edit <n> --body-file <file>` を実行する。必要な設定を適用し、投稿後に番号・URL・本文を調べる。

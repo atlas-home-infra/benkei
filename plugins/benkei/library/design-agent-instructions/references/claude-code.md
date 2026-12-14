@@ -1,6 +1,6 @@
 # Claude Code の置き場
 
-公式文書 [How Claude remembers your project](https://code.claude.com/docs/en/memory) に基づく。2026-12 に参照した。実機での読み込みは未検証。版で動作が変わるため、下の検証手順で調べる。
+公式文書 [How Claude remembers your project](https://code.claude.com/docs/en/memory) に基づく。2026-12 に参照した。実機での読み込みは検証していない。版で動作が変わるため、下の検証手順で調べる。
 
 | 置き場 | 仕組み | 読み込まれる時点 |
 | --- | --- | --- |

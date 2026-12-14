@@ -13,7 +13,7 @@ metadata:
 
 [説明や記述の構造を決める](../../shared/structure-work.md)。報告前に [実行結果を検証する](../../shared/verify-outcome.md)。
 
-Issue の作成・本文更新だけを行う。
+Issue の作成と本文更新だけをする。
 
 [Issue・PR のリポジトリ設定と再実行の手順](../../shared/issue-pr-settings.md)に従う。
 

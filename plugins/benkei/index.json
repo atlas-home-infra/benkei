@@ -859,7 +859,7 @@
     },
     {
       "name": "write-docs",
-      "description": "リポジトリの構成・運用・データモデル・API の文書や図を作成・更新する。既存の配置・正本を調べ、必要な文書を選んで検証する。",
+      "description": "リポジトリの構成・運用・データモデル・API の文書や図を作成・更新する。既存の配置と元になるファイルを調べ、必要な文書を選んで検証する。",
       "path": "library/write-docs/SKILL.md",
       "metadata": {
         "capability": [

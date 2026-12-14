@@ -26,7 +26,7 @@ proptest! {
 ```
 
 - 見つかった反例は `proptest-regressions/` に保存される。コミットして再発を防ぐ。
-- 整数のオーバーフローは debug ビルドでしか panic しない。release の挙動が重要なら `checked_*`・`wrapping_*` の選択を確かめる。
+- 整数のオーバーフローは debug ビルドでしか panic せず、release では黙って wrap する。release の挙動が結果に影響するなら `checked_*`・`wrapping_*` の選択を確かめる。
 
 ## 注意
 

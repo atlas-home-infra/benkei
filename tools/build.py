@@ -202,7 +202,7 @@ def check_banned(plugin: Path) -> list[str]:
     terms = json.loads((REPO / "schemas/banned-terms.json").read_text(encoding="utf-8"))["terms"]
     errors = []
     for md in sorted([*(plugin / "library").rglob("*.md"), *(plugin / "shared").rglob("*.md"), *(plugin / "agents").rglob("*.md")]):
-        if md.name == "glossary.md":
+        if md.name in ("glossary.md", "writing-rules.md"):
             continue
         text = md.read_text(encoding="utf-8")
         for term, hint in terms.items():

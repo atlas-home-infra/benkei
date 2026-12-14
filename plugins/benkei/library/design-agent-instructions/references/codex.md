@@ -1,6 +1,6 @@
 # Codex の置き場
 
-公式文書 [Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) に基づく。2026-12 に参照した。実機での読み込みは未検証。
+公式文書 [Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) に基づく。2026-12 に参照した。実機での読み込みは検証していない。
 
 | 置き場 | 仕組み | 読み込まれる時点 |
 | --- | --- | --- |

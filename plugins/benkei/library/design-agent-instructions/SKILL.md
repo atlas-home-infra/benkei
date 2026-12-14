@@ -32,7 +32,7 @@ metadata:
 - 対象のパスの規約は「〜する」で書く。「〜しない」は、害が出る条件にだけ使う。構成の説明は README に置く。
 - 1 つの追記に複数の問いが混ざる場合は、問いごとに分けてから置き場を決める。
 
-対象のパスの規約と毎回読む規約の仕組みは、使うランタイムの資料を読む。[Claude Code](references/claude-code.md)、[Codex](references/codex.md)。
+対象のパスの規約と毎回読む規約の仕組みは、使うランタイムの資料を読む。Claude Code は [references/claude-code.md](references/claude-code.md)、Codex は [references/codex.md](references/codex.md) を読む。
 
 ## Phase 1: 現在の置き場を調べる
 

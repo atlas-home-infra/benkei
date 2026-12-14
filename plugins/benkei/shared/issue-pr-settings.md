@@ -6,7 +6,7 @@
 
 本文の節立ては、次の順で最初に見つかったものを使う。
 
-1. 利用先の skill が持つテンプレート。ランタイムの skill 一覧と、利用先の skill の置き場を調べる。置き場は Claude Code が `.claude/skills/`、Codex が `.agents/skills/`。
+1. 利用先の skill が持つテンプレート。ランタイムの skill 一覧と、利用先の skill の置き場を調べる。置き場は、Claude Code が `.claude/skills/`、Codex が `.agents/skills/` である。
 2. リポジトリのテンプレート
 3. 組織やアカウントの既定設定
 4. 各 skill の既定構成

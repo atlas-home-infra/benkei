@@ -38,10 +38,10 @@ IaC・ファイアウォール・セキュリティグループ・ルートテ�
 
 ### STEP 2.1: アドレスを検査する
 
-design-network の [check_cidr.py](../design-network/scripts/check_cidr.py) で、範囲内か、重複が無いか、接続先と重ならないかを調べる。
+design-network と同じ [check_cidr.py](../../shared/check_cidr.py) で、範囲内か、重複が無いか、接続先と重ならないかを調べる。
 
 ```bash
-python3 ../design-network/scripts/check_cidr.py --within <全体の範囲> <名前>=<CIDR> ... --peer <接続先>=<CIDR>
+python3 ../../shared/check_cidr.py --within <全体の範囲> <名前>=<CIDR> ... --peer <接続先>=<CIDR>
 ```
 
 ### STEP 2.2: 許可された通信をフロー表と照合する
@@ -66,7 +66,7 @@ python3 ../design-network/scripts/check_cidr.py --within <全体の範囲> <名�
 
 ### STEP 3.1: 指摘を書く
 
-[共通の基準](../../shared/review-severity.md)で書き、該当する通信・アドレスと設定の場所を添える。外部から管理経路に到達できる許可は赤にする。
+[共通の基準](../../shared/review-severity.md)で書き、該当する通信・アドレスと設定の場所を添える。外部から管理経路に到達できる許可は赤にする。判定は review-changes と同じ基準でする。
 
 ### STEP 3.2: 修正条件を示す
 

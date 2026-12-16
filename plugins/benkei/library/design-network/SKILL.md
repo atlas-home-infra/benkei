@@ -42,7 +42,7 @@ metadata:
 全体の範囲を決め、環境・セグメント・可用性ゾーンごとに割り当てる。検査する:
 
 ```bash
-python3 scripts/check_cidr.py --within 10.20.0.0/16 --reserve 5 \
+python3 ../../shared/check_cidr.py --within 10.20.0.0/16 --reserve 5 \
   public-a=10.20.0.0/24 app-a=10.20.10.0/24 db-a=10.20.20.0/24 \
   --peer vpn-home=192.168.1.0/24
 ```

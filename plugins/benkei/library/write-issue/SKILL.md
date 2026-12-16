@@ -65,7 +65,7 @@ Issue の作成と本文更新だけをする。
 
 ### STEP 3.1: 草案を提示する
 
-提示・投稿の前に、全文を [文章の規則](../../shared/writing-rules.md) で調べる。
+提示・投稿の前に、全文を [文章の規則](../../shared/writing-rules.md) で調べる。個人情報が含まれないかを review-personal-data で調べる。
 
 [投稿の承認](../../shared/issue-pr-settings.md#投稿の承認)に従う。承認を得る場合、Scope を持つ構成では先に Scope と Out of Scope の責務表だけを提示し、担当と配置先の承認を得てから草案を書く。草案を提示し、修正依頼があれば更新して再提示する。
 

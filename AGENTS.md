@@ -54,8 +54,9 @@ Claude Code・Codex 向けの DevOps 横断 Agent Toolkit。1 repo が Marketpla
 | 必須チェック | 対象 |
 | --- | --- |
 | `check` | 生成物とバージョン |
-| `scripts-cross-os (ubuntu-latest)`、`scripts-cross-os (windows-latest)`、`scripts-cross-os (macos-latest)` | OS ごとのスクリプト |
 | `install-claude`、`install-codex` | 両ランタイムのインストール |
+
+OS ごとのスクリプトの検査（`scripts-cross-os`）は、`main` への push 時だけ実行する。失敗すると配布が止まるので、修正 PR で直す。
 
 ## リリース
 

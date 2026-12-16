@@ -1,5 +1,6 @@
 """review-personal-data の scan_personal.py の CLI テスト。実行: python3 -m unittest discover -s tests"""
 import os
+import stat
 import subprocess
 import sys
 import tempfile
@@ -8,10 +9,17 @@ import zipfile
 
 SCRIPT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                       'plugins', 'benkei', 'library', 'review-personal-data', 'scripts', 'scan_personal.py')
+# 試験データは連結で組み立て、このリポジトリ自身を点検したときに検出されないようにする
 EMAIL = 'taro' + '@corp.test'
 OTHER = 'hanako' + '@corp.test'
-MY_NUMBER = '123456789018'   # 検査用数字が正しい
-CARD = '4111 1111 1111 1111'  # Luhn が正しい試験用の番号
+PHONE = '090-1234-' + '5678'
+PHONE_INTL = '+81-90-1234-' + '5678'
+POSTAL = '〒100-' + '0001'
+HOME = '/home/' + 'taro/'
+MY_NUMBER = '1234567890' + '18'   # 検査用数字が正しい
+CARD = '4111 1111 ' + '1111 1111'  # Luhn が正しい試験用の番号
+MY_NUMBER_R0 = '1000000000' + '80'  # 検算の余りが 0
+MY_NUMBER_R1 = '1000000000' + '30'  # 検算の余りが 1
 
 
 class ScanPersonalTest(unittest.TestCase):
@@ -26,21 +34,31 @@ class ScanPersonalTest(unittest.TestCase):
             f.write(text)
         return path
 
-    def run_scan(self, *args, stdin=None):
-        return subprocess.run([sys.executable, SCRIPT, *args], input=stdin, capture_output=True, text=True, encoding='utf-8')
+    def run_scan(self, *args, stdin=None, cwd=None):
+        return subprocess.run([sys.executable, SCRIPT, *args], input=stdin, capture_output=True, text=True, encoding='utf-8', cwd=cwd)
+
+    def run_stdin(self, data, *args):
+        return subprocess.run([sys.executable, SCRIPT, '--stdin', *args], input=data, capture_output=True)
+
+    def write_bytes(self, name, data):
+        path = os.path.join(self.root, name)
+        with open(path, 'wb') as f:
+            f.write(data)
+        return path
 
     def test_reports_place_and_kind_without_value(self):  # AC1・AC2
-        path = self.write('a.md', f'連絡先\n{EMAIL} / 090-1234-5678\n番号 {MY_NUMBER}\nカード {CARD}\n/home/taro/work\n〒100-0001\n')
+        path = self.write('a.md', f'連絡先\n{EMAIL} / {PHONE} / {PHONE_INTL}\n番号 {MY_NUMBER}\nカード {CARD}\n{HOME}work\n{POSTAL}\n')
         r = self.run_scan(self.root)
         self.assertEqual(r.returncode, 1)
         rel = path.replace(os.sep, '/')
+        self.assertEqual(r.stdout.count(':2: phone:'), 2)
         for line, kind in [(2, 'email'), (2, 'phone'), (3, 'my_number'), (4, 'card_number'), (5, 'home_path'), (6, 'postal_code')]:
             self.assertIn(f'{rel}:{line}: {kind}:', r.stdout)
-        for value in (EMAIL, '090-1234-5678', MY_NUMBER, CARD, '/home/taro/', '100-0001'):
+        for value in (EMAIL, PHONE, MY_NUMBER, CARD, HOME, POSTAL[1:]):
             self.assertNotIn(value, r.stdout)
 
     def test_invalid_check_digits_are_not_reported(self):
-        self.write('a.md', '123456789017\n4111111111111112\n<path d="4 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"/>\n')
+        self.write('a.md', '1234567890' + '17\n' + '4111111111' + '111112\n' + '<path d="4 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"/>\n')
         self.assertEqual(self.run_scan(self.root).stdout.strip(), '')
 
     def test_allowed_values_are_not_reported(self):  # AC3
@@ -72,6 +90,91 @@ class ScanPersonalTest(unittest.TestCase):
         unchecked = r.stdout.split('未検査:')[1]
         self.assertIn('img.png', unchecked)
         self.assertIn('b.xlsx', unchecked)
+
+
+    def test_my_number_remainder_boundaries(self):
+        r = self.run_scan(self.write('a.md', f'{MY_NUMBER_R0}\n{MY_NUMBER_R1}\n'))
+        self.assertEqual(r.stdout.count('my_number'), 2)
+
+    def test_false_positives_are_not_reported(self):
+        allow_case = 'Taro' + '@Example.ORG'
+        self.write('a.md', f'01-02-2024\nicon@2x.png\n' + 'git@gitlab.com:group/repo.git\n' + f'{allow_case}\n/home/<user>/work\n')
+        r = self.run_scan(self.root)
+        self.assertEqual((r.returncode, r.stdout.strip()), (0, ''))
+
+    def test_value_after_escape_keeps_escape(self):
+        r = self.run_stdin(('{"to": "x\\n' + EMAIL + '\\t"}\n').encode(), '--mask')
+        self.assertEqual(r.stdout.decode(), '{"to": "x\\nuser1' + '@example.com\\t"}\n')
+
+    def test_overlapping_kinds_are_masked_once(self):
+        path = self.write('a.md', f'tel {PHONE}' + '@corp.test\n')
+        r = self.run_scan(path, '--mask')
+        self.assertEqual(r.stdout.count(':1: '), 1)
+        with open(path, encoding='utf-8') as f:
+            self.assertEqual(f.read(), 'tel user1' + '@example.com\n')
+
+    def test_masked_values_of_every_kind_are_not_redetected(self):
+        path = self.write('a.md', f'{EMAIL} {PHONE} {POSTAL} {MY_NUMBER} {CARD} {HOME} C:\\Users\\' + 'taro\\\r\n')
+        self.assertEqual(len(self.run_scan(path, '--mask').stdout.splitlines()), 7)
+        with open(path, 'rb') as f:
+            self.assertTrue(f.read().endswith(b'\r\n'))
+        r = self.run_scan(path)
+        self.assertEqual((r.returncode, r.stdout.strip()), (0, ''))
+
+    def test_home_path_notations_share_placeholder(self):
+        r = self.run_stdin(('C:\\\\Users\\\\' + 'taro\\\\x C:\\Users\\' + 'taro\\x C:/Users/' + f'taro/x {HOME}x\n').encode(), '--mask')
+        self.assertEqual(r.stdout.decode(), 'C:\\\\Users\\\\<user1>\\\\x C:\\Users\\<user1>\\x C:/Users/<user1>/x /home/<user1>/x\n')
+
+    def test_stdin_report_and_exit_code(self):  # 投稿前に止める根拠
+        r = self.run_stdin(f'本文\n{EMAIL}\n'.encode())
+        self.assertEqual(r.returncode, 1)
+        self.assertIn('<stdin>:2: email:', r.stdout.decode())
+        self.assertEqual(self.run_stdin('本文\n'.encode()).returncode, 0)
+
+    def test_stdin_non_utf8(self):
+        data = f'{EMAIL} '.encode() + '氏名'.encode('shift_jis')
+        r = self.run_stdin(data)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn('未検査', r.stderr.decode())
+        self.assertEqual(self.run_stdin(data, '--mask').returncode, 2)
+
+    def test_unreadable_files_are_unchecked_and_scan_continues(self):
+        self.write_bytes('utf16.txt', EMAIL.encode('utf-16-le'))
+        self.write_bytes('sjis.txt', '氏名'.encode('shift_jis'))
+        self.write_bytes('broken.xlsx', b'not a zip')
+        self.write('ok.md', EMAIL + '\n')
+        r = self.run_scan(self.root, os.path.join(self.root, 'missing.md'))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn('ok.md:1: email:', r.stdout)
+        unchecked = r.stdout.split('未検査:')[1]
+        for name, reason in [('utf16.txt', 'UTF-16'), ('sjis.txt', 'UTF-8 以外'), ('broken.xlsx', '読めない形式'), ('missing.md', '存在しない')]:
+            self.assertRegex(unchecked, f'{name}（[^）]*{reason}')
+
+    def test_word_runs_split_inside_value(self):
+        with zipfile.ZipFile(os.path.join(self.root, 'a.docx'), 'w') as z:
+            z.writestr('word/document.xml', '<w:p><w:t>first</w:t></w:p><w:p><w:r><w:t>taro@</w:t></w:r><w:r><w:t>corp.test</w:t></w:r></w:p><w:p><w:t>next</w:t></w:p>')
+        r = self.run_scan(self.root)
+        self.assertIn('a.docx!word/document.xml:2: email: user1' + '@example.com', r.stdout)  # 段落の終わりで行を分ける
+
+    def test_report_uses_relative_paths(self):
+        self.write('a.md', EMAIL + '\n')
+        r = self.run_scan(self.root, cwd=self.root)
+        self.assertIn('a.md:1: email:', r.stdout)
+        self.assertNotIn(self.root.replace(os.sep, '/'), r.stdout)
+
+    @unittest.skipIf(hasattr(os, 'geteuid') and os.geteuid() == 0, 'root は読み取り専用のファイルにも書ける')
+    def test_unwritable_file_is_unchecked_on_mask(self):
+        path = self.write('a.md', EMAIL + '\n')
+        os.chmod(path, stat.S_IREAD)
+        self.addCleanup(os.chmod, path, stat.S_IREAD | stat.S_IWRITE)
+        r = self.run_scan(path, '--mask')
+        self.assertRegex(r.stdout.split('未検査:')[1], 'a.md（書き込めない')
+
+    def test_outside_git_without_paths_fails_with_message(self):
+        r = self.run_scan(cwd=self.root)
+        self.assertEqual(r.returncode, 2)
+        self.assertIn('PATH を指定する', r.stderr)
+        self.assertNotIn('Traceback', r.stderr)
 
 
 if __name__ == '__main__':

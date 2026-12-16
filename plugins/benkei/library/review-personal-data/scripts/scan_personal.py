@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
+import html
 import os
 import re
 import subprocess
@@ -30,6 +31,8 @@ OFFICE = {".docx", ".xlsx", ".pptx", ".odt", ".ods", ".odp"}
 FILE_SUFFIX = {"png", "jpg", "jpeg", "gif", "svg", "webp", "ico", "pdf", "css", "js"}
 # 段落・セルの終わりは改行、それ以外のタグは空文字にする。Word は 1 語を複数のタグに分けて保存する
 BLOCK_END = re.compile(r"</(?:w:p|a:p|text:p|si|c|row|w:tc|table:table-cell)>")
+# タブ・改行のタグは語の区切りなので空白にする
+BREAK = re.compile(r"<(?:w:tab|w:br|a:br|text:tab|text:line-break|text:s)\b[^>]*/>")
 TAG = re.compile(r"<[^>]+>")
 
 
@@ -58,8 +61,8 @@ def email_ok(s: str) -> bool:
 
 # 種類 -> (検出の正規表現, 値の検算, 仮の値の書式)
 KINDS = {
-    # エスケープ（\n・\t）の直後から始める。エスケープの文字を巻き込むと、置き換えでエスケープが壊れる
-    "email": (re.compile(r"(?:(?<=\\[nrtbf])|(?<![\\A-Za-z0-9._%+-]))[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"), email_ok, "user{n}@example.com"),
+    # 直前のエスケープ（\n・\uXXXX）は escape_length() で除く
+    "email": (re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"), email_ok, "user{n}@example.com"),
     "phone": (re.compile(r"(?<![\d-])(?:\+81[- ]?\d{1,4}[- ]?\d{1,4}[- ]?\d{4}|0\d{1,4}-\d{1,4}-\d{4}|0[789]0\d{8})(?![\d-])"), phone_ok, "000-0000-{n:04d}"),
     "postal_code": (re.compile(r"〒\s?\d{3}-\d{4}"), None, "〒000-{n:04d}"),
     "my_number": (re.compile(r"(?<!\d)\d{12}(?!\d)"), mynumber_ok, "00000000{n:04d}"),
@@ -71,15 +74,25 @@ KINDS = {
 PLACEHOLDER_ALLOW = [re.sub(r"\{n[^}]*\}", "*", fmt) for _, _, fmt in KINDS.values() if fmt]
 
 
+def escape_length(line: str, start: int) -> int:
+    """start の直前の \\ が奇数個なら、start から始まるエスケープの長さを返す。偶数個なら \\ 自体のエスケープなので 0。"""
+    backslashes = len(line[:start]) - len(line[:start].rstrip("\\"))
+    if backslashes % 2 == 0:
+        return 0
+    if re.match(r"u[0-9A-Fa-f]{4}", line[start:]):
+        return 5
+    return 1 if line[start:start + 1] in ("n", "r", "t", "b", "f") else 0
+
+
 class Scanner:
     def __init__(self, allow: list[str]):
         self.allow = [a.lower() for a in allow]
         self.numbers: dict[tuple[str, str], int] = {}
         self.counts: dict[str, int] = {}
 
-    def placeholder(self, kind: str, m: re.Match) -> str:
+    def placeholder(self, kind: str, value: str, m: re.Match) -> str:
         # home_path は表記（/・\・\\）が違っても、同じユーザー名なら同じ番号にする
-        key = (kind, m.group("uname") or m.group("wname")) if kind == "home_path" else (kind, m.group())
+        key = (kind, m.group("uname") or m.group("wname")) if kind == "home_path" else (kind, value)
         if key not in self.numbers:
             self.numbers[key] = self.counts[kind] = self.counts.get(kind, 0) + 1
         n = self.numbers[key]
@@ -88,27 +101,29 @@ class Scanner:
         head, sep = (m.group("whead"), m.group("sep")) if m.group("whead") else (m.group("head"), "/")
         return f"{head}<user{n}>{sep}"
 
-    def find(self, line: str) -> list[tuple[re.Match, str]]:
-        hits: list[tuple[re.Match, str]] = []
+    def find(self, line: str) -> list[tuple[int, int, str, str, re.Match]]:
+        """(開始, 終了, 種類, 値, 一致) の一覧を、開始の順に返す。"""
+        hits: list[tuple[int, int, str, str, re.Match]] = []
         for kind, (pattern, valid, _) in KINDS.items():
             for m in pattern.finditer(line):
-                value = m.group()
-                if valid and not valid(value):
+                start = m.start() + (escape_length(line, m.start()) if kind == "email" else 0)
+                value = line[start:m.end()]
+                if value.startswith("@") or (valid and not valid(value)):
                     continue
                 if any(fnmatch.fnmatchcase(value.lower(), a) for a in self.allow):
                     continue
-                if any(h.start() < m.end() and m.start() < h.end() for h, _ in hits):
+                if any(h[0] < m.end() and start < h[1] for h in hits):
                     continue  # 先に検出した種類と重なる範囲は数えない
-                hits.append((m, kind))
-        return sorted(hits, key=lambda h: h[0].start())
+                hits.append((start, m.end(), kind, value, m))
+        return sorted(hits, key=lambda h: h[0])
 
     def scan_text(self, text: str, where: str) -> tuple[list[str], str]:
         report, out = [], []
         for n, line in enumerate(text.split("\n"), 1):
             hits = self.find(line)
-            report += [f"{where}:{n}: {kind}: {self.placeholder(kind, m)}" for m, kind in hits]
-            for m, kind in reversed(hits):
-                line = line[: m.start()] + self.placeholder(kind, m) + line[m.end():]
+            report += [f"{where}:{n}: {kind}: {self.placeholder(kind, value, m)}" for _, _, kind, value, m in hits]
+            for start, end, kind, value, m in reversed(hits):
+                line = line[:start] + self.placeholder(kind, value, m) + line[end:]
             out.append(line)
         return report, "\n".join(out)
 
@@ -120,7 +135,7 @@ def tracked_files() -> list[Path]:
     except (OSError, subprocess.CalledProcessError):
         print("git の追跡ファイルを取得できない。git の作業ツリーで実行するか、PATH を指定する", file=sys.stderr)
         sys.exit(2)
-    return [root / p for p in out.decode("utf-8").split("\0") if p]
+    return [root / os.fsdecode(p) for p in out.split(b"\0") if p]
 
 
 def expand(paths: list[str]) -> list[Path]:
@@ -159,7 +174,8 @@ def scan_office(f: Path, scanner: Scanner, rel: str) -> tuple[list[str], str]:
             for name in z.namelist():
                 if name.endswith(".xml"):
                     xml = z.read(name).decode("utf-8", "replace")
-                    report += scanner.scan_text(TAG.sub("", BLOCK_END.sub("\n", xml)), f"{rel}!{name}")[0]
+                    text = html.unescape(TAG.sub("", BREAK.sub(" ", BLOCK_END.sub("\n", xml))))
+                    report += scanner.scan_text(text, f"{rel}!{name}")[0]
     except (OSError, zipfile.BadZipFile, RuntimeError) as e:  # RuntimeError: 暗号化された zip
         return report, f"読めない形式: {e}"
     return report, ""
@@ -176,7 +192,11 @@ def main(argv: list[str]) -> int:
 
     allow = DEFAULT_ALLOW + PLACEHOLDER_ALLOW + args.allow
     if args.allow_file:
-        allow += [x.strip() for x in Path(args.allow_file).read_text(encoding="utf-8").splitlines() if x.strip()]
+        try:
+            allow += [x.strip() for x in Path(args.allow_file).read_text(encoding="utf-8").splitlines() if x.strip()]
+        except (OSError, UnicodeDecodeError) as e:
+            print(f"除外ファイルを読めない: {e}", file=sys.stderr)
+            return 2
     scanner = Scanner(allow)
 
     if args.stdin:

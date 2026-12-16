@@ -97,14 +97,23 @@ class ScanPersonalTest(unittest.TestCase):
         self.assertEqual(r.stdout.count('my_number'), 2)
 
     def test_false_positives_are_not_reported(self):
-        allow_case = 'Taro' + '@Example.ORG'
-        self.write('a.md', f'01-02-2024\nicon@2x.png\n' + 'git@gitlab.com:group/repo.git\n' + f'{allow_case}\n/home/<user>/work\n')
-        r = self.run_scan(self.root)
-        self.assertEqual((r.returncode, r.stdout.strip()), (0, ''))
+        for text in ['01-02-2024', 'icon@2x.png', 'git' + '@gitlab.com:group/repo.git', 'Taro' + '@Example.ORG', '/home/<user>/work', 'x\\n' + '@corp.test', 'C:\\\\Users\\\\<user>\\\\']:
+            with self.subTest(text=text):
+                r = self.run_stdin(text.encode())
+                self.assertEqual((r.returncode, r.stdout), (0, b''))
 
     def test_value_after_escape_keeps_escape(self):
-        r = self.run_stdin(('{"to": "x\\n' + EMAIL + '\\t"}\n').encode(), '--mask')
-        self.assertEqual(r.stdout.decode(), '{"to": "x\\nuser1' + '@example.com\\t"}\n')
+        masked = 'user1' + '@example.com'
+        cases = [
+            ('x\\n' + EMAIL + '\\t', 'x\\n' + masked + '\\t'),             # JSON の \n・\t
+            ('\\u003c' + EMAIL + '\\u003e', '\\u003c' + masked + '\\u003e'),  # gh --json の < >
+            ('DOMAIN\\' + OTHER, 'DOMAIN\\' + masked),  # エスケープでない \。\t と読める綴りはエスケープとみなす
+            ('\\\\' + EMAIL, '\\\\' + masked),                             # \ 自体のエスケープ
+        ]
+        for text, expected in cases:
+            with self.subTest(text=text):
+                r = self.run_stdin(text.encode(), '--mask')
+                self.assertEqual((r.returncode, r.stdout.decode()), (1, expected))
 
     def test_overlapping_kinds_are_masked_once(self):
         path = self.write('a.md', f'tel {PHONE}' + '@corp.test\n')
@@ -169,6 +178,30 @@ class ScanPersonalTest(unittest.TestCase):
         self.addCleanup(os.chmod, path, stat.S_IREAD | stat.S_IWRITE)
         r = self.run_scan(path, '--mask')
         self.assertRegex(r.stdout.split('未検査:')[1], 'a.md（書き込めない')
+
+    def test_missing_allow_file_fails_with_message(self):
+        r = self.run_scan(self.write('a.md', 'x\n'), '--allow-file', os.path.join(self.root, 'none.txt'))
+        self.assertEqual(r.returncode, 2)
+        self.assertNotIn('Traceback', r.stderr)
+
+    def test_deleted_tracked_file_is_unchecked(self):
+        subprocess.run(['git', 'init', '-q'], cwd=self.root, check=True)
+        self.write('a.md', 'x\n')
+        self.write('b.md', EMAIL + '\n')
+        subprocess.run(['git', 'add', 'a.md', 'b.md'], cwd=self.root, check=True)
+        os.remove(os.path.join(self.root, 'a.md'))
+        r = self.run_scan(cwd=self.root)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn('b.md:1: email:', r.stdout)
+        self.assertIn('a.md（存在しない）', r.stdout.split('未検査:')[1])
+
+    def test_office_breaks_separate_values(self):
+        with zipfile.ZipFile(os.path.join(self.root, 'a.docx'), 'w') as z:
+            z.writestr('word/document.xml', '<w:p><w:t>tel</w:t><w:tab/><w:t>' + PHONE + '</w:t><w:br/><w:t>a&amp;' + EMAIL + '</w:t></w:p><w:p><w:t>hanako&#64;corp.test</w:t></w:p>')
+        r = self.run_scan(self.root)
+        self.assertIn(':1: phone:', r.stdout)
+        self.assertIn(':1: email: user1' + '@example.com', r.stdout)
+        self.assertIn(':2: email: user2' + '@example.com', r.stdout)  # 実体参照の @
 
     def test_outside_git_without_paths_fails_with_message(self):
         r = self.run_scan(cwd=self.root)

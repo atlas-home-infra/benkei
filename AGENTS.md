@@ -21,7 +21,7 @@ Claude Code・Codex 向けの DevOps 横断 Agent Toolkit。1 repo が Marketpla
 
 - 1 skill = 1 作業。目的・使う場面・コマンド・判断基準を書く。
 - 手順は `## Phase N` > `### STEP N.M` で構成し、各 Phase に完了条件を置く（`build.py --check` が検査する）。
-- プロジェクト固有のコマンド・パス・サービス名と、個人のアカウント・メールアドレス・ホームディレクトリのパスを書かない（後者は `build.py --check` が検出する）。「プロジェクトの検証コマンド（AGENTS.md・Makefile 等で調べる）」のように探し方を書く。
+- プロジェクト固有のコマンド・パス・サービス名と、個人のアカウント・メールアドレス・ホームディレクトリのパスを書かない（後者は `build.py --check` が検出する）。「プロジェクトの検証コマンド（AGENTS.md・Makefile 等で調べる）」のように探し方を書く。パスの例は `/home/<user>/`・`C:\Users\<user>\` のように `<>` のプレースホルダーで書く。エスケープした形（`C:\\Users\\<user>\\`）も同じにする。
 - script は skill 内（複数 skill で使うものは `shared/`）に置き、自己位置から相対でパスを解決する。Python 標準ライブラリだけで書き、Windows・macOS・Linux で動かす。
 - 境界・方針を決める design-* には、対応する review-*（例: design-trust-boundary と review-trust-boundary）を置く。review は design の境界表と照合する。
 - 用語は `plugins/benkei/shared/glossary.md` で 1 語 1 義にする。用語集は利用先にも適用されるので、このリポジトリだけの語は下の「このリポジトリの用語」に置く。多義語は `schemas/banned-terms.json` に追加し、`build.py --check` で検出する。

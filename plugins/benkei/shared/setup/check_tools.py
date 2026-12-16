@@ -44,10 +44,12 @@ TOOLS: dict[str, tuple[list[str], dict[str, list[str]]]] = {
     "mmdc": (["mmdc"], {}),
     "node": (["node"], {}),
     "cargo": (["cargo"], {"Windows": ["~/.cargo/bin/cargo.exe"], "Darwin": ["~/.cargo/bin/cargo"], "Linux": ["~/.cargo/bin/cargo"]}),
+    "go": (["go"], {}),
+    "dotnet": (["dotnet"], {}),
 }
 
 
-ANCHORS = {"ruff": "静的解析", "eslint": "静的解析", "elan": "lean", "lake": "lean", "java": "tla", "plantuml": "plantuml--dot--mmdc", "dot": "plantuml--dot--mmdc", "mmdc": "plantuml--dot--mmdc", "node": "node--cargo", "cargo": "node--cargo"}
+ANCHORS = {"ruff": "静的解析", "eslint": "静的解析", "elan": "lean", "lake": "lean", "java": "tla", "plantuml": "plantuml--dot--mmdc", "dot": "plantuml--dot--mmdc", "mmdc": "plantuml--dot--mmdc", "node": "言語の実行環境", "cargo": "言語の実行環境", "go": "言語の実行環境", "dotnet": "言語の実行環境"}
 
 
 def find_tla() -> str | None:

@@ -784,7 +784,7 @@
     },
     {
       "name": "verify-logic",
-      "description": "実装した計算ロジック・業務ルール・アルゴリズムの正しさを、言語ごとの道具で検証する。道具は型検査、性質ベーステスト、ミューテーションテスト、分岐カバレッジ、ファジング・モデル検査。Python・TypeScript・Rust に対応し、言語別の手順は references/ にある。既存テストを実行して証跡を残すだけなら verify-changes、数式の証明は verify-equation、状態遷移は verify-workflow を使う。",
+      "description": "実装した計算ロジック・業務ルール・アルゴリズムの正しさを、言語ごとの道具で検証する。道具は型検査、性質ベーステスト、ミューテーションテスト、分岐カバレッジ、ファジング・モデル検査。Python・TypeScript・Rust・Go・Java・C# に対応し、言語別の手順は references/ にある。既存テストを実行して証跡を残すだけなら verify-changes、数式の証明は verify-equation、状態遷移は verify-workflow を使う。",
       "path": "library/verify-logic/SKILL.md",
       "metadata": {
         "capability": [
@@ -797,7 +797,10 @@
         "technology": [
           "python",
           "typescript",
-          "rust"
+          "rust",
+          "go",
+          "java",
+          "csharp"
         ],
         "phase": [
           "code",

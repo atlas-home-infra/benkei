@@ -12,6 +12,13 @@ crate は `cargo add --dev` で、サブコマンドは `cargo install` で入�
 | ファジング。任意 | cargo-fuzz | `cargo +nightly fuzz run <target>`。Linux・macOS |
 | モデル検査。任意 | Kani | `cargo kani`。Linux・macOS |
 
+## 差分だけに実行する
+
+```bash
+git diff <base>...HEAD > git.diff
+cargo mutants --in-diff git.diff
+```
+
 ## 性質ベーステストの書き方
 
 ```rust

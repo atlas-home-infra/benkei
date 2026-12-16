@@ -10,6 +10,10 @@
 | 分岐カバレッジ | coverage.py | `coverage run --branch -m pytest` の後 `coverage report -m` |
 | ファジング（任意） | Atheris | 入力の解析処理に限る |
 
+## 差分だけに実行する
+
+mutmut は差分を指定する機能を持たない。変更したファイルを `git diff --name-only <base>...HEAD -- '*.py'` で求め、そのモジュール名で `mutmut run "<module>*"` のように絞る。
+
 ## 性質ベーステストの書き方
 
 ```python

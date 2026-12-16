@@ -5,6 +5,7 @@ index.json はこの script の位置から相対で解決する（Plugin のキ
 意味的な適用判断はエージェントが行う。ここでは過度に除外しない:
   - 属性が 'any' の skill、属性を持たない skill はその条件で除外しない
   - --query は除外せず、name / description への一致数で並べ替えるだけ
+  - 同じ一致数なら、指定した属性に 'any' ではなく値で一致した数が多い skill を先に出す
 
 例:
   python3 search.py --phase code --capability review
@@ -29,6 +30,10 @@ def matches(skill: dict, field: str, wanted: list[str]) -> bool:
     return bool(set(values) & set(wanted))
 
 
+def specific(skill: dict, wanted: dict[str, list[str]]) -> int:
+    return sum(bool(set(skill["metadata"].get(f) or []) & set(wanted[f])) for f in FILTERS)
+
+
 def score(skill: dict, terms: list[str]) -> int:
     text = f"{skill['name']} {skill['description']}".lower()
     return sum(t.lower() in text for t in terms)
@@ -47,7 +52,7 @@ def main() -> int:
     terms = args.query.split()
 
     hits = [s for s in index["skills"] if args.list or all(matches(s, f, wanted[f]) for f in FILTERS)]
-    hits.sort(key=lambda s: (-score(s, terms), s["name"]))
+    hits.sort(key=lambda s: (-score(s, terms), -specific(s, wanted), s["name"]))
     out = [
         {
             "name": s["name"],

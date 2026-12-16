@@ -9,6 +9,11 @@
 | ミューテーション | StrykerJS | `npx stryker run` |
 | 分岐カバレッジ | Vitest の v8・Jest の istanbul | `npx vitest run --coverage` |
 
+## 差分だけに実行する
+
+- 変更したファイルを `git diff --name-only <base>...HEAD -- '*.ts'` で求め、`npx stryker run --mutate <file1>,<file2>` に渡す。
+- 前回の結果との差分だけを実行するなら `npx stryker run --incremental`。結果は `reports/stryker-incremental.json` に保存されるので、CI ではこのファイルをキャッシュして次回に渡す。
+
 ## 性質ベーステストの書き方
 
 ```ts

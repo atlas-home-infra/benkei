@@ -1,6 +1,6 @@
 ---
 name: design-network
-description: ネットワークを設計する。通信の要件から、CIDR によるアドレス計画、セグメント分割、許可する通信の一覧であるフロー表、入口・出口、名前解決、拠点・VPN・クラウド間の接続、冗長化を決め、構成図と表にまとめる。クラウドの VPC、オンプレミス・自宅の LAN、コンテナ・Kubernetes のネットワークに使う。設定の実装は implement-infra、既存の公開経路の点検は review-trust-boundary を使う。
+description: ネットワークを設計する。通信の要件から、CIDR によるアドレス計画、セグメント分割、許可する通信の一覧であるフロー表、入口・出口、名前解決、拠点・VPN・クラウド間の接続、冗長化を決め、構成図と表にまとめる。クラウドの VPC、オンプレミス・自宅の LAN、コンテナ・Kubernetes のネットワークに使う。設定の実装は implement-infra、設定とフロー表の照合は review-network、既存の公開経路の点検は review-trust-boundary を使う。
 metadata:
   capability: design
   domain: infrastructure,security
@@ -75,6 +75,6 @@ write-docs の規約で draw.io を使って描く。セグメント・入口・
 
 ### STEP 3.2: 文書にする
 
-アドレス表、フロー表、決めた理由、残した単一障害点と未決事項を書く。実装は implement-infra、できあがった経路の点検は review-trust-boundary で行う。
+アドレス表、フロー表、決めた理由、残した単一障害点と未決事項を書く。実装は implement-infra、設定とフロー表の照合は review-network、公開経路の点検は review-trust-boundary で行う。
 
 複数の部品を拘束する判断は write-adr で記録する。

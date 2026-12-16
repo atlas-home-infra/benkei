@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 env:
@@ -20,6 +21,8 @@ jobs:
       - run: python3 tools/release.py version
 
   scripts-cross-os:
+    # OS ごとの差は main への push 時だけ調べる。macOS の実行環境の割り当て待ちで PR を止めない
+    if: github.event_name == 'push'
     strategy:
       fail-fast: false
       matrix:
@@ -39,7 +42,6 @@ jobs:
       - run: python plugins/benkei/skills/route-skill/scripts/search.py --list > /dev/null
       - run: python plugins/benkei/shared/setup/check_tools.py
       - run: python plugins/benkei/library/write-pr/scripts/pr_facts.py HEAD~1 > /dev/null
-        if: github.event_name == 'push'
 
   install-claude:
     runs-on: ubuntu-latest

@@ -198,4 +198,4 @@ scan-source、scan-dependency、scan-infrastructure が使う。対象の種類�
 
 Releases から実行ファイルを入れるときは、同じページのチェックサムで検証する。
 
-scanner は版を固定して入れる。配布元が乗っ取られた例として、trivy の v0.69.4 の実行ファイルと、Docker Hub の 0.69.5・0.69.6 のイメージには不正なコードが入っていた（[GHSA-69fq-xp46-6x23](https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23)）。新しい版は公開から 2 週間たち、勧告が出ていないものを選ぶ。
+scanner は版を固定して入れる。配布元が乗っ取られた例として、trivy の v0.69.4 の実行ファイルと、Docker Hub の 0.69.5・0.69.6 のイメージには不正なコードが入っていた（[GHSA-69fq-xp46-6x23](https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23)）。新しい版は公開から 2 週間たち、勧告が出ていないものを選ぶ。Releases から入れるときはファイル名に版を入れて取得し、`pipx install semgrep==<版>` のように版を指定する。パッケージ管理（winget・brew）で入れたときは、導入後に `<tool> --version` で版を記録し、更新するときは上の基準で版を選び直す。

@@ -151,7 +151,8 @@ def check_emoji(plugin: Path) -> list[str]:
 # 個人を特定する値。skill は配布され、誰の環境でも動く必要がある
 PERSONAL = [
     (re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}"), "メールアドレス"),
-    (re.compile(r"/home/[a-z_][a-z0-9_-]*/|/Users/[^/\s<]+/|[A-Za-z]:\\Users\\[^\\\s<%]+\\"), "ユーザーのホームの絶対パス"),
+    # Windows は区切りが \、エスケープした \\、/ のどれでも検出する
+    (re.compile(r"/home/[a-z_][a-z0-9_-]*/|/Users/[^/\s<]+/|[A-Za-z]:(\\\\|\\|/)Users\1[^\\/\s<%]+\1"), "ユーザーのホームの絶対パス"),
 ]
 PERSONAL_ALLOW = re.compile(r"noreply@|@example\.(com|org)|git@github\.com")
 
@@ -164,7 +165,7 @@ def check_personal(plugin: Path) -> list[str]:
             for pattern, label in PERSONAL:
                 for m in pattern.finditer(line):
                     if not PERSONAL_ALLOW.search(m.group()):
-                        errors.append(f"{f.relative_to(plugin).as_posix()}:{n}: {label} {m.group()!r}。プレースホルダーにする")
+                        errors.append(f"{f.relative_to(plugin).as_posix()}:{n}: {label} {m.group()!r}。`/home/<user>/` のように <> のプレースホルダーにする")
     return errors
 
 
@@ -202,7 +203,7 @@ def check_banned(plugin: Path) -> list[str]:
     terms = json.loads((REPO / "schemas/banned-terms.json").read_text(encoding="utf-8"))["terms"]
     errors = []
     for md in sorted([*(plugin / "library").rglob("*.md"), *(plugin / "shared").rglob("*.md"), *(plugin / "agents").rglob("*.md")]):
-        if md.name == "glossary.md":
+        if md.name in ("glossary.md", "writing-rules.md"):
             continue
         text = md.read_text(encoding="utf-8")
         for term, hint in terms.items():

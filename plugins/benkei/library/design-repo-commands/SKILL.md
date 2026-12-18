@@ -1,6 +1,6 @@
 ---
 name: design-repo-commands
-description: リポジトリの開発コマンド（セットアップ・検査・リソース操作）の入口を設計する。公開する操作、名前（リソース名:動詞）、引数、標準出力の契約、副作用と冪等性を、Taskfile・Makefile などのツールに依存せず決める。task・make の入口やセットアップコマンドを新しく決める、コマンド名を揃えるときに使う。定義の実装は implement-repo-commands を使う。
+description: リポジトリの開発コマンドの入口を設計する。公開する操作、リソース名:動詞の形の名前、引数、標準出力の契約、副作用と冪等性を、Taskfile・Makefile などのツールに依存せず決める。task・make の入口やセットアップコマンドを新しく決める、コマンド名を揃えるときに使う。定義の実装は implement-repo-commands を使う。
 metadata:
   capability: design
   domain: software,infrastructure
@@ -25,7 +25,7 @@ metadata:
 
 ### STEP 1.2: 利用者と操作を洗い出す
 
-操作を呼ぶのが人・CI・エージェントのどれかと、必要な操作（セットアップ、検査、リソースの一覧・更新など）を挙げる。
+操作を呼ぶのが人・CI・エージェントのどれかと、必要な操作を挙げる。操作の単位は、セットアップ、検査、リソースの一覧・更新である。
 
 ## Phase 2: 操作を設計する
 
@@ -33,13 +33,13 @@ metadata:
 
 ### STEP 2.1: 名前を決める
 
-理想の形は `<resource>:<verb>`。対象を表す名詞と動詞を小文字の kebab-case で書く。[Google AIP の標準操作](../../shared/google-aip.md) を手がかりに、一覧・個別取得・作成・更新・削除には `list`・`get`・`create`・`update`・`delete` を使う。同じリソースには同じ動詞を使う。リポジトリ全体の操作は `repo:setup`・`repo:check` のように目的を表す動詞にする。
+名前は `<resource>:<verb>` の形を基本にする。対象を表す名詞と動詞を小文字の kebab-case で書く。[Google AIP の標準操作](../../shared/google-aip.md) を手がかりに、一覧・個別取得・作成・更新・削除には `list`・`get`・`create`・`update`・`delete` を使う。同じリソースには同じ動詞を使う。リポジトリ全体の操作は `repo:setup`・`repo:check` のように目的を表す動詞にする。
 
-ここで決めるのはツールに依存しない論理名。Make の慣習に合わせた綴りへの変換は implement-repo-commands の `references/make.md` で行う。
+ここで決めるのはツールに依存しない論理名である。Make の慣習に合わせた綴りへの変換は implement-repo-commands の `references/make.md` で行う。
 
 ### STEP 2.2: 引数を決める
 
-同じ操作の絞り込み・件数・出力形式は `--status active`、`--limit 20`、`--format json` のような名前付きオプションにする。操作名は維持し、結果や副作用の意味が変わるときに操作を分ける。許容値と既定値は、処理本体（CLI）で検証し、ヘルプで調べられるようにする。
+同じ操作の絞り込み・件数・出力形式は `--status active`、`--limit 20`、`--format json` のような名前付きオプションにする。操作名は維持し、結果や副作用の意味が変わるときに操作を分ける。許容値と既定値は、CLI の処理本体で検証し、ヘルプで調べられるようにする。
 
 ### STEP 2.3: 出力と終了コードを決める
 
@@ -57,8 +57,8 @@ metadata:
 
 | 操作 | 引数 | 出力 | 副作用 | 冪等 |
 | --- | --- | --- | --- | --- |
-| `dataset:list` | `--status`、`--format` | JSON（標準出力） | なし | 自明 |
-| `repo:setup` | なし | 診断のみ（標準エラー出力） | 依存をインストール | 冪等 |
+| `dataset:list` | `--status`、`--format` | 標準出力に JSON | なし | 自明 |
+| `repo:setup` | なし | 標準エラー出力に診断だけ | 依存をインストール | 冪等 |
 
 既存の入口との対応と、移行が要る名前があれば併記する。
 

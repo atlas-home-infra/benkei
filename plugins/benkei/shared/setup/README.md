@@ -24,7 +24,7 @@ Windows では `python3` の代わりに `py -3` を使う。
 | [lean（elan・lake）](#lean) | verify-equation | Lean 4 で証明するとき |
 | [gitleaks / osv-scanner / semgrep / trivy](#セキュリティ-scanner) | scan-source、scan-dependency、scan-infrastructure | 対象の種類に合うものだけ |
 | [ruff / eslint](#静的解析) | implement-* | 分岐や入れ子を調べるとき |
-| [node / cargo](#node--cargo) | verify-logic | TypeScript・Rust を検証するとき |
+| [node / cargo / go / java / dotnet](#言語の実行環境) | verify-logic | TypeScript・Rust・Go・Java・C# を検証するとき |
 
 ## python
 
@@ -120,14 +120,17 @@ lake build
 
 エディタは VS Code の拡張「Lean 4」（`leanprover.lean4`）を使う。
 
-## node / cargo
+## 言語の実行環境
 
-verify-logic の言語別の道具（Hypothesis・fast-check・proptest 等）は、各プロジェクトの開発用依存として入れる。ここでは実行環境だけを入れる。
+verify-logic の言語別の道具（Hypothesis・fast-check・proptest）は、各プロジェクトの開発用依存として入れる。ここでは実行環境だけを入れる。
 
 | ツール | Windows | macOS | Linux |
 | --- | --- | --- | --- |
 | node（Node.js LTS） | `winget install OpenJS.NodeJS.LTS` | `brew install node` | [公式の手順](https://nodejs.org/en/download/package-manager) または nvm |
 | cargo（Rust） | `winget install Rustlang.Rustup` | `curl https://sh.rustup.rs -sSf \| sh` | 同左 |
+| go | `winget install GoLang.Go` | `brew install go` | [公式の手順](https://go.dev/doc/install) |
+| java（JDK） | [tla](#tla) の Java と同じ | 同左 | 同左 |
+| dotnet（.NET SDK） | `winget install Microsoft.DotNet.SDK.8` | `brew install --cask dotnet-sdk` | [公式の手順](https://learn.microsoft.com/dotnet/core/install/linux) |
 
 nightly が必要な道具（Miri・cargo-fuzz）は `rustup toolchain install nightly --component miri` で入れる。
 

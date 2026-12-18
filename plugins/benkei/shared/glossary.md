@@ -22,5 +22,10 @@
 | 担当 | ある振る舞いを持つ部品 | |
 | 責務境界 | 部品ごとに担当する範囲と、部品どうしが接する面 | |
 | 信頼境界 | 信頼の度合いが変わる面。本人認証・認可・入力検証を置く位置 | |
+| 層（scan） | scan で調べる対象の区分。source・dependency・infrastructure | |
+| 観点（scan） | 層の中で調べる問い 1 つ | |
+| 検出結果 | scan で見つかった、問題の候補 1 件。scanner の出力と、調査 agent が読んで見つけたものを含む | 判定前のもの。判定して確定したものは「指摘」 |
+| scanner | 検査用の外部ツール（gitleaks・semgrep・osv-scanner・trivy） | |
+| 調査 agent・判定 agent | scan で、観点ごとに問題を探す security-scan-investigator と、検出結果を判定する security-scan-reviewer | |
 | Scope / Out of Scope | 今回変更する振る舞いと担当 / 今回触らないものと、それを担当する部品 | |
 | `benkei:<名前>` | 他プラグインの同名の skill と区別するときの skill の呼び方 | |

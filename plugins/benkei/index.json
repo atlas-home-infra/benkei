@@ -548,7 +548,7 @@
     },
     {
       "name": "review-dependencies",
-      "description": "依存ライブラリ・ツール・ベースイメージ・GitHub Actions 等の追加や更新をレビューする。必要性、保守状況、ライセンス、既知の脆弱性、バージョン固定とロックファイル、破壊的変更の影響を評価する。差分の一般的なレビューは review-changes を使う。",
+      "description": "依存ライブラリ・ツール・ベースイメージ・GitHub Actions 等の追加や更新をレビューする。必要性、保守状況、ライセンス、既知の脆弱性、バージョン固定とロックファイル、破壊的変更の影響を評価する。差分の一般的なレビューは review-changes、すでに取り込んでいる依存の既知脆弱性の scan は scan-dependency を使う。",
       "path": "library/review-dependencies/SKILL.md",
       "metadata": {
         "capability": [
@@ -671,7 +671,7 @@
     },
     {
       "name": "review-trust-boundary",
-      "description": "公開ポート・リバースプロキシ・認証ゲートウェイ・本人情報ヘッダーやトークンの信頼性など、システムの信頼境界をレビューする。誰がどの経路で到達でき、どこで本人認証・認可しているかを洗い出し、迂回できる経路を評価する。境界の設計は design-trust-boundary、差分の一般的なレビューは review-changes を使う。",
+      "description": "公開ポート・リバースプロキシ・認証ゲートウェイ・本人情報ヘッダーやトークンの信頼性など、システムの信頼境界をレビューする。誰がどの経路で到達でき、どこで本人認証・認可しているかを洗い出し、迂回できる経路を評価する。境界の設計は design-trust-boundary、差分の一般的なレビューは review-changes、インフラ定義の設定値の scan は scan-infrastructure を使う。",
       "path": "library/review-trust-boundary/SKILL.md",
       "metadata": {
         "capability": [
@@ -712,6 +712,82 @@
         ],
         "phase": [
           "deploy"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "scan-dependency",
+      "description": "取り込んでいる依存のセキュリティスキャン。ロックファイルの既知脆弱性を scanner で調べ、脆弱な機能を実際に使っているかを読んで判定する。依存の追加・更新の差分は review-dependencies、自分たちのコードは scan-source を使う。",
+      "path": "library/scan-dependency/SKILL.md",
+      "metadata": {
+        "capability": [
+          "review"
+        ],
+        "domain": [
+          "security",
+          "software"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code",
+          "build",
+          "release"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "scan-infrastructure",
+      "description": "インフラの定義（Terraform・Kubernetes・Dockerfile・クラウド設定ファイル）をセキュリティスキャンする。設定ミスを scanner で調べ、公開範囲・権限・暗号化を読んで判定する。動いている環境の検査は対象にしない。信頼境界は review-trust-boundary、自分たちのコードは scan-source を使う。",
+      "path": "library/scan-infrastructure/SKILL.md",
+      "metadata": {
+        "capability": [
+          "review"
+        ],
+        "domain": [
+          "security",
+          "infrastructure"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code",
+          "build",
+          "deploy"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "scan-source",
+      "description": "自分たちが書いたコードをセキュリティスキャンする。secret と SAST の scanner に加え、SQL・コマンドインジェクション、プロンプトインジェクション、認可の欠落などの論理上の問題を読んで調べる。依存は scan-dependency、インフラ定義は scan-infrastructure、公開経路の境界は review-trust-boundary を使う。",
+      "path": "library/scan-source/SKILL.md",
+      "metadata": {
+        "capability": [
+          "review"
+        ],
+        "domain": [
+          "security",
+          "software",
+          "backend"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code",
+          "build",
+          "release"
         ],
         "visibility": [
           "public"

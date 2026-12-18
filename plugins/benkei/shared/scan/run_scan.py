@@ -70,30 +70,40 @@ def finding(layer: str, aspect: str, tool: str, rule: str, file: str, line, seve
          severity=severity, message=message, **extra)
 
 
+def rel(path: str, root: Path) -> str:
+    """scanner によって絶対パスと root からの相対パスが混ざるので、root からの相対パスにそろえる。"""
+    return os.path.relpath(path, root) if os.path.isabs(path) else os.path.normpath(path)
+
+
 def mask(value: str) -> str:
     return "****" + value[-4:] if len(value) >= 20 else "****"
 
 
 def scan_source(root: Path, tmp: Path) -> None:
-    out = tmp / "gitleaks.json"
-    for f in execute("source", "secret", "gitleaks",
-                     ["detect", "--source", str(root), "--report-format", "json", "--report-path", str(out), "--no-banner"],
-                     out, (0, 1)) or []:
-        finding("source", "secret", "gitleaks", f["RuleID"], f["File"], f["StartLine"],
-                commit=(f.get("Commit") or "")[:8], secret=mask(f.get("Secret", "")))
+    # dir は作業ツリー（未コミットを含む）、git はコミット済みの履歴を見る。
+    modes = [("dir", "作業ツリー")] + ([("git", "履歴")] if (root / ".git").exists() else [])
+    for mode, aspect in modes:
+        out = tmp / f"gitleaks-{mode}.json"
+        for f in execute("source", f"secret（{aspect}）", "gitleaks",
+                         [mode, "--report-format", "json", "--report-path", str(out), "--no-banner", str(root)],
+                         out, (0, 1)) or []:
+            finding("source", f"secret（{aspect}）", "gitleaks", f["RuleID"], rel(f["File"], root), f["StartLine"],
+                    commit=(f.get("Commit") or "")[:8], secret=mask(f.get("Secret", "")))
     out = tmp / "semgrep.json"
     data = execute("source", "SAST", "semgrep",
                    ["scan", "--metrics=off", "--config", "p/default", "--json", "--output", str(out), "--quiet", str(root)],
                    out, (0, 1), {"SEMGREP_SEND_METRICS": "off", "SEMGREP_ENABLE_VERSION_CHECK": "0"},
+                   note="規則を Semgrep の registry から取得した。コードは送っていない",
                    partial=lambda d: f"解析エラー {len(d['errors'])} 件" if d.get("errors") else "")
     for r in (data or {}).get("results", []):
-        finding("source", "SAST", "semgrep", r["check_id"], os.path.relpath(r["path"], root), r["start"]["line"],
+        finding("source", "SAST", "semgrep", r["check_id"], rel(r["path"], root), r["start"]["line"],
                 r["extra"].get("severity", ""))
 
 
-def fixed_version(vuln: dict) -> str:
-    events = [e for a in vuln.get("affected", []) for r in a.get("ranges", []) for e in r.get("events", [])]
-    return next((e["fixed"] for e in events if "fixed" in e), "")
+def fixed_versions(vulns: list[dict]) -> str:
+    """修正版をすべて返す。系列ごとに修正版が違うので、どれに上げるかは判定 agent が選ぶ。"""
+    return ",".join(dict.fromkeys(e["fixed"] for v in vulns for a in v.get("affected", [])
+                                  for r in a.get("ranges", []) for e in r.get("events", []) if "fixed" in e))
 
 
 def scan_dependency(root: Path, tmp: Path, offline: bool) -> None:
@@ -101,14 +111,18 @@ def scan_dependency(root: Path, tmp: Path, offline: bool) -> None:
         return emit(type="status", layer="dependency", aspect="既知脆弱性", tool="osv-scanner", state="未実行", reason="ロックファイルがない")
     out = tmp / "osv.json"
     data = execute("dependency", "既知脆弱性", "osv-scanner",
-                   ["scan", "source", "-r", str(root), "--format", "json", "--output", str(out), *(["--offline"] if offline else [])],
-                   out, (0, 1), note="" if offline else "パッケージ名と版を OSV の API へ送った")
+                   ["scan", "source", "-r", str(root), "--format", "json", "--output", str(out), *(["--offline", "--download-offline-databases"] if offline else [])],
+                   out, (0, 1), note="脆弱性のデータベース全体を取得して照合した。ロックファイルにない推移的依存は調べていない"
+                   if offline else "パッケージ名と版を OSV の API へ送った")
+    # 同じ脆弱性の別名（CVE・GHSA・PYSEC）は groups で 1 件にまとめる。
     for res in (data or {}).get("results", []):
         for pkg in res.get("packages", []):
-            for v in pkg.get("vulnerabilities", []):
-                finding("dependency", "既知脆弱性", "osv-scanner", v["id"], os.path.relpath(res["source"]["path"], root), None,
-                        (v.get("database_specific") or {}).get("severity", ""),
-                        package=pkg["package"]["name"], version=pkg["package"].get("version", ""), fixed=fixed_version(v))
+            vulns = {v["id"]: v for v in pkg.get("vulnerabilities", [])}
+            for g in pkg.get("groups") or [{"ids": [i]} for i in vulns]:
+                ids = g["ids"]
+                finding("dependency", "既知脆弱性", "osv-scanner", ",".join(ids), rel(res["source"]["path"], root), None,
+                        g.get("max_severity", ""), package=pkg["package"]["name"], version=pkg["package"].get("version", ""),
+                        fixed=fixed_versions([vulns[i] for i in ids if i in vulns]))
 
 
 def scan_infrastructure(root: Path, tmp: Path) -> None:

@@ -49,7 +49,7 @@ skill の観点表で「調査 agent が読む」層は、観点ごとに調査 
 ```text
 担当する層: <source | infrastructure>
 担当する観点: <観点名>
-調べる範囲: <パス。リポジトリ全体なら「リポジトリ全体」>
+調べる範囲: <STEP 1.1 で決めた範囲の絶対パス>
 見ること: <skill の観点表の「探す箇所」と「見ること」>
 agent 定義の絶対パス: <security-scan-investigator.md の絶対パス>
 ```
@@ -68,6 +68,7 @@ agent 定義の絶対パス: <security-scan-investigator.md の絶対パス>
 検出結果: <finding の行。1 件 1 行の JSON>
 見ること: <skill の観点表の「見ること」>
 調べた入口の一覧: <調査 agent が返した一覧。scanner の検出結果だけなら「なし」>
+調べる範囲: <STEP 1.1 で決めた範囲の絶対パス>
 対象の版: <STEP 1.1 で決めた版>
 agent 定義の絶対パス: <security-scan-reviewer.md の絶対パス>
 ```
@@ -84,7 +85,7 @@ agent 定義の絶対パス: <security-scan-reviewer.md の絶対パス>
 ## 実行状況
 | 層 | 観点・scanner | 状況 | 理由 |
 | --- | --- | --- | --- |
-| source | secret・gitleaks | 実行済 | |
+| source | secret（履歴）・gitleaks | 実行済 | |
 | source | 認可 | 一部 | docs/ を読めなかった |
 
 ## 指摘

@@ -197,3 +197,5 @@ scan-source、scan-dependency、scan-infrastructure が使う。対象の種類�
 | trivy | IaC・コンテナ設定 | `winget install AquaSecurity.Trivy` | `brew install trivy` | [公式の手順](https://trivy.dev/latest/getting-started/installation/) |
 
 Releases から実行ファイルを入れるときは、同じページのチェックサムで検証する。
+
+scanner は版を固定して入れる。配布元が乗っ取られた例として、trivy の v0.69.4 の実行ファイルと、Docker Hub の 0.69.5・0.69.6 のイメージには不正なコードが入っていた（[GHSA-69fq-xp46-6x23](https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23)）。新しい版は公開から 2 週間たち、勧告が出ていないものを選ぶ。

@@ -46,6 +46,7 @@ Claude Code・Codex 向けの DevOps 横断 Agent Toolkit。1 repo が Marketpla
 - 作業は `main` から分けたブランチで行い、PR を経由して `main` に取り込む。
 - ブランチ: `(feat|fix|docs|refactor|ci|chore)/<issue番号>-<slug>`
 - PR 本文は write-pr skill と `.github/pull_request_template.md` に従う。
+- ワークフローの action は commit SHA で固定し、行末に版を書く（`actions/checkout@<40 桁の SHA> # v4.4.0`）。tag は書き換えられるため。更新は Dependabot の PR で行う。`build.py --check` が tag の指定を検出する。
 
 ### main のブランチ保護
 

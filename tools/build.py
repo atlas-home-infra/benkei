@@ -212,6 +212,20 @@ def check_banned(plugin: Path) -> list[str]:
     return errors
 
 
+USES = re.compile(r"^\s*(?:-\s*)?uses:\s*([^\s#]+)")
+
+
+def check_actions(workflows: Path) -> list[str]:
+    """GitHub Actions の action は commit SHA、docker:// のイメージは digest で指定する。tag は書き換えられるため。"""
+    errors = []
+    for f in sorted(workflows.glob("*.y*ml")):
+        for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            m = USES.match(line)
+            if m and not m.group(1).startswith("./") and not re.search(r"@([0-9a-f]{40}|sha256:[0-9a-f]{64})$", m.group(1)):
+                errors.append(f".github/workflows/{f.name}:{n}: {m.group(1)} を commit SHA で固定する（例: owner/repo@<40 桁の SHA> # vX.Y.Z）")
+    return errors
+
+
 def dirs_equal(a: Path, b: Path) -> bool:
     cmp = filecmp.dircmp(a, b)
     if cmp.left_only or cmp.right_only or cmp.funny_files:
@@ -272,7 +286,7 @@ def main() -> int:
             shutil.copytree(library / name, skills_dir / name)
 
     if not errors:
-        errors += check_links(plugin) + check_emoji(plugin) + check_banned(plugin) + check_personal(plugin) + check_structure(plugin)
+        errors += check_links(plugin) + check_emoji(plugin) + check_banned(plugin) + check_personal(plugin) + check_structure(plugin) + check_actions(REPO / ".github" / "workflows")
     for e in errors:
         print(f"error: {e}", file=sys.stderr)
     if errors:

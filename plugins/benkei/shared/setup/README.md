@@ -22,6 +22,7 @@ Windows では `python3` の代わりに `py -3` を使う。
 | [plantuml / dot / mmdc](#plantuml--dot--mmdc) | write-docs | 既存の図がその形式のとき |
 | [tla（java + tla2tools.jar）](#tla) | verify-workflow | TLA+ で検証するとき |
 | [lean（elan・lake）](#lean) | verify-equation | Lean 4 で証明するとき |
+| [gitleaks / osv-scanner / semgrep / trivy](#セキュリティ-scanner) | scan-source、scan-dependency、scan-infrastructure | 対象の種類に合うものだけ |
 | [ruff / eslint](#静的解析) | implement-* | 分岐や入れ子を調べるとき |
 | [node / cargo / go / java / dotnet](#言語の実行環境) | verify-logic | TypeScript・Rust・Go・Java・C# を検証するとき |
 
@@ -183,3 +184,18 @@ GNU Make を導入する。Windows には標準で入っていないため、Mak
 - Ruff は Windows・macOS・Linux 共通で、uv 管理のプロジェクトなら `uv add --dev ruff` で導入できる。一時的な実行は [Ruff の導入手順](https://docs.astral.sh/ruff/installation/) にある `uvx ruff` を使える。
 - ESLint は Windows・macOS・Linux 共通で、pnpm 管理のプロジェクトなら `pnpm add -D eslint` で導入できる。TypeScript 用の設定は [typescript-eslint の手順](https://typescript-eslint.io/getting-started/) を参照する。Windows で実行例の規則指定を PowerShell 以外のシェルに渡す場合は、そのシェルの引用符に合わせる。
 - `check_tools.py ruff eslint` は PATH と、ESLint は作業ディレクトリの `node_modules/.bin` も調べる。uv の仮想環境に入れた Ruff は `uv run ruff --version` で調べる。
+
+## セキュリティ scanner
+
+scan-source、scan-dependency、scan-infrastructure が使う。対象の種類に合うものだけ入れる。
+
+| ツール | 対象 | Windows | macOS | Linux |
+| --- | --- | --- | --- | --- |
+| gitleaks | secret | `winget install Gitleaks.Gitleaks` | `brew install gitleaks` | `brew install gitleaks`（Homebrew）、または [Releases](https://github.com/gitleaks/gitleaks/releases) の実行ファイル |
+| osv-scanner | 依存 | `winget install Google.OSVScanner` | `brew install osv-scanner` | `brew install osv-scanner`（Homebrew）、または [Releases](https://github.com/google/osv-scanner/releases) の実行ファイル |
+| semgrep | SAST | `pipx install semgrep` | `brew install semgrep` | `pipx install semgrep` |
+| trivy | IaC・コンテナ設定 | `winget install AquaSecurity.Trivy` | `brew install trivy` | [公式の手順](https://trivy.dev/latest/getting-started/installation/) |
+
+Releases から実行ファイルを入れるときは、同じページのチェックサムで検証する。
+
+scanner は版を固定して入れる。配布元が乗っ取られた例として、trivy の v0.69.4 の実行ファイルと、Docker Hub の 0.69.5・0.69.6 のイメージには不正なコードが入っていた（[GHSA-69fq-xp46-6x23](https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23)）。新しい版は公開から 2 週間たち、勧告が出ていないものを選ぶ。Releases から入れるときはファイル名に版を入れて取得し、`pipx install semgrep==<版>` のように版を指定する。パッケージ管理（winget・brew）で入れたときは、導入後に `<tool> --version` で版を記録し、更新するときは上の基準で版を選び直す。

@@ -1,0 +1,9 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # 公開から日が浅い版は取り込まない（乗っ取られた版を避ける）
+    cooldown:
+      default-days: 14

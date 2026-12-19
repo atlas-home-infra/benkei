@@ -28,11 +28,11 @@ Windows では `python3` の代わりに `py -3` を使う。
 
 ## python
 
-Python 3.10 以上。benkei の script は標準ライブラリだけで動く。
+Python 3.11 以上。benkei の script は標準ライブラリだけで動く。
 
 | OS | 導入 |
 | --- | --- |
-| Windows | `winget install Python.Python.3.12` |
+| Windows | `winget install Python.Python.3.15` |
 | macOS | `brew install python` |
 | Linux | `sudo apt install python3`（各ディストリのパッケージ管理） |
 

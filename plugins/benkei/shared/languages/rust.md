@@ -6,7 +6,7 @@
 
 `Cargo.toml`（workspace・features）、`rust-toolchain.toml`、`clippy.toml`、CI の features の組み合わせ。
 
-設定がない場合の最小の検査: `cargo fmt --check`、`cargo clippy --all-targets`、`cargo test`。
+設定がない場合の最小の検査: `cargo fmt --check`、`cargo clippy --all-targets -- -D warnings`、`cargo test`。
 
 ## 間違えやすい点
 

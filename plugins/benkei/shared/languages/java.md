@@ -6,7 +6,7 @@
 
 `pom.xml`、`build.gradle(.kts)`、wrapper（`mvnw`・`gradlew`）、対象の版の指定。wrapper があれば使う。
 
-設定がない場合の最小の検査: `./mvnw verify` または `./gradlew check`。
+設定がない場合の最小の検査: `./mvnw verify` または `./gradlew check`（Windows は `mvnw.cmd`・`gradlew.bat`）。wrapper がなければ `mvn verify`・`gradle check`。`verify` は統合テストも実行し、外部の資源に接続することがある。
 
 ## 間違えやすい点
 

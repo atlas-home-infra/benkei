@@ -1,12 +1,12 @@
 # Python
 
-プロジェクトの規約と設定を優先する。実行環境は[導入手順](../setup/README.md#言語の実行環境)を参照する。
+プロジェクトの規約と設定を優先する。実行環境は[導入手順](../setup/README.md#python)を参照する。
 
 ## 検証コマンドの探し方
 
-`pyproject.toml`（`[tool.*]`・依存グループ）、`tox.ini`、`noxfile.py`、`setup.cfg`。ロックファイル（`uv.lock`・`poetry.lock`）に合う道具で実行する。対応する最低版は `requires-python` で調べる。
+`pyproject.toml`（`[tool.*]`・依存グループ）、`pytest.ini`、`tox.ini`、`noxfile.py`、`setup.cfg`。ロックファイル（`uv.lock`・`poetry.lock`）に合う道具で実行する。対応する最低版は `requires-python` で調べる。
 
-設定がない場合の最小の検査: `python -m compileall` と `python -m unittest`。Windows では `py -3`。
+設定がない場合の最小の検査: `python3 -m compileall -q <ソースのディレクトリ>` と `python3 -m unittest`（Windows は `py -3`）。テストの実行件数を調べる。`unittest` は pytest 形式の関数テストを拾わず、src レイアウトでは import の設定が要る。
 
 ## 間違えやすい点
 

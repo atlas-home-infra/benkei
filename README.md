@@ -29,4 +29,5 @@ python3 plugins/benkei/skills/route-skill/scripts/search.py --list
 
 - [外部ツールの導入](plugins/benkei/shared/setup/README.md)
 - [独立レビューの依頼方法](plugins/benkei/shared/independent-review.md)
+- [サブエージェントの分担](plugins/benkei/shared/delegation.md)
 - [正本・生成・リリースの規約](AGENTS.md)

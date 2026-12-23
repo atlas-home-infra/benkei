@@ -1,6 +1,6 @@
 ---
 name: review-trust-boundary
-description: 公開ポート・リバースプロキシ・認証ゲートウェイ・本人情報ヘッダーやトークンの信頼性など、システムの信頼境界をレビューする。誰がどの経路で到達でき、どこで本人認証・認可しているかを洗い出し、迂回できる経路を評価する。境界の設計は design-trust-boundary、差分の一般的なレビューは review-changes を使う。
+description: 公開ポート・リバースプロキシ・認証ゲートウェイ・本人情報ヘッダーやトークンの信頼性など、システムの信頼境界をレビューする。誰がどの経路で到達でき、どこで本人認証・認可しているかを洗い出し、迂回できる経路を評価する。境界の設計は design-trust-boundary、差分の一般的なレビューは review-changes、インフラ定義の設定値の scan は scan-infrastructure を使う。
 metadata:
   capability: review
   domain: security,infrastructure,backend
@@ -45,7 +45,7 @@ rg -n "listen|bind|ports:|0\.0\.0\.0|127\.0\.0\.1|proxy_pass|upstream|ingress" <
 
 ### STEP 2.1: 直接接続と偽装を検討する
 
-プロキシを通さず接続した場合、本人情報ヘッダーを偽装した場合、内部 API を外部から呼んだ場合に何が起きるかを調べる。再現は検証環境だけで行う。
+プロキシを通さず接続した場合、本人情報ヘッダーを偽装した場合、内部 API を外部から呼んだ場合に何が起きるかを調べる。再現は検証環境だけでする。
 
 ### STEP 2.2: 付随する境界を見る
 
@@ -61,4 +61,4 @@ rg -n "listen|bind|ports:|0\.0\.0\.0|127\.0\.0\.1|proxy_pass|upstream|ingress" <
 
 ### STEP 3.2: 修正条件を示す
 
-合意した前提を満たす条件として示す。実装は依頼された範囲で行う。
+合意した前提を満たす条件として示す。実装は依頼された範囲に限る。

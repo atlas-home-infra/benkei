@@ -48,7 +48,7 @@ metadata:
 
 ### STEP 1.2: 曖昧な表現を拾う
 
-定義のない語と、判定できない語を拾う。例は「なるべく」「偏りなく」「続けて」。分野の表現例が `references/` にあれば読む。シフト・当番の割り当ては [shift-scheduling.md](references/shift-scheduling.md) を読む。該当する分野がなければ、判断基準の観点だけで進める。
+定義のない語と、判定できない語を拾う。「なるべく」「偏りなく」「続けて」が例である。分野の表現例が `references/` にあれば読む。シフト・当番の割り当ては [shift-scheduling.md](references/shift-scheduling.md) を読む。該当する分野がなければ、判断基準の観点だけで進める。
 
 ## Phase 2: 尋ねる前に調べる
 

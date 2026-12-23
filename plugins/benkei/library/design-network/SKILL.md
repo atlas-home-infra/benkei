@@ -1,6 +1,6 @@
 ---
 name: design-network
-description: ネットワークを設計する。通信の要件から、CIDR によるアドレス計画、セグメント分割、許可する通信の一覧であるフロー表、入口・出口、名前解決、拠点・VPN・クラウド間の接続、冗長化を決め、構成図と表にまとめる。クラウドの VPC、オンプレミス・自宅の LAN、コンテナ・Kubernetes のネットワークに使う。設定の実装は implement-infra、既存の公開経路の点検は review-trust-boundary を使う。
+description: ネットワークを設計する。通信の要件から、CIDR によるアドレス計画、セグメント分割、許可する通信の一覧であるフロー表、入口・出口、名前解決、拠点・VPN・クラウド間の接続、冗長化を決め、構成図と表にまとめる。クラウドの VPC、オンプレミス・自宅の LAN、コンテナ・Kubernetes のネットワークに使う。設定の実装は implement-infra、設定とフロー表の照合は review-network、既存の公開経路の点検は review-trust-boundary を使う。
 metadata:
   capability: design
   domain: infrastructure,security
@@ -42,7 +42,7 @@ metadata:
 全体の範囲を決め、環境・セグメント・可用性ゾーンごとに割り当てる。検査する:
 
 ```bash
-python3 scripts/check_cidr.py --within 10.20.0.0/16 --reserve 5 \
+python3 ../../shared/check_cidr.py --within 10.20.0.0/16 --reserve 5 \
   public-a=10.20.0.0/24 app-a=10.20.10.0/24 db-a=10.20.20.0/24 \
   --peer vpn-home=192.168.1.0/24
 ```
@@ -59,7 +59,7 @@ python3 scripts/check_cidr.py --within 10.20.0.0/16 --reserve 5 \
 
 ### STEP 2.3: 入口・出口・名前解決を決める
 
-入口と TLS の終端、外向き通信の経路、名前解決を決める。入口はロードバランサー、リバースプロキシ、トンネル。外向き通信の経路は NAT、プロキシ、許可先の制限。名前解決は公開と内部の DNS ゾーン、分割 DNS。
+入口と TLS の終端、外向き通信の経路、名前解決を決める。入口はロードバランサー、リバースプロキシ、トンネルのいずれかにする。外向き通信の経路は NAT、プロキシ、許可先の制限のいずれかにする。名前解決には公開と内部の DNS ゾーン、分割 DNS を使う。
 
 ### STEP 2.4: 接続と冗長化を決める
 
@@ -75,6 +75,6 @@ write-docs の規約で draw.io を使って描く。セグメント・入口・
 
 ### STEP 3.2: 文書にする
 
-アドレス表、フロー表、決めた理由、残した単一障害点と未決事項を書く。実装は implement-infra、できあがった経路の点検は review-trust-boundary で行う。
+アドレス表、フロー表、決めた理由、残した単一障害点と未決事項を書く。実装は implement-infra、設定とフロー表の照合は review-network、公開経路の点検は review-trust-boundary で行う。
 
 複数の部品を拘束する判断は write-adr で記録する。

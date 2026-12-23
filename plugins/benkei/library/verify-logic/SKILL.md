@@ -1,10 +1,10 @@
 ---
 name: verify-logic
-description: 実装した計算ロジック・業務ルール・アルゴリズムの正しさを、言語ごとの道具で検証する。道具は型検査、性質ベーステスト、ミューテーションテスト、分岐カバレッジ、ファジング・モデル検査。Python・TypeScript・Rust に対応し、言語別の手順は references/ にある。既存テストを実行して証跡を残すだけなら verify-changes、数式の証明は verify-equation、状態遷移は verify-workflow を使う。
+description: 実装した計算ロジック・業務ルール・アルゴリズムの正しさを、言語ごとの道具で検証する。道具は型検査、性質ベーステスト、ミューテーションテスト、分岐カバレッジ、ファジング・モデル検査。Python・TypeScript・Rust・Go・Java・C# に対応し、言語別の手順は references/ にある。既存テストを実行して証跡を残すだけなら verify-changes、数式の証明は verify-equation、状態遷移は verify-workflow を使う。
 metadata:
   capability: verify
   domain: software,simulation
-  technology: python,typescript,rust
+  technology: python,typescript,rust,go,java,csharp
   phase: code,test
   visibility: public
 ---
@@ -46,12 +46,15 @@ metadata:
 | Python | [references/python.md](references/python.md) |
 | TypeScript・JavaScript | [references/typescript.md](references/typescript.md) |
 | Rust | [references/rust.md](references/rust.md) |
+| Go | [references/go.md](references/go.md) |
+| Java | [references/java.md](references/java.md) |
+| C# | [references/csharp.md](references/csharp.md) |
 
 その他の言語は、型・静的検査、性質ベーステスト、ミューテーションテスト、分岐カバレッジの 4 種に相当する道具をプロジェクトから探して使う。
 
 ### STEP 2.2: 順に実行する
 
-型検査 → 性質ベーステスト → ミューテーションテスト → 分岐カバレッジの順に実行する。前の段階で見つかった誤りを直してから次へ進む。
+型検査 → 性質ベーステスト → ミューテーションテスト → 分岐カバレッジの順に実行する。前の段階で見つかった誤りを直してから次へ進む。ミューテーションテストは、各言語の「差分だけに実行する」の方法で変更箇所に絞る。
 
 ## Phase 3: 結果を報告する
 
@@ -63,5 +66,11 @@ metadata:
 
 ### STEP 3.2: 報告する
 
-- 生き残った変異は、追加したテストで潰したもの、理由つきで等価変異と判断したもの、未対応のものに分ける。
+- 生き残った変異は、追加したテストで検出できるようにしたもの、理由つきで等価変異と判断したもの、未対応のものに分ける。
 - 実行できなかった道具は、理由とともに未実施として書く。
+
+## CI で実行する
+
+- PR では、各言語の「差分だけに実行する」の方法で変更箇所だけに実行する。差分を求めるため、checkout で base の履歴を取得する（GitHub Actions は `fetch-depth: 0`）。
+- コード全体への実行は時間がかかるため、週 1 回の定期実行のジョブに分ける。
+- 結果のファイルは、失敗時も CI の成果物として保存する。

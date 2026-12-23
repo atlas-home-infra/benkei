@@ -1,6 +1,6 @@
 ---
 name: review-dependencies
-description: 依存ライブラリ・ツール・ベースイメージ・GitHub Actions 等の追加や更新をレビューする。必要性、保守状況、ライセンス、既知の脆弱性、バージョン固定とロックファイル、破壊的変更の影響を評価する。差分の一般的なレビューは review-changes を使う。
+description: 依存ライブラリ・ツール・ベースイメージ・GitHub Actions 等の追加や更新をレビューする。必要性、保守状況、ライセンス、既知の脆弱性、バージョン固定とロックファイル、破壊的変更の影響を評価する。差分の一般的なレビューは review-changes、すでに取り込んでいる依存の既知脆弱性の scan は scan-dependency を使う。
 metadata:
   capability: review
   domain: security,software,infrastructure
@@ -42,7 +42,7 @@ package.json・pyproject.toml・Cargo.toml・go.mod・Dockerfile の `FROM`・`.
 
 ### STEP 2.2: 脆弱性と固定を確かめる
 
-プロジェクトの監査コマンドがあれば使う。例は `npm audit`、`pip-audit`、`cargo audit`、`osv-scanner`。GitHub Actions はタグではなくコミット SHA で固定されているか、コンテナはダイジェストで固定されているかを見る。固定の方法はプロジェクトの方針に従う。
+プロジェクトの監査コマンドがあれば使う。`npm audit`、`pip-audit`、`cargo audit`、`osv-scanner` が例である。GitHub Actions はタグではなくコミット SHA で固定されているか、コンテナはダイジェストで固定されているかを見る。固定の方法はプロジェクトの方針に従う。
 
 ### STEP 2.3: 更新の影響を確かめる
 

@@ -21,12 +21,13 @@ Claude Code・Codex 向けの DevOps 横断 Agent Toolkit。1 repo が Marketpla
 
 - 1 skill = 1 作業。目的・使う場面・コマンド・判断基準を書く。
 - 手順は `## Phase N` > `### STEP N.M` で構成し、各 Phase に完了条件を置く（`build.py --check` が検査する）。
-- プロジェクト固有のコマンド・パス・サービス名と、個人のアカウント・メールアドレス・ホームディレクトリのパスを書かない（後者は `build.py --check` が検出する）。「プロジェクトの検証コマンド（AGENTS.md・Makefile 等で調べる）」のように探し方を書く。
+- プロジェクト固有のコマンド・パス・サービス名と、個人のアカウント・メールアドレス・ホームディレクトリのパスを書かない（後者は `build.py --check` が検出する）。「プロジェクトの検証コマンド（AGENTS.md・Makefile 等で調べる）」のように探し方を書く。パスの例は `/home/<user>/`・`C:\Users\<user>\` のように `<>` のプレースホルダーで書く。エスケープした形（`C:\\Users\\<user>\\`）も同じにする。
 - script は skill 内（複数 skill で使うものは `shared/`）に置き、自己位置から相対でパスを解決する。Python 標準ライブラリだけで書き、Windows・macOS・Linux で動かす。
 - 境界・方針を決める design-* には、対応する review-*（例: design-trust-boundary と review-trust-boundary）を置く。review は design の境界表と照合する。
 - 用語は `plugins/benkei/shared/glossary.md` で 1 語 1 義にする。用語集は利用先にも適用されるので、このリポジトリだけの語は下の「このリポジトリの用語」に置く。多義語は `schemas/banned-terms.json` に追加し、`build.py --check` で検出する。
 - 外部ツールを使う skill は、導入手順を `shared/setup/README.md` に OS 別で書き、`check_tools.py` で検出できるようにする。
 - 同じ種類の作業で共通する手順は `shared/<種類>-core.md` に置き（例: implement-*、troubleshoot-*、review-*）、各 skill には差分だけを共通手順の STEP 番号に対応させて書く。言語ごとに道具が違う場合は skill を分けず、`references/<言語>.md` に分ける。
+- 複数の skill が使う言語ごとの知識は `shared/languages/<言語>.md` に置く。
 - 概要の言い換えや、他 skill の規約の複製で分量を増やさない。
 - 説明や記述の前に [構造を決める](plugins/benkei/shared/structure-work.md)。各 skill からも参照する。
 - 各 skill から [実行結果の検証](plugins/benkei/shared/verify-outcome.md) を参照し、固有の完了条件は各 Phase に書く。
@@ -46,6 +47,7 @@ Claude Code・Codex 向けの DevOps 横断 Agent Toolkit。1 repo が Marketpla
 - 作業は `main` から分けたブランチで行い、PR を経由して `main` に取り込む。
 - ブランチ: `(feat|fix|docs|refactor|ci|chore)/<issue番号>-<slug>`
 - PR 本文は write-pr skill と `.github/pull_request_template.md` に従う。
+- ワークフローの action は commit SHA で固定し、行末に版を書く（`actions/checkout@<40 桁の SHA> # v4.4.0`）。tag は書き換えられるため。更新は Dependabot の PR で行う。`build.py --check` が tag の指定を検出する。
 
 ### main のブランチ保護
 
@@ -54,8 +56,9 @@ Claude Code・Codex 向けの DevOps 横断 Agent Toolkit。1 repo が Marketpla
 | 必須チェック | 対象 |
 | --- | --- |
 | `check` | 生成物とバージョン |
-| `scripts-cross-os (ubuntu-latest)`、`scripts-cross-os (windows-latest)`、`scripts-cross-os (macos-latest)` | OS ごとのスクリプト |
 | `install-claude`、`install-codex` | 両ランタイムのインストール |
+
+OS ごとのスクリプトの検査（`scripts-cross-os`）は、`main` への push 時だけ実行する。失敗すると配布が止まるので、修正 PR で直す。
 
 ## リリース
 

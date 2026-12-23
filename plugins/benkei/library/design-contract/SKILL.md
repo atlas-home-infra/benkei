@@ -1,6 +1,6 @@
 ---
 name: design-contract
-description: システム間・モジュール間・ツール間でやり取りするデータの契約を設計する。契約に含めるのは、キー、型、単位、意味、必須かどうか、検証条件、互換性。実際の出力・入力を根拠に、別のソルバーや別のサービスなど複数の実装で共通にできる部分と固有の部分を切り分け、スキーマとして1か所に定義する。ファイル形式・API・CLI の入出力・イベント・設定にも使う。契約の実装は implement-interface、振る舞いの判断は decide-logic を使う。
+description: システム間・モジュール間・ツール間でやり取りするデータの契約を設計する。契約に含めるのは、キー、型、単位、意味、必須かどうか、検証条件、互換性。実際の出力・入力を根拠に、別のソルバーや別のサービスなど複数の実装で共通にできる部分と固有の部分を切り分け、スキーマとして1か所に定義する。ファイル形式・API・CLI の入出力・イベント・設定にも使う。契約の実装は implement-interface、契約のレビューは review-contract、振る舞いの判断は decide-logic を使う。
 metadata:
   capability: design
   domain: software,simulation,data,backend
@@ -28,7 +28,7 @@ metadata:
   | 列挙値 | UPPER_SNAKE_CASE。先頭に型名を付け、0 番は未指定にする | `MESH_TYPE_UNSPECIFIED` |
 
   kebab-case は識別子にできないため、型と項目には使わない。ファイル名と URL はリポジトリの規約に従う。JSON で lowerCamelCase が必要なら、変換規則をスキーマに明記する。
-- 単位のある値は、単位を名前に埋め込まず、`unit` と `value` を持つ共通の型にする。型の名前は `Quantity` など、利用先で決める。単位の表記は SI 記号のような一覧を決めてスキーマに書き、それ以外を拒否する。
+- 単位のある値は、単位を名前に埋め込まず、`unit` と `value` を持つ共通の型にする。型の名前は `Quantity` など、利用先で決める。単位の表記は SI 記号のような一覧を決めてスキーマに書き、それ以外を拒否する。`value` は数値にし、桁の離れた値は指数表記（`1.6e-19`）で書いてよい。
 
   ```json
   "total_energy": { "unit": "eV", "value": 133.0 }
@@ -88,6 +88,6 @@ HTTP・gRPC API では、対象に該当する [Google AIP](../../shared/google-
 
 ### STEP 3.3: 未決事項を渡す
 
-未検証の実装と項目、決めた理由を残し、implement-interface に渡す。
+未検証の実装と項目、決めた理由を残し、implement-interface に渡す。実装後の照合は review-contract で行う。
 
 複数の部品を拘束する判断は write-adr で記録する。

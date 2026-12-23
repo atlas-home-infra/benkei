@@ -12,6 +12,13 @@ crate は `cargo add --dev` で、サブコマンドは `cargo install` で入�
 | ファジング。任意 | cargo-fuzz | `cargo +nightly fuzz run <target>`。Linux・macOS |
 | モデル検査。任意 | Kani | `cargo kani`。Linux・macOS |
 
+## 差分だけに実行する
+
+```bash
+git diff <base>...HEAD > git.diff
+cargo mutants --in-diff git.diff
+```
+
 ## 性質ベーステストの書き方
 
 ```rust
@@ -26,7 +33,7 @@ proptest! {
 ```
 
 - 見つかった反例は `proptest-regressions/` に保存される。コミットして再発を防ぐ。
-- 整数のオーバーフローは debug ビルドでしか panic しない。release の挙動が重要なら `checked_*`・`wrapping_*` の選択を確かめる。
+- 整数のオーバーフローは debug ビルドでしか panic せず、release では黙って wrap する。release の挙動が結果に影響するなら `checked_*`・`wrapping_*` の選択を確かめる。
 
 ## 注意
 

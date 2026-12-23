@@ -37,7 +37,7 @@ metadata:
 
 ### STEP 1.2: 既存の ADR を調べる
 
-`rg --files` で ADR の置き場・索引・雛形を探し、同じ対象の決定を読む。同じ内容があれば新設しない。承認済みの決定を変える場合は Phase 3 の手順も行う。
+`rg --files` で ADR の置き場・索引・雛形を探し、同じ対象の決定を読む。同じ内容があれば新設しない。承認済みの決定を変える場合は Phase 3 の手順にも従う。
 
 ## Phase 2: 書く
 
@@ -45,7 +45,7 @@ metadata:
 
 ### STEP 2.1: ファイルを作る
 
-規約がなければ `docs/adr/<4 桁の連番>-<slug>.md` にし、状態は承認前が `Proposed`、承認後が `Accepted`。
+規約がなければ `docs/adr/<4 桁の連番>-<slug>.md` にし、状態は承認前を `Proposed`、承認後を `Accepted` にする。
 
 ```markdown
 # ADR-NNNN: <決定を 1 文で>

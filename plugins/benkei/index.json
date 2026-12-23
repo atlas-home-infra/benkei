@@ -144,7 +144,7 @@
     },
     {
       "name": "design-contract",
-      "description": "システム間・モジュール間・ツール間でやり取りするデータの契約を設計する。契約に含めるのは、キー、型、単位、意味、必須かどうか、検証条件、互換性。実際の出力・入力を根拠に、別のソルバーや別のサービスなど複数の実装で共通にできる部分と固有の部分を切り分け、スキーマとして1か所に定義する。ファイル形式・API・CLI の入出力・イベント・設定にも使う。契約の実装は implement-interface、振る舞いの判断は decide-logic を使う。",
+      "description": "システム間・モジュール間・ツール間でやり取りするデータの契約を設計する。契約に含めるのは、キー、型、単位、意味、必須かどうか、検証条件、互換性。実際の出力・入力を根拠に、別のソルバーや別のサービスなど複数の実装で共通にできる部分と固有の部分を切り分け、スキーマとして1か所に定義する。ファイル形式・API・CLI の入出力・イベント・設定にも使う。契約の実装は implement-interface、契約のレビューは review-contract、振る舞いの判断は decide-logic を使う。",
       "path": "library/design-contract/SKILL.md",
       "metadata": {
         "capability": [
@@ -170,7 +170,7 @@
     },
     {
       "name": "design-network",
-      "description": "ネットワークを設計する。通信の要件から、CIDR によるアドレス計画、セグメント分割、許可する通信の一覧であるフロー表、入口・出口、名前解決、拠点・VPN・クラウド間の接続、冗長化を決め、構成図と表にまとめる。クラウドの VPC、オンプレミス・自宅の LAN、コンテナ・Kubernetes のネットワークに使う。設定の実装は implement-infra、既存の公開経路の点検は review-trust-boundary を使う。",
+      "description": "ネットワークを設計する。通信の要件から、CIDR によるアドレス計画、セグメント分割、許可する通信の一覧であるフロー表、入口・出口、名前解決、拠点・VPN・クラウド間の接続、冗長化を決め、構成図と表にまとめる。クラウドの VPC、オンプレミス・自宅の LAN、コンテナ・Kubernetes のネットワークに使う。設定の実装は implement-infra、設定とフロー表の照合は review-network、既存の公開経路の点検は review-trust-boundary を使う。",
       "path": "library/design-network/SKILL.md",
       "metadata": {
         "capability": [
@@ -450,6 +450,28 @@
       }
     },
     {
+      "name": "refactor-code",
+      "description": "振る舞いを変えずにコードの構造を直す。重複の統合、関数・モジュールの分割、名前の変更、依存の向きの整理、条件分岐の単純化に使う。変更前に振る舞いを固定するテストを書き、ミューテーションテストでその検出力を確かめてから、小さな変更を積み重ねる。振る舞いを変える変更は implement-*、責務の割り当ての見直しは assign-responsibilities を使う。",
+      "path": "library/refactor-code/SKILL.md",
+      "metadata": {
+        "capability": [
+          "implement"
+        ],
+        "domain": [
+          "software"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "respond-incident",
       "description": "本番などで起きている障害に対応する。影響範囲を把握し、原因究明より先に影響を止めるロールバック・機能の無効化・切り替えの緩和策を取り、時系列を記録して、収束後にポストモーテムの振り返りを書く。障害ではない不具合の調査は troubleshoot-* を使う。",
       "path": "library/respond-incident/SKILL.md",
@@ -499,8 +521,34 @@
       }
     },
     {
+      "name": "review-contract",
+      "description": "システム間・モジュール間・ツール間のデータの契約（スキーマ・型定義・API・ファイル形式・イベント・設定）をレビューする。実際の出力・入力とスキーマの一致、項目名、単位の表現、検証条件、共通と固有の区分、互換性を、design-contract の項目表と照合して評価する。契約の設計は design-contract、差分の一般的なレビューは review-changes を使う。",
+      "path": "library/review-contract/SKILL.md",
+      "metadata": {
+        "capability": [
+          "review"
+        ],
+        "domain": [
+          "software",
+          "simulation",
+          "data",
+          "backend"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan",
+          "code"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "review-dependencies",
-      "description": "依存ライブラリ・ツール・ベースイメージ・GitHub Actions 等の追加や更新をレビューする。必要性、保守状況、ライセンス、既知の脆弱性、バージョン固定とロックファイル、破壊的変更の影響を評価する。差分の一般的なレビューは review-changes を使う。",
+      "description": "依存ライブラリ・ツール・ベースイメージ・GitHub Actions 等の追加や更新をレビューする。必要性、保守状況、ライセンス、既知の脆弱性、バージョン固定とロックファイル、破壊的変更の影響を評価する。差分の一般的なレビューは review-changes、すでに取り込んでいる依存の既知脆弱性の scan は scan-dependency を使う。",
       "path": "library/review-dependencies/SKILL.md",
       "metadata": {
         "capability": [
@@ -547,6 +595,58 @@
       }
     },
     {
+      "name": "review-network",
+      "description": "ネットワークの設計・設定をレビューする。CIDR のアドレス計画、セグメント、許可する通信、入口・出口、名前解決、拠点・VPN・クラウド間の接続、冗長化を、design-network のアドレス表・フロー表と照合し、許可しすぎの通信、アドレスの重複、管理経路の公開、単一障害点を評価する。クラウドの VPC、オンプレミス・自宅の LAN、コンテナ・Kubernetes のネットワークに使う。設計は design-network、公開経路と本人認証の点検は review-trust-boundary を使う。",
+      "path": "library/review-network/SKILL.md",
+      "metadata": {
+        "capability": [
+          "review"
+        ],
+        "domain": [
+          "infrastructure",
+          "security"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan",
+          "code",
+          "deploy",
+          "operate"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "review-personal-data",
+      "description": "個人情報がリポジトリに記録されていないか、Issue・PR・コミットなど公開する内容に含まれていないかを調べ、仮の値に置き換える。メールアドレス・電話番号・郵便番号・個人番号・カード番号・ホームディレクトリのパスは script で検出し、氏名・社員番号・顧客名はエージェントが読んで判定する。報告には値をそのまま出さず、同じ値を同じ仮の値に置き換える。API Key・トークンなどの秘密値は対象外。",
+      "path": "library/review-personal-data/SKILL.md",
+      "metadata": {
+        "capability": [
+          "review"
+        ],
+        "domain": [
+          "security",
+          "docs",
+          "data"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "plan",
+          "code",
+          "release"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
       "name": "review-responsibility-boundary",
       "description": "変更や設計が、コンポーネントとモジュールの責務境界を守っているかをレビューする。振る舞いが担当外の部品に置かれていないか、担当が重複・欠落していないか、依存の向き・公開する操作を越えた参照がないか、同じ表に別の階層が混ざっていないかを、境界表と照合して評価する。差分の一般的なレビューは review-changes、境界の設計は design-responsibility-boundary を使う。",
       "path": "library/review-responsibility-boundary/SKILL.md",
@@ -571,7 +671,7 @@
     },
     {
       "name": "review-trust-boundary",
-      "description": "公開ポート・リバースプロキシ・認証ゲートウェイ・本人情報ヘッダーやトークンの信頼性など、システムの信頼境界をレビューする。誰がどの経路で到達でき、どこで本人認証・認可しているかを洗い出し、迂回できる経路を評価する。境界の設計は design-trust-boundary、差分の一般的なレビューは review-changes を使う。",
+      "description": "公開ポート・リバースプロキシ・認証ゲートウェイ・本人情報ヘッダーやトークンの信頼性など、システムの信頼境界をレビューする。誰がどの経路で到達でき、どこで本人認証・認可しているかを洗い出し、迂回できる経路を評価する。境界の設計は design-trust-boundary、差分の一般的なレビューは review-changes、インフラ定義の設定値の scan は scan-infrastructure を使う。",
       "path": "library/review-trust-boundary/SKILL.md",
       "metadata": {
         "capability": [
@@ -612,6 +712,82 @@
         ],
         "phase": [
           "deploy"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "scan-dependency",
+      "description": "取り込んでいる依存のセキュリティスキャン。ロックファイルの既知脆弱性を scanner で調べ、脆弱な機能を実際に使っているかを読んで判定する。依存の追加・更新の差分は review-dependencies、自分たちのコードは scan-source を使う。",
+      "path": "library/scan-dependency/SKILL.md",
+      "metadata": {
+        "capability": [
+          "review"
+        ],
+        "domain": [
+          "security",
+          "software"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code",
+          "build",
+          "release"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "scan-infrastructure",
+      "description": "インフラの定義（Terraform・Kubernetes・Dockerfile・クラウド設定ファイル）をセキュリティスキャンする。設定ミスを scanner で調べ、公開範囲・権限・暗号化を読んで判定する。動いている環境の検査は対象にしない。信頼境界は review-trust-boundary、自分たちのコードは scan-source を使う。",
+      "path": "library/scan-infrastructure/SKILL.md",
+      "metadata": {
+        "capability": [
+          "review"
+        ],
+        "domain": [
+          "security",
+          "infrastructure"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code",
+          "build",
+          "deploy"
+        ],
+        "visibility": [
+          "public"
+        ]
+      }
+    },
+    {
+      "name": "scan-source",
+      "description": "自分たちが書いたコードをセキュリティスキャンする。secret と SAST の scanner に加え、SQL・コマンドインジェクション、プロンプトインジェクション、認可の欠落などの論理上の問題を読んで調べる。依存は scan-dependency、インフラ定義は scan-infrastructure、公開経路の境界は review-trust-boundary を使う。",
+      "path": "library/scan-source/SKILL.md",
+      "metadata": {
+        "capability": [
+          "review"
+        ],
+        "domain": [
+          "security",
+          "software",
+          "backend"
+        ],
+        "technology": [
+          "any"
+        ],
+        "phase": [
+          "code",
+          "build",
+          "release"
         ],
         "visibility": [
           "public"
@@ -784,7 +960,7 @@
     },
     {
       "name": "verify-logic",
-      "description": "実装した計算ロジック・業務ルール・アルゴリズムの正しさを、言語ごとの道具で検証する。道具は型検査、性質ベーステスト、ミューテーションテスト、分岐カバレッジ、ファジング・モデル検査。Python・TypeScript・Rust に対応し、言語別の手順は references/ にある。既存テストを実行して証跡を残すだけなら verify-changes、数式の証明は verify-equation、状態遷移は verify-workflow を使う。",
+      "description": "実装した計算ロジック・業務ルール・アルゴリズムの正しさを、言語ごとの道具で検証する。道具は型検査、性質ベーステスト、ミューテーションテスト、分岐カバレッジ、ファジング・モデル検査。Python・TypeScript・Rust・Go・Java・C# に対応し、言語別の手順は references/ にある。既存テストを実行して証跡を残すだけなら verify-changes、数式の証明は verify-equation、状態遷移は verify-workflow を使う。",
       "path": "library/verify-logic/SKILL.md",
       "metadata": {
         "capability": [
@@ -797,7 +973,10 @@
         "technology": [
           "python",
           "typescript",
-          "rust"
+          "rust",
+          "go",
+          "java",
+          "csharp"
         ],
         "phase": [
           "code",

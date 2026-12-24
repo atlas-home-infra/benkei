@@ -8,7 +8,7 @@ implement-* の各 skill が共通で従う手順。各 skill は、ここの ST
 
 ### STEP 1.1: 規約と検証コマンドを控える
 
-AGENTS.md・CLAUDE.md と既存の設計・命名・スキーマを読み、プロジェクトの型チェック・Lint・テストのコマンドを、Makefile・package.json・pyproject.toml・CI 設定などから探して控える。
+AGENTS.md・CLAUDE.md と既存の設計・命名・スキーマを読み、プロジェクトの型チェック・Lint・テストのコマンドを、Makefile・package.json・pyproject.toml・CI 設定などから探して控える。対象の言語の資料が[言語ごとの知識](languages/README.md)にあれば読む。
 
 ### STEP 1.2: 振る舞い・担当・変更先を確かめる
 
@@ -24,7 +24,7 @@ AGENTS.md・CLAUDE.md と既存の設計・命名・スキーマを読み、プ�
 
 [テスト設計](test-design.md)に従い、分岐を網羅してから必要なテストを選ぶ。
 
-変更先が複数にまたがる、または作業を複数のサブエージェントに分ける場合は、design-work-breakdown で作業単位に分ける。
+変更先が複数にまたがる、または作業を複数のサブエージェントに分ける場合は、design-work-breakdown で作業単位に分ける。作業単位の実装は[サブエージェントに任せられる](delegation.md)。
 
 ## Phase 2: 小さく実装する
 
